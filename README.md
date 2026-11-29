@@ -3,6 +3,11 @@
 [![M8ven Score](https://m8ven.ai/badge/mcp/desastreger-open-data-mcp-servers-fy4dv2?v=58aa41fe4cae2c2c264b540e16a76cc8)](https://m8ven.ai/mcp/desastreger-open-data-mcp-servers-fy4dv2?s=readme)
 [![Live Showcase](https://img.shields.io/badge/Live_Showcase-GitHub_Pages-0ea5e9)](https://desastreger.github.io/open-data-mcp-servers/)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.desastreger-10b981)](https://registry.modelcontextprotocol.io/)
+[![Glama MCP Server](https://img.shields.io/badge/Glama-MCP_Server-6366f1)](https://glama.ai/mcp/servers/@desastreger/open-data-mcp-servers)
+
+<a href="https://glama.ai/mcp/servers/@desastreger/open-data-mcp-servers">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@desastreger/open-data-mcp-servers/badge" alt="Open Data B2B & Compliance MCP Server" />
+</a>
 
 **Works Instantly Without API Keys (3-Row Live Preview) — Unlock 5,000–10,000 Full Records/Mo Free via 1-Click Apify OAuth ($5/mo Included Credit).**
 
