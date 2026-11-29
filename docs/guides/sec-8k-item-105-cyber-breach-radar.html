@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Automating SEC Form 8-K Item 1.05 Cybersecurity Breach &amp; M&amp;A Monitoring with MCP and n8n</title>
+  <meta name="description" content="How to monitor SEC EDGAR Form 8-K Item 1.05 material cybersecurity incidents, Item 1.01/2.01 M&amp;A deals, and Item 5.02 C-suite departures in real time using deterministic MCP tools and n8n webhooks." />
+  <meta property="og:title" content="Automating SEC Form 8-K Item 1.05 Cybersecurity Breach &amp; M&amp;A Monitoring with MCP and n8n" />
+  <meta property="og:description" content="Decode SEC Form 8-K item codes (1.05, 1.01, 5.02, 2.05, 4.02), strip noisy Reg FD filings, and trigger Slack/webhook alerts with 1-Click Apify OAuth MCP ($5/mo free credit = 6,250 events/mo)." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://desastreger.github.io/open-data-mcp-servers/guides/sec-8k-item-105-cyber-breach-radar.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://desastreger.github.io/open-data-mcp-servers/guides/sec-8k-item-105-cyber-breach-radar.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Automating SEC Form 8-K Item 1.05 Cybersecurity Breach & M&A Monitoring with MCP and n8n",
+    "description": "Engineering guide to decoding SEC EDGAR Form 8-K Item 1.05 cybersecurity disclosures, M&A deals, and CEO departures from efts.sec.gov and data.sec.gov with deterministic materiality scoring, MCP, and n8n.",
+    "datePublished": "2026-11-29",
+    "dateModified": "2026-11-29",
+    "url": "https://desastreger.github.io/open-data-mcp-servers/guides/sec-8k-item-105-cyber-breach-radar.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://desastreger.github.io/open-data-mcp-servers/guides/sec-8k-item-105-cyber-breach-radar.html"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "desastreger",
+      "url": "https://github.com/desastreger"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Open Data MCP Servers",
+      "url": "https://desastreger.github.io/open-data-mcp-servers/"
+    },
+    "proficiencyLevel": "Intermediate",
+    "keywords": ["SEC Form 8-K", "Item 1.05", "cybersecurity breach monitoring", "SEC EDGAR EFTS", "MCP server", "n8n webhook", "M&A signals"]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at top right, #13223e 0%, #0b1120 55%);
+      --panel: #111827;
+      --panel-2: #162033;
+      --border: #25324a;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #10b981;
+      --code-bg: #070c17;
+      --code-text: #f8fafc;
+      --callout-bg: rgba(16, 185, 129, 0.1);
+      --callout-border: rgba(16, 185, 129, 0.35);
+      --callout-text: #d1fae5;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --bg-grad: radial-gradient(circle at top right, #e0f2fe 0%, #f8fafc 50%);
+        --panel: #ffffff;
+        --panel-2: #f1f5f9;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0284c7;
+        --accent-2: #059669;
+        --code-bg: #0f172a;
+        --code-text: #f8fafc;
+        --callout-bg: #ecfdf5;
+        --callout-border: #6ee7b7;
+        --callout-text: #065f46;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 28px 20px 72px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 24px; font-size: 0.9rem; color: var(--muted);
+    }
+    .topbar-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 30px 26px; margin-bottom: 28px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      display: inline-flex; align-items: center; font-size: 12px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.1); color: var(--accent);
+    }
+    .badge.green { background: var(--callout-bg); border-color: var(--callout-border); color: var(--accent-2); }
+    h1 { margin: 0 0 12px; font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.22; }
+    .lead { color: var(--muted); font-size: 1.04rem; margin: 0 0 20px; }
+    .callout {
+      background: var(--callout-bg); border: 1px solid var(--callout-border);
+      border-radius: 12px; padding: 14px 16px; margin: 20px 0; color: var(--callout-text); font-size: 0.95rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn {
+      display: inline-block; padding: 10px 16px; border-radius: 9px;
+      font-weight: 600; font-size: 14px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text);
+    }
+    .btn.primary { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
+    h2 { font-size: 1.38rem; margin: 34px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 1.08rem; margin: 22px 0 8px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; margin: 18px 0;
+    }
+    .code-box {
+      background: var(--code-bg); color: var(--code-text);
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 14px 0;
+    }
+    .code-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;
+    }
+    .label {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: #34d399; font-weight: 700;
+    }
+    .copy-btn {
+      background: #1e293b; color: #f8fafc; border: 1px solid #334155;
+      border-radius: 7px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .copy-btn:hover { border-color: #38bdf8; }
+    pre {
+      margin: 0; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px; line-height: 1.5; color: #f8fafc;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 12px 0; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--accent); font-weight: 600; }
+    ul, ol { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="topbar" aria-label="Breadcrumb">
+      <div><a href="../">← Open Data MCP Servers Showcase</a> / <span>Engineering Guides</span></div>
+      <div class="topbar-links">
+        <a href="https://github.com/desastreger/open-data-mcp-servers" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://glama.ai/mcp/servers/@desastreger/open-data-mcp-servers" target="_blank" rel="noopener">Glama</a>
+        <a href="https://apify.com/desastreger/sec-8k-material-events-cyber-ma-radar" target="_blank" rel="noopener">Apify Store</a>
+      </div>
+    </nav>
+
+    <article>
+      <header class="hero">
+        <div class="pill-row">
+          <span class="badge green">Zero API Key Preview</span>
+          <span class="badge green">$5/mo Free Apify Credit = 6,250 Events/Mo</span>
+          <span class="badge">SEC EDGAR EFTS + Submissions API</span>
+        </div>
+        <h1>Automating SEC Form 8-K Item 1.05 Cybersecurity Breach &amp; M&amp;A Monitoring with MCP and n8n</h1>
+        <p class="lead">
+          Under SEC rules, US public companies must disclose material cybersecurity incidents on <strong>Form 8-K Item 1.05</strong> within four business days—alongside M&amp;A deals (<code>1.01</code>/<code>2.01</code>), layoffs (<code>2.05</code>), and CEO departures (<code>5.02</code>). Here is how to decode raw EDGAR item codes, suppress Regulation FD noise, and stream structured alerts into Claude MCP and n8n.
+        </p>
+        <div class="callout">
+          <strong>$0 Out-of-Pocket Production Tier:</strong> Run <code>npx -y open-data-mcp-servers --pack=venture-sec</code> immediately with zero credentials for a 3-row live preview, or connect via <strong>1-Click Apify Browser OAuth</strong> using Apify's included <strong>$5.00/mo free credit</strong>—covering <strong>6,250 normalized Form 8-K events/month</strong> at <code>$0.80 / 1k</code>.
+        </div>
+        <div class="cta-row">
+          <a class="btn primary" href="https://mcp.apify.com/?tools=desastreger/sec-8k-material-events-cyber-ma-radar" target="_blank" rel="noopener">Connect 1-Click OAuth MCP ↗</a>
+          <a class="btn" href="https://apify.com/desastreger/sec-8k-material-events-cyber-ma-radar" target="_blank" rel="noopener">Open Actor on Apify Store ↗</a>
+          <a class="btn" href="https://github.com/desastreger/open-data-mcp-servers/blob/main/templates/n8n/sec-8k-cyber-breach-ma-webhook.json" target="_blank" rel="noopener">Download n8n Webhook Template ↗</a>
+        </div>
+      </header>
+
+      <h2>1. Mapping SEC Form 8-K Item Codes to High-Signal B2B Triggers</h2>
+      <p>
+        Most generic SEC feeds dump every <code>8-K</code> filing indiscriminately—overwhelming downstream Slack channels with routine investor presentations (<code>Item 7.01</code> Regulation FD) and earnings press releases (<code>Item 2.02</code>). By parsing the <code>items</code> array returned by <code>efts.sec.gov</code> and joining <code>data.sec.gov/submissions</code>, <code>sec-8k-material-events-cyber-ma-radar</code> classifies material events deterministically:
+      </p>
+      <table>
+        <thead><tr><th>8-K Item Code</th><th>Trigger Category</th><th>Deterministic Buyer / Analyst Action</th></tr></thead>
+        <tbody>
+          <tr><td><code>1.05</code></td><td><code>CYBERSECURITY_BREACH</code></td><td>Cyber IR, forensics, D&amp;O/cyber insurance brokerage, SEC Item 1.05 compliance &amp; CISO advisory</td></tr>
+          <tr><td><code>1.01</code> / <code>2.01</code></td><td><code>MA_DEFINITIVE_DEAL</code></td><td>Post-merger IT integration, legal/tax advisory, enterprise software consolidation</td></tr>
+          <tr><td><code>5.02</code></td><td><code>EXECUTIVE_TURNOVER</code></td><td>100-day C-suite vendor re-evaluation, executive search, RevOps account re-mapping</td></tr>
+          <tr><td><code>1.03</code> / <code>2.04</code> / <code>3.01</code></td><td><code>DISTRESS_BANKRUPTCY_DELISTING</code></td><td>Credit risk, restructuring advisory, counterparty exposure alerts</td></tr>
+          <tr><td><code>4.01</code> / <code>4.02</code></td><td><code>ACCOUNTING_RESTATEMENT_AUDITOR</code></td><td>Audit controls, SOX remediation, event-driven risk monitoring</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. Real Verified 2026 Output Sample (`Item 1.05` Cyber Incident)</h2>
+      <p>
+        Actual live output returned from <code>efts.sec.gov</code> for <code>eventCategory: "cybersecurity"</code> with <code>excludeRegFdOnly: true</code>:
+      </p>
+      <div class="code-box">
+        <div class="code-head">
+          <span class="label">Verified 2026 Item 1.05 Form 8-K Output</span>
+          <button type="button" class="copy-btn" data-copy-target="sample-json">Copy JSON</button>
+        </div>
+        <pre id="sample-json">{
+  "accessionNumber": "0001104659-26-115541",
+  "formType": "8-K",
+  "isAmendment": false,
+  "filingDate": "2026-10-13",
+  "periodEnding": "2026-10-07",
+  "cik": "0002069604",
+  "companyName": "Park Dental Partners, Inc.",
+  "tickers": ["PARK"],
+  "primaryTicker": "PARK",
+  "sic": "8090",
+  "bizLocation": "Roseville, MN",
+  "itemCodes": ["1.05"],
+  "itemLabels": [
+    "Item 1.05: Material Cybersecurity Incidents"
+  ],
+  "eventCategories": ["CYBERSECURITY_BREACH"],
+  "primaryCategory": "CYBERSECURITY_BREACH",
+  "isRegFdOnly": false,
+  "materialityScore": 92,
+  "severityTier": "CRITICAL",
+  "outreachAngle": "Cybersecurity incident response, digital forensics, D&amp;O/cyber insurance brokerage, SEC Item 1.05 compliance &amp; CISO advisory",
+  "edgarFilingIndexUrl": "https://www.sec.gov/Archives/edgar/data/2069604/000110465926115541/0001104659-26-115541-index.htm",
+  "primaryDocumentUrl": "https://www.sec.gov/Archives/edgar/data/2069604/000110465926115541/park-20261007x8k.htm"
+}</pre>
+      </div>
+
+      <h2>3. Zero-Key MCP Preview &amp; 1-Click OAuth</h2>
+      <p>
+        Query Form 8-K cyber disclosures, M&amp;A deals, and CEO changes directly from Claude Desktop, Cursor, or VS Code:
+      </p>
+      <div class="code-box">
+        <div class="code-head">
+          <span class="label">Zero-Key Local STDIO MCP Command</span>
+          <button type="button" class="copy-btn" data-copy-target="cli-cmd">Copy CLI</button>
+        </div>
+        <pre id="cli-cmd">npx -y open-data-mcp-servers --pack=venture-sec</pre>
+      </div>
+      <div class="code-box">
+        <div class="code-head">
+          <span class="label">1-Click Browser OAuth MCP URL (6,250 Events/Mo Free)</span>
+          <button type="button" class="copy-btn" data-copy-target="oauth-url">Copy OAuth URL</button>
+        </div>
+        <pre id="oauth-url">https://mcp.apify.com/?tools=desastreger/sec-8k-material-events-cyber-ma-radar</pre>
+      </div>
+
+      <h2>4. Real-Time Webhook &amp; Pipeline Snippets (`curl` &amp; `n8n`)</h2>
+      <h3>`curl` Synchronous JSON Endpoint</h3>
+      <div class="code-box">
+        <div class="code-head">
+          <span class="label">cURL One-Liner (Item 1.05 Cyber Breaches)</span>
+          <button type="button" class="copy-btn" data-copy-target="curl-cmd">Copy cURL</button>
+        </div>
+        <pre id="curl-cmd">curl -sS -X POST "https://api.apify.com/v2/acts/desastreger~sec-8k-material-events-cyber-ma-radar/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"eventCategory": "cybersecurity", "daysBack": 90, "excludeRegFdOnly": true, "maxResults": 10}'</pre>
+      </div>
+
+      <h3>n8n HTTP Request Node Configuration</h3>
+      <div class="card">
+        <p>Import <a href="https://github.com/desastreger/open-data-mcp-servers/blob/main/templates/n8n/sec-8k-cyber-breach-ma-webhook.json" target="_blank" rel="noopener"><code>sec-8k-cyber-breach-ma-webhook.json</code></a> and route events with <code>materialityScore &gt;= 70</code> to Slack or PagerDuty:</p>
+        <table>
+          <thead><tr><th>Field</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Method / URL</td><td><code>POST https://api.apify.com/v2/acts/desastreger~sec-8k-material-events-cyber-ma-radar/run-sync-get-dataset-items</code></td></tr>
+            <tr><td>Auth Header</td><td><code>Authorization: Bearer {{$env.APIFY_TOKEN}}</code></td></tr>
+            <tr><td>JSON Body</td><td><code>{"eventCategory": "cybersecurity", "daysBack": 7, "excludeRegFdOnly": true, "maxResults": 25}</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>5. Next Engineering Guides</h2>
+      <ul>
+        <li><a href="./sec-form-d-newly-funded-startups.html">How to Track Newly Funded US Startups from SEC Form D XML in Real Time →</a></li>
+        <li><a href="./federal-govcon-recompete-pipeline.html">Building a 6–12 Month Federal GovCon Recompete Pipeline from USASpending &amp; Grants.gov →</a></li>
+      </ul>
+    </article>
+
+    <footer>
+      <span>MIT License · <a href="../">Open Data MCP Servers</a></span>
+      <span><a href="https://glama.ai/mcp/servers/@desastreger/open-data-mcp-servers" target="_blank" rel="noopener">Glama</a> · <a href="https://apify.com/desastreger/sec-8k-material-events-cyber-ma-radar" target="_blank" rel="noopener">Apify Store</a> · <a href="../sitemap.xml">Sitemap</a></span>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const target = document.getElementById(btn.getAttribute('data-copy-target'));
+        if (!target) return;
+        const orig = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(target.textContent);
+          btn.textContent = 'Copied!';
+        } catch {
+          btn.textContent = 'Copy manually';
+        }
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Track Newly Funded US Startups from SEC Form D XML in Real Time (Without $20k PitchBook Contracts)</title>
+  <meta name="description" content="Engineering teardown: parse SEC EDGAR Form D primary_doc.xml, filter out pooled hedge/VC funds with investmentFundInfo, enrich EINs via data.sec.gov/submissions, and stream startup funding leads via MCP or n8n." />
+  <meta property="og:title" content="How to Track Newly Funded US Startups from SEC Form D XML in Real Time (Without $20k PitchBook Contracts)" />
+  <meta property="og:description" content="Extract newly funded US operating startups directly from SEC EDGAR Form D XML in real time using zero-key MCP preview, n8n, or 1-Click Apify OAuth ($5/mo free credit = 5,000 leads/mo)." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://desastreger.github.io/open-data-mcp-servers/guides/sec-form-d-newly-funded-startups.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://desastreger.github.io/open-data-mcp-servers/guides/sec-form-d-newly-funded-startups.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to Track Newly Funded US Startups from SEC Form D XML in Real Time (Without $20k PitchBook Contracts)",
+    "description": "Engineering guide to extracting real-time operating startup funding rounds from SEC EDGAR Form D XML, filtering out pooled investment funds, enriching EINs and prior rounds via SEC Submissions API, and automating Slack/CRM alerts with MCP and n8n.",
+    "datePublished": "2026-11-29",
+    "dateModified": "2026-11-29",
+    "url": "https://desastreger.github.io/open-data-mcp-servers/guides/sec-form-d-newly-funded-startups.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://desastreger.github.io/open-data-mcp-servers/guides/sec-form-d-newly-funded-startups.html"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "desastreger",
+      "url": "https://github.com/desastreger"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Open Data MCP Servers",
+      "url": "https://desastreger.github.io/open-data-mcp-servers/"
+    },
+    "proficiencyLevel": "Intermediate",
+    "keywords": ["SEC Form D", "SEC EDGAR XML", "startup funding leads", "MCP server", "n8n", "RevOps", "Reg D", "PitchBook alternative"]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at top right, #13223e 0%, #0b1120 55%);
+      --panel: #111827;
+      --panel-2: #162033;
+      --border: #25324a;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #10b981;
+      --code-bg: #070c17;
+      --code-text: #f8fafc;
+      --callout-bg: rgba(16, 185, 129, 0.1);
+      --callout-border: rgba(16, 185, 129, 0.35);
+      --callout-text: #d1fae5;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --bg-grad: radial-gradient(circle at top right, #e0f2fe 0%, #f8fafc 50%);
+        --panel: #ffffff;
+        --panel-2: #f1f5f9;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0284c7;
+        --accent-2: #059669;
+        --code-bg: #0f172a;
+        --code-text: #f8fafc;
+        --callout-bg: #ecfdf5;
+        --callout-border: #6ee7b7;
+        --callout-text: #065f46;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 28px 20px 72px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 24px; font-size: 0.9rem; color: var(--muted);
+    }
+    .topbar-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 30px 26px; margin-bottom: 28px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      display: inline-flex; align-items: center; font-size: 12px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.1); color: var(--accent);
+    }
+    .badge.green { background: var(--callout-bg); border-color: var(--callout-border); color: var(--accent-2); }
+    h1 { margin: 0 0 12px; font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.22; }
+    .lead { color: var(--muted); font-size: 1.04rem; margin: 0 0 20px; }
+    .callout {
+      background: var(--callout-bg); border: 1px solid var(--callout-border);
+      border-radius: 12px; padding: 14px 16px; margin: 20px 0; color: var(--callout-text); font-size: 0.95rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn {
+      display: inline-block; padding: 10px 16px; border-radius: 9px;
+      font-weight: 600; font-size: 14px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text);
+    }
+    .btn.primary { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
+    h2 { font-size: 1.38rem; margin: 34px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 1.08rem; margin: 22px 0 8px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; margin: 18px 0;
+    }
+    .code-box {
+      background: var(--code-bg); color: var(--code-text);
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 14px 0;
+    }
+    .code-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;
+    }
+    .label {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: #34d399; font-weight: 700;
+    }
+    .copy-btn {
+      background: #1e293b; color: #f8fafc; border: 1px solid #334155;
+      border-radius: 7px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .copy-btn:hover { border-color: #38bdf8; }
+    pre {
+      margin: 0; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px; line-height: 1.5; color: #f8fafc;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 12px 0; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--accent); font-weight: 600; }
+    ul, ol { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="topbar" aria-label="Breadcrumb">
+      <div><a href="../">← Open Data MCP Servers Showcase</a> / <span>Engineering Guides</span></div>
+      <div class="topbar-links">
+        <a href="https://github.com/desastreger/open-data-mcp-servers" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://glama.ai/mcp/servers/@desastreger/open-data-mcp-servers" target="_blank" rel="noopener">Glama</a>
+        <a href="https://apify.com/desastreger/sec-form-d-funding-leads" target="_blank" rel="noopener">Apify Store</a>
+      </div>
+    </nav>
+
+    <article>
+      <header class="hero">
+        <div class="pill-row">
+          <span class="badge green">Zero API Key Preview</span>
+          <span class="badge green">$5/mo Free Apify Credit = 5,000 Leads/Mo</span>
+          <span class="badge">SEC EDGAR Form D XML + Submissions API</span>
+        </div>
+        <h1>How to Track Newly Funded US Startups from SEC Form D XML in Real Time (Without $20k PitchBook Contracts)</h1>
+        <p class="lead">
+          By US securities law, private companies raising Regulation D capital must file <strong>SEC Form D</strong> within 15 days of first sale—often days or weeks before Crunchbase or PitchBook indexes the round. Here is how to filter out pooled hedge funds from raw <code>primary_doc.xml</code>, enrich EINs via <code>data.sec.gov/submissions</code>, and wire real-time alerts into Claude MCP or n8n.
+        </p>
+        <div class="callout">
+          <strong>$0 Out-of-Pocket Production Tier:</strong> Start with <code>npx -y open-data-mcp-servers --pack=venture-sec</code> (0 credentials, instant 3-row live preview), then connect via <strong>1-Click Apify Browser OAuth</strong> using Apify's included <strong>$5.00/mo free credit</strong> (no credit card required) to pull <strong>5,000 full enriched Form D startup leads/month</strong> at our <code>$1.00 / 1k</code> launch rate.
+        </div>
+        <div class="cta-row">
+          <a class="btn primary" href="https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads" target="_blank" rel="noopener">Connect 1-Click OAuth MCP ↗</a>
+          <a class="btn" href="https://apify.com/desastreger/sec-form-d-funding-leads" target="_blank" rel="noopener">Open Actor on Apify Store ↗</a>
+          <a class="btn" href="https://github.com/desastreger/open-data-mcp-servers/blob/main/templates/n8n/sec-form-d-daily-funded-startups-slack.json" target="_blank" rel="noopener">Download n8n Slack Template ↗</a>
+        </div>
+      </header>
+
+      <h2>1. Why Raw SEC Form D Feeds Break Naive Scrapers</h2>
+      <p>
+        Querying <code>https://efts.sec.gov/LATEST/search-index?forms=D</code> gives you an immediate stream of Form D filings, but using raw EFTS search hits for B2B outbound fails for three engineering reasons:
+      </p>
+      <ul>
+        <li><strong>Over half of Form D filings are pooled investment funds:</strong> Hedge funds, private equity funds, real estate syndications, and 3(c)(1)/3(c)(7) SPVs all file Form D. You must fetch each filing's <code>primary_doc.xml</code> and inspect <code>offeringData.typeOfBusiness.isBusinessCombinationTransaction</code> alongside <code>offeringData.industryGroup.investmentFundInfo.isInvestmentFund</code> so you can deterministically exclude funds (<code>operatingCompaniesOnly: true</code>).</li>
+        <li><strong>Executive contacts live in XML sub-nodes, not EFTS metadata:</strong> Named CEOs, managers, and directors (plus phone numbers and HQ street addresses) sit inside <code>relatedPersonsList/relatedPersonInfo</code> and <code>primaryIssuer/issuerAddress</code> inside <code>primary_doc.xml</code>.</li>
+        <li><strong>EINs and prior round counts require a second join:</strong> The Employer Identification Number (EIN) and historical filing count live in <code>https://data.sec.gov/submissions/CIK{10-digit}.json</code>, which requires SEC-compliant <code>User-Agent</code> headers and polite rate throttling (<code>&lt;= 5 req/sec</code>).</li>
+      </ul>
+
+      <h2>2. Real Verified 2026 Output Sample</h2>
+      <p>
+        Below is an actual live operating-company record returned by <code>desastreger/sec-form-d-funding-leads</code> (with pooled funds filtered out, XML executives extracted, EIN joined from SEC Submissions, and deterministic <code>leadScore</code> computed):
+      </p>
+      <div class="code-box">
+        <div class="code-head">
+          <span class="label">Verified 2026 Form D Output (Operating Company + EIN + Executives)</span>
+          <button type="button" class="copy-btn" data-copy-target="sample-json">Copy JSON</button>
+        </div>
+        <pre id="sample-json">{
+  "accessionNumber": "0002163147-26-000001",
+  "cik": "0002163147",
+  "companyName": "ARKS Bespoke Holdings LLC",
+  "entityType": "Limited Liability Company",
+  "yearIncorporated": 2026,
+  "jurisdictionOfInc": "DELAWARE",
+  "industryGroup": "Business Services",
+  "isPooledInvestmentFund": false,
+  "revenueRange": "Decline to Disclose",
+  "filingType": "D",
+  "isAmendment": false,
+  "filingDate": "2026-11-27",
+  "dateOfFirstSale": "2026-11-19",
+  "totalOfferingAmount": 4800000,
+  "totalAmountSold": 4800000,
+  "totalRemaining": 0,
+  "percentFilled": 100,
+  "investorCount": 9,
+  "primaryContactName": "Ryan Coleman",
+  "primaryContactTitle": "Manager of ARKS Legacy Holdings LLC",
+  "phone": "(925) 351-6885",
+  "address": {
+    "street1": "1 Brooklyn Navy Yard, Building 33",
+    "street2": "Suite 201",
+    "city": "BROOKLYN",
+    "state": "NY",
+    "zipCode": "11205"
+  },
+  "executivesAndDirectors": [
+    { "fullName": "Ryan Coleman", "roles": ["Executive Officer"], "isExecutiveOfficer": true },
+    { "fullName": "Klevrin Sitohang", "roles": ["Executive Officer"], "isExecutiveOfficer": true },
+    { "fullName": "Shyam Patel", "roles": ["Executive Officer"], "isExecutiveOfficer": true }
+  ],
+  "secEntityMetadata": {
+    "ein": "43-2292055",
+    "totalSecFilingsCount": 1,
+    "priorFormDRoundsCount": 0
+  },
+  "leadScore": 97,
+  "leadTier": "HOT",
+  "edgarFilingUrl": "https://www.sec.gov/Archives/edgar/data/2163147/000216314726000001/0002163147-26-000001-index.htm"
+}</pre>
+      </div>
+
+      <h2>3. Instant Zero-Key Preview via MCP (`--pack=venture-sec`)</h2>
+      <p>
+        Test Form D discovery directly inside Claude Desktop, Cursor, Windsurf, or VS Code with <strong>zero credentials</strong>. The local STDIO router exposes a 3-row live preview directly against official <code>sec.gov</code> APIs:
+      </p>
+      <div class="code-box">
+        <div class="code-head">
+          <span class="label">Zero-Key Local STDIO MCP Command</span>
+          <button type="button" class="copy-btn" data-copy-target="cli-cmd">Copy CLI</button>
+        </div>
+        <pre id="cli-cmd">npx -y open-data-mcp-servers --pack=venture-sec</pre>
+      </div>
+      <div class="code-box">
+        <div class="code-head">
+          <span class="label">1-Click Browser OAuth MCP URL (5,000 Full Leads/Mo Free)</span>
+          <button type="button" class="copy-btn" data-copy-target="oauth-url">Copy OAuth URL</button>
+        </div>
+        <pre id="oauth-url">https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads</pre>
+      </div>
+
+      <h2>4. Automate Daily Slack &amp; Clay Alerts (`curl` &amp; `n8n`)</h2>
+      <h3>`curl` Synchronous JSON Endpoint</h3>
+      <div class="code-box">
+        <div class="code-head">
+          <span class="label">cURL One-Liner (Synchronous Dataset Items)</span>
+          <button type="button" class="copy-btn" data-copy-target="curl-cmd">Copy cURL</button>
+        </div>
+        <pre id="curl-cmd">curl -sS -X POST "https://api.apify.com/v2/acts/desastreger~sec-form-d-funding-leads/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"daysBack": 7, "maxResults": 10, "operatingCompaniesOnly": true, "minAmountSold": 500000}'</pre>
+      </div>
+
+      <h3>n8n HTTP Request Node Configuration</h3>
+      <div class="card">
+        <p>Import our sticky-noted <a href="https://github.com/desastreger/open-data-mcp-servers/blob/main/templates/n8n/sec-form-d-daily-funded-startups-slack.json" target="_blank" rel="noopener"><code>sec-form-d-daily-funded-startups-slack.json</code></a> workflow or configure an <strong>HTTP Request</strong> node after a daily <code>09:00</code> Schedule Trigger:</p>
+        <table>
+          <thead><tr><th>Field</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Method / URL</td><td><code>POST https://api.apify.com/v2/acts/desastreger~sec-form-d-funding-leads/run-sync-get-dataset-items</code></td></tr>
+            <tr><td>Auth Header</td><td><code>Authorization: Bearer {{$env.APIFY_TOKEN}}</code></td></tr>
+            <tr><td>JSON Body</td><td><code>{"daysBack": 1, "operatingCompaniesOnly": true, "includeAmendments": false, "minAmountSold": 250000, "includeSecEntityMetadata": true, "maxResults": 25}</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>5. Next Engineering Guides</h2>
+      <ul>
+        <li><a href="./sec-8k-item-105-cyber-breach-radar.html">Automating SEC Form 8-K Item 1.05 Cybersecurity Breach &amp; M&amp;A Monitoring with MCP and n8n →</a></li>
+        <li><a href="./federal-govcon-recompete-pipeline.html">Building a 6–12 Month Federal GovCon Recompete Pipeline from USASpending &amp; Grants.gov →</a></li>
+      </ul>
+    </article>
+
+    <footer>
+      <span>MIT License · <a href="../">Open Data MCP Servers</a></span>
+      <span><a href="https://glama.ai/mcp/servers/@desastreger/open-data-mcp-servers" target="_blank" rel="noopener">Glama</a> · <a href="https://apify.com/desastreger/sec-form-d-funding-leads" target="_blank" rel="noopener">Apify Store</a> · <a href="../sitemap.xml">Sitemap</a></span>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const target = document.getElementById(btn.getAttribute('data-copy-target'));
+        if (!target) return;
+        const orig = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(target.textContent);
+          btn.textContent = 'Copied!';
+        } catch {
+          btn.textContent = 'Copy manually';
+        }
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  </script>
+</body>
+</html>

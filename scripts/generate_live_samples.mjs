@@ -967,9 +967,38 @@ function buildHtml(generatedAt, catalog, sources) {
       <div class="cta-links">
         <a class="btn primary" href="https://apify.com/desastreger" target="_blank" rel="noopener">Get $5/mo Free Apify Credit ↗</a>
         <a class="btn" href="https://github.com/desastreger/open-data-mcp-servers" target="_blank" rel="noopener">GitHub Repository ↗</a>
+        <a class="btn" href="https://glama.ai/mcp/servers/@desastreger/open-data-mcp-servers" target="_blank" rel="noopener">Glama MCP Directory ↗</a>
         <a class="btn" href="https://agensi.io" target="_blank" rel="noopener">Agensi Marketplace ↗</a>
         <a class="btn" href="https://github.com/desastreger/open-data-mcp-servers/tree/main/templates/n8n" target="_blank" rel="noopener">n8n Workflows ↗</a>
         <a class="btn" href="https://github.com/desastreger/open-data-mcp-servers/blob/main/templates/clay/README.md" target="_blank" rel="noopener">Clay HTTP Recipes ↗</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Engineering Guides &amp; Technical Teardowns</h2>
+      <p class="section-note">Step-by-step architecture teardowns with verified 2026 JSON outputs, zero-key STDIO preview commands, n8n webhooks, and 1-Click OAuth URLs.</p>
+      <div class="grid">
+        <article class="card">
+          <h3><a href="./guides/sec-form-d-newly-funded-startups.html">How to Track Newly Funded US Startups from SEC Form D XML in Real Time</a></h3>
+          <p class="card-desc">Filter out pooled hedge/VC funds using <code>investmentFundInfo</code>, join <code>data.sec.gov/submissions</code> for EINs, and stream Reg D rounds before PitchBook or Crunchbase.</p>
+          <div class="card-links">
+            <a href="./guides/sec-form-d-newly-funded-startups.html">Read Engineering Guide →</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3><a href="./guides/sec-8k-item-105-cyber-breach-radar.html">Automating SEC Form 8-K Item 1.05 Cyber Breach &amp; M&amp;A Monitoring with MCP &amp; n8n</a></h3>
+          <p class="card-desc">Decode EDGAR 8-K item codes (<code>1.05</code>, <code>1.01</code>, <code>5.02</code>), strip Regulation FD noise, and route <code>materialityScore &gt;= 70</code> alerts.</p>
+          <div class="card-links">
+            <a href="./guides/sec-8k-item-105-cyber-breach-radar.html">Read Engineering Guide →</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3><a href="./guides/federal-govcon-recompete-pipeline.html">Building a 6–12 Month Federal GovCon Recompete Pipeline from USASpending &amp; Grants.gov</a></h3>
+          <p class="card-desc">Query USASpending contract end dates and Grants.gov NOFOs in parallel with UEI, NAICS, PSC, and <code>daysUntilExpiration</code> scoring.</p>
+          <div class="card-links">
+            <a href="./guides/federal-govcon-recompete-pipeline.html">Read Engineering Guide →</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1335,7 +1364,7 @@ function buildHtml(generatedAt, catalog, sources) {
 
     <footer>
       <span>MIT License · Built by <a href="https://github.com/desastreger" target="_blank" rel="noopener">desastreger</a></span>
-      <span><a href="https://apify.com/desastreger" target="_blank" rel="noopener">Apify Store</a> · <a href="https://agensi.io" target="_blank" rel="noopener">Agensi</a> · <a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a></span>
+      <span><a href="https://glama.ai/mcp/servers/@desastreger/open-data-mcp-servers" target="_blank" rel="noopener">Glama</a> · <a href="https://apify.com/desastreger" target="_blank" rel="noopener">Apify Store</a> · <a href="https://agensi.io" target="_blank" rel="noopener">Agensi</a> · <a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a> · <a href="./sitemap.xml">Sitemap</a></span>
     </footer>
   </main>
 

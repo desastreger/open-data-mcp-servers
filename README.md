@@ -33,6 +33,11 @@ Twenty production-grade, **100% deterministic, zero-third-party-API-key** remote
 | **2. Venture Funding & SEC 8-K Triggers** | **[SEC Form D Startup Funding](./servers/sec-form-d-funding-leads/README.md)** (`$1/1k`) · **[SEC Form 8-K Cyber/M&A](./servers/sec-8k-material-events-cyber-ma-radar/README.md)** (`$0.80/1k`) | Outbound RevOps timing, VC deal sourcing, Item 1.05 cyber & C-suite alerts | `--pack=venture-sec` · [1-Click OAuth](https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/sec-8k-material-events-cyber-ma-radar) |
 | **3. GovCon Recompetes & Trade Permits** | **[GovCon Recompete Radar](./servers/federal-govcon-recompete-radar/README.md)** (`$0.80/1k`) · **[Metro Building Permits](./servers/us-metro-building-trade-permits/README.md)** (`$0.50/1k`) | Federal capture teams, commercial solar/roofing/HVAC contractors | `--pack=hero` · [1-Click OAuth](https://mcp.apify.com/?tools=desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits) |
 
+### Engineering Guides & Technical Teardowns
+- **[How to Track Newly Funded US Startups from SEC Form D XML in Real Time (Without $20k PitchBook Contracts)](https://desastreger.github.io/open-data-mcp-servers/guides/sec-form-d-newly-funded-startups.html)** — Filtering pooled funds via `investmentFundInfo`, joining EINs via `data.sec.gov/submissions`, and wiring Slack alerts.
+- **[Automating SEC Form 8-K Item 1.05 Cybersecurity Breach & M&A Monitoring with MCP and n8n](https://desastreger.github.io/open-data-mcp-servers/guides/sec-8k-item-105-cyber-breach-radar.html)** — Decoding EDGAR 8-K item codes (`1.05`, `1.01`, `5.02`), stripping Reg FD noise, and scoring materiality.
+- **[Building a 6–12 Month Federal GovCon Recompete Pipeline from USASpending & Grants.gov](https://desastreger.github.io/open-data-mcp-servers/guides/federal-govcon-recompete-pipeline.html)** — Parallel USASpending award-expiration + Grants.gov NOFO discovery with UEI, NAICS, and PSC filters.
+
 ---
 
 ## Persona `--pack` Quick-Start Picker (Keep Context Windows Lean)

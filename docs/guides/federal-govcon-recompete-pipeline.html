@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Building a 6–12 Month Federal GovCon Recompete Pipeline from USASpending &amp; Grants.gov</title>
+  <meta name="description" content="Discover expiring US federal contracts entering incumbent recompete windows alongside posted Grants.gov NOFOs using USASpending API v2, Grants.gov, MCP, and n8n—without $10k/yr GovCon intelligence seats." />
+  <meta property="og:title" content="Building a 6–12 Month Federal GovCon Recompete Pipeline from USASpending &amp; Grants.gov" />
+  <meta property="og:description" content="Query USASpending.gov and Grants.gov in parallel for incumbent UEIs, NAICS/PSC filters, and expiration countdowns via zero-key MCP preview or 1-Click Apify OAuth ($5/mo free credit = 6,250 opportunities/mo)." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://desastreger.github.io/open-data-mcp-servers/guides/federal-govcon-recompete-pipeline.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://desastreger.github.io/open-data-mcp-servers/guides/federal-govcon-recompete-pipeline.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Building a 6–12 Month Federal GovCon Recompete Pipeline from USASpending & Grants.gov",
+    "description": "Engineering guide to building a pre-RFP federal GovCon recompete and grant pipeline by querying USASpending.gov award end dates and Grants.gov opportunities in parallel via MCP and n8n.",
+    "datePublished": "2026-11-29",
+    "dateModified": "2026-11-29",
+    "url": "https://desastreger.github.io/open-data-mcp-servers/guides/federal-govcon-recompete-pipeline.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://desastreger.github.io/open-data-mcp-servers/guides/federal-govcon-recompete-pipeline.html"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "desastreger",
+      "url": "https://github.com/desastreger"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Open Data MCP Servers",
+      "url": "https://desastreger.github.io/open-data-mcp-servers/"
+    },
+    "proficiencyLevel": "Intermediate",
+    "keywords": ["GovCon recompete", "USASpending API", "Grants.gov", "federal contracts", "NAICS", "UEI", "MCP server", "n8n"]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at top right, #13223e 0%, #0b1120 55%);
+      --panel: #111827;
+      --panel-2: #162033;
+      --border: #25324a;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #10b981;
+      --code-bg: #070c17;
+      --code-text: #f8fafc;
+      --callout-bg: rgba(16, 185, 129, 0.1);
+      --callout-border: rgba(16, 185, 129, 0.35);
+      --callout-text: #d1fae5;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --bg-grad: radial-gradient(circle at top right, #e0f2fe 0%, #f8fafc 50%);
+        --panel: #ffffff;
+        --panel-2: #f1f5f9;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0284c7;
+        --accent-2: #059669;
+        --code-bg: #0f172a;
+        --code-text: #f8fafc;
+        --callout-bg: #ecfdf5;
+        --callout-border: #6ee7b7;
+        --callout-text: #065f46;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 28px 20px 72px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 24px; font-size: 0.9rem; color: var(--muted);
+    }
+    .topbar-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 30px 26px; margin-bottom: 28px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      display: inline-flex; align-items: center; font-size: 12px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.1); color: var(--accent);
+    }
+    .badge.green { background: var(--callout-bg); border-color: var(--callout-border); color: var(--accent-2); }
+    h1 { margin: 0 0 12px; font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.22; }
+    .lead { color: var(--muted); font-size: 1.04rem; margin: 0 0 20px; }
+    .callout {
+      background: var(--callout-bg); border: 1px solid var(--callout-border);
+      border-radius: 12px; padding: 14px 16px; margin: 20px 0; color: var(--callout-text); font-size: 0.95rem;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn {
+      display: inline-block; padding: 10px 16px; border-radius: 9px;
+      font-weight: 600; font-size: 14px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text);
+    }
+    .btn.primary { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
+    h2 { font-size: 1.38rem; margin: 34px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 1.08rem; margin: 22px 0 8px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; margin: 18px 0;
+    }
+    .code-box {
+      background: var(--code-bg); color: var(--code-text);
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 14px 0;
+    }
+    .code-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;
+    }
+    .label {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: #34d399; font-weight: 700;
+    }
+    .copy-btn {
+      background: #1e293b; color: #f8fafc; border: 1px solid #334155;
+      border-radius: 7px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .copy-btn:hover { border-color: #38bdf8; }
+    pre {
+      margin: 0; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px; line-height: 1.5; color: #f8fafc;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 12px 0; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--accent); font-weight: 600; }
+    ul, ol { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.88rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="topbar" aria-label="Breadcrumb">
+      <div><a href="../">← Open Data MCP Servers Showcase</a> / <span>Engineering Guides</span></div>
+      <div class="topbar-links">
+        <a href="https://github.com/desastreger/open-data-mcp-servers" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://glama.ai/mcp/servers/@desastreger/open-data-mcp-servers" target="_blank" rel="noopener">Glama</a>
+        <a href="https://apify.com/desastreger/federal-govcon-recompete-radar" target="_blank" rel="noopener">Apify Store</a>
+      </div>
+    </nav>
+
+    <article>
+      <header class="hero">
+        <div class="pill-row">
+          <span class="badge green">Zero API Key Preview</span>
+          <span class="badge green">$5/mo Free Apify Credit = 6,250 Opportunities/Mo</span>
+          <span class="badge">USASpending.gov + Grants.gov</span>
+        </div>
+        <h1>Building a 6–12 Month Federal GovCon Recompete Pipeline from USASpending &amp; Grants.gov</h1>
+        <p class="lead">
+          If your capture team waits for an RFP to appear on SAM.gov, you are already 6–12 months behind the incumbent. Active federal contract end dates (<code>Period of Performance Current End Date</code>) and upcoming NOFOs are 100% public via <strong>USASpending.gov</strong> and <strong>Grants.gov</strong>—here is how to unify both into one deterministic MCP + CRM pipeline.
+        </p>
+        <div class="callout">
+          <strong>$0 Out-of-Pocket Production Tier:</strong> Test immediately with <code>npx -y open-data-mcp-servers --pack=govcon-reg</code> (0 credentials, instant 3-row preview), or connect via <strong>1-Click Apify Browser OAuth</strong> using Apify's included <strong>$5.00/mo free credit</strong>—covering <strong>6,250 GovCon recompetes &amp; grants/month</strong> at <code>$0.80 / 1k</code> (replacing <code>$10k+/yr</code> capture seats).
+        </div>
+        <div class="cta-row">
+          <a class="btn primary" href="https://mcp.apify.com/?tools=desastreger/federal-govcon-recompete-radar" target="_blank" rel="noopener">Connect 1-Click OAuth MCP ↗</a>
+          <a class="btn" href="https://apify.com/desastreger/federal-govcon-recompete-radar" target="_blank" rel="noopener">Open Actor on Apify Store ↗</a>
+          <a class="btn" href="https://github.com/desastreger/open-data-mcp-servers/blob/main/templates/n8n/govcon-expiring-contracts-crm.json" target="_blank" rel="noopener">Download n8n CRM Sync Template ↗</a>
+        </div>
+      </header>
+
+      <h2>1. How Pre-RFP Recompete Discovery Works</h2>
+      <p>
+        <code>federal-govcon-recompete-radar</code> queries two official federal APIs in parallel and normalizes them into one flat schema:
+      </p>
+      <ul>
+        <li><strong>USASpending Award Search (<code>/api/v2/search/spending_by_award/</code>):</strong> Filters active procurement contract codes (<code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>) by <code>expiringWithinDays</code>, 6-digit <code>naicsCodes</code>, <code>minAwardAmount</code>, and US state, surfacing the incumbent vendor name, <code>incumbentUei</code>, obligated USD ceiling, PSC code, and exact <code>daysUntilExpiration</code>.</li>
+        <li><strong>Grants.gov Opportunity Search:</strong> Pulls live posted and forecasted federal grants filtered by agency codes (<code>DOD</code>, <code>NSF</code>, <code>HHS</code>, <code>DOE</code>, <code>NASA</code>) and CFDA assistance listings, scored by <code>priorityScore</code> (<code>0–100</code>).</li>
+      </ul>
+
+      <h2>2. Real Verified 2026 Output Sample (Expiring DoD Contract + Open NSF Grant)</h2>
+      <p>
+        Actual live output returned from <code>api.usaspending.gov</code> + <code>api.grants.gov</code>:
+      </p>
+      <div class="code-box">
+        <div class="code-head">
+          <span class="label">Verified 2026 USASpending + Grants.gov Output</span>
+          <button type="button" class="copy-btn" data-copy-target="sample-json">Copy JSON</button>
+        </div>
+        <pre id="sample-json">[
+  {
+    "recordType": "RECOMPETE_CONTRACT",
+    "opportunityOrAwardId": "FA862118F6251",
+    "titleOrDescription": "IGF::OT::IGF  AFSOC ACTS AWARD OF CONTRACT FOR CLS, ENGINEERING, INSTRUCTION, CYBERSECURITY, DMO",
+    "agency": "Department of Defense",
+    "subAgency": "Department of the Air Force",
+    "incumbentVendor": "LOCKHEED MARTIN CORPORATION",
+    "incumbentUei": "KDT2YLB34NT6",
+    "amountUsd": 666315748.84,
+    "startDate": "2018-02-08",
+    "endDateOrCloseDate": "2027-01-31",
+    "daysUntilExpiration": 63,
+    "status": "active_expiring",
+    "naicsCode": "336413",
+    "pscCode": "J069",
+    "placeOfPerformanceState": "FL",
+    "sourceUrl": "https://www.usaspending.gov/award/CONT_AWD_FA862118F6251_9700_FA862115D6276_9700",
+    "priorityScore": 100,
+    "priorityTier": "HIGH"
+  },
+  {
+    "recordType": "OPEN_GRANT",
+    "opportunityOrAwardId": "26-503",
+    "titleOrDescription": "Artificial Intelligence and Cybersecurity Education Innovation and Scholarship for Service (CyberAI SFS)",
+    "agency": "U.S. National Science Foundation",
+    "agencyCode": "NSF",
+    "startDate": "2026-02-04",
+    "endDateOrCloseDate": "2027-04-05",
+    "daysUntilExpiration": 145,
+    "status": "posted",
+    "cfdaList": ["47.076"],
+    "sourceUrl": "https://www.grants.gov/search-results-detail/361238",
+    "priorityScore": 92,
+    "priorityTier": "HIGH"
+  }
+]</pre>
+      </div>
+
+      <h2>3. Zero-Key MCP Preview &amp; 1-Click OAuth</h2>
+      <p>
+        Ask Claude Desktop or Cursor directly: <em>"Find active DoD or Air Force contracts under NAICS 541512 / 541511 over $500k expiring in the next 180–365 days in VA/MD/DC, ranked by ceiling value."</em>
+      </p>
+      <div class="code-box">
+        <div class="code-head">
+          <span class="label">Zero-Key Local STDIO MCP Command</span>
+          <button type="button" class="copy-btn" data-copy-target="cli-cmd">Copy CLI</button>
+        </div>
+        <pre id="cli-cmd">npx -y open-data-mcp-servers --pack=govcon-reg</pre>
+      </div>
+      <div class="code-box">
+        <div class="code-head">
+          <span class="label">1-Click Browser OAuth MCP URL (6,250 Records/Mo Free)</span>
+          <button type="button" class="copy-btn" data-copy-target="oauth-url">Copy OAuth URL</button>
+        </div>
+        <pre id="oauth-url">https://mcp.apify.com/?tools=desastreger/federal-govcon-recompete-radar</pre>
+      </div>
+
+      <h2>4. Automated Weekly Capture Sync (`curl` &amp; `n8n`)</h2>
+      <h3>`curl` Synchronous JSON Endpoint</h3>
+      <div class="code-box">
+        <div class="code-head">
+          <span class="label">cURL One-Liner (Expiring Cybersecurity Contracts)</span>
+          <button type="button" class="copy-btn" data-copy-target="curl-cmd">Copy cURL</button>
+        </div>
+        <pre id="curl-cmd">curl -sS -X POST "https://api.apify.com/v2/acts/desastreger~federal-govcon-recompete-radar/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"mode": "recompete_contracts", "keywords": ["cybersecurity"], "expiringWithinDays": 365, "minAwardAmount": 100000, "maxResults": 10}'</pre>
+      </div>
+
+      <h3>n8n HTTP Request Node Configuration</h3>
+      <div class="card">
+        <p>Import <a href="https://github.com/desastreger/open-data-mcp-servers/blob/main/templates/n8n/govcon-expiring-contracts-crm.json" target="_blank" rel="noopener"><code>govcon-expiring-contracts-crm.json</code></a> to sync expiring contracts weekly into HubSpot, Salesforce, or Slack:</p>
+        <table>
+          <thead><tr><th>Field</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Method / URL</td><td><code>POST https://api.apify.com/v2/acts/desastreger~federal-govcon-recompete-radar/run-sync-get-dataset-items</code></td></tr>
+            <tr><td>Auth Header</td><td><code>Authorization: Bearer {{$env.APIFY_TOKEN}}</code></td></tr>
+            <tr><td>JSON Body</td><td><code>{"mode": "all", "keywords": ["cybersecurity", "cloud"], "naicsCodes": ["541512", "541511"], "expiringWithinDays": 270, "minAwardAmount": 500000, "sortBy": "expiration_asc", "maxResults": 25}</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>5. Next Engineering Guides</h2>
+      <ul>
+        <li><a href="./sec-form-d-newly-funded-startups.html">How to Track Newly Funded US Startups from SEC Form D XML in Real Time →</a></li>
+        <li><a href="./sec-8k-item-105-cyber-breach-radar.html">Automating SEC Form 8-K Item 1.05 Cybersecurity Breach &amp; M&amp;A Monitoring with MCP and n8n →</a></li>
+      </ul>
+    </article>
+
+    <footer>
+      <span>MIT License · <a href="../">Open Data MCP Servers</a></span>
+      <span><a href="https://glama.ai/mcp/servers/@desastreger/open-data-mcp-servers" target="_blank" rel="noopener">Glama</a> · <a href="https://apify.com/desastreger/federal-govcon-recompete-radar" target="_blank" rel="noopener">Apify Store</a> · <a href="../sitemap.xml">Sitemap</a></span>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const target = document.getElementById(btn.getAttribute('data-copy-target'));
+        if (!target) return;
+        const orig = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(target.textContent);
+          btn.textContent = 'Copied!';
+        } catch {
+          btn.textContent = 'Copy manually';
+        }
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  </script>
+</body>
+</html>

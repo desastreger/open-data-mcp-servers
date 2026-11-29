@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://desastreger.github.io/open-data-mcp-servers/sitemap.xml

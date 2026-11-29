@@ -137,7 +137,7 @@
         <span class="badge green">v2.0.0 · Instant 3-Row Preview (Zero API Keys)</span>
         <span class="badge green">$5/mo Free Apify Credit = 5,000–10,000 Full Records/Mo</span>
         <span class="badge">52 Read-Only MCP Tools · Persona --pack Bundles</span>
-        <span class="badge">Live Snapshot: 2026-11-29T09:46:52Z</span>
+        <span class="badge">Live Snapshot: 2026-11-29T15:36:52Z</span>
       </div>
       <h1>Works Instantly Without API Keys — 52 US/EU Open-Data MCP Tools</h1>
       <p class="subtitle">
@@ -165,9 +165,38 @@
       <div class="cta-links">
         <a class="btn primary" href="https://apify.com/desastreger" target="_blank" rel="noopener">Get $5/mo Free Apify Credit ↗</a>
         <a class="btn" href="https://github.com/desastreger/open-data-mcp-servers" target="_blank" rel="noopener">GitHub Repository ↗</a>
+        <a class="btn" href="https://glama.ai/mcp/servers/@desastreger/open-data-mcp-servers" target="_blank" rel="noopener">Glama MCP Directory ↗</a>
         <a class="btn" href="https://agensi.io" target="_blank" rel="noopener">Agensi Marketplace ↗</a>
         <a class="btn" href="https://github.com/desastreger/open-data-mcp-servers/tree/main/templates/n8n" target="_blank" rel="noopener">n8n Workflows ↗</a>
         <a class="btn" href="https://github.com/desastreger/open-data-mcp-servers/blob/main/templates/clay/README.md" target="_blank" rel="noopener">Clay HTTP Recipes ↗</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Engineering Guides &amp; Technical Teardowns</h2>
+      <p class="section-note">Step-by-step architecture teardowns with verified 2026 JSON outputs, zero-key STDIO preview commands, n8n webhooks, and 1-Click OAuth URLs.</p>
+      <div class="grid">
+        <article class="card">
+          <h3><a href="./guides/sec-form-d-newly-funded-startups.html">How to Track Newly Funded US Startups from SEC Form D XML in Real Time</a></h3>
+          <p class="card-desc">Filter out pooled hedge/VC funds using <code>investmentFundInfo</code>, join <code>data.sec.gov/submissions</code> for EINs, and stream Reg D rounds before PitchBook or Crunchbase.</p>
+          <div class="card-links">
+            <a href="./guides/sec-form-d-newly-funded-startups.html">Read Engineering Guide →</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3><a href="./guides/sec-8k-item-105-cyber-breach-radar.html">Automating SEC Form 8-K Item 1.05 Cyber Breach &amp; M&amp;A Monitoring with MCP &amp; n8n</a></h3>
+          <p class="card-desc">Decode EDGAR 8-K item codes (<code>1.05</code>, <code>1.01</code>, <code>5.02</code>), strip Regulation FD noise, and route <code>materialityScore &gt;= 70</code> alerts.</p>
+          <div class="card-links">
+            <a href="./guides/sec-8k-item-105-cyber-breach-radar.html">Read Engineering Guide →</a>
+          </div>
+        </article>
+        <article class="card">
+          <h3><a href="./guides/federal-govcon-recompete-pipeline.html">Building a 6–12 Month Federal GovCon Recompete Pipeline from USASpending &amp; Grants.gov</a></h3>
+          <p class="card-desc">Query USASpending contract end dates and Grants.gov NOFOs in parallel with UEI, NAICS, PSC, and <code>daysUntilExpiration</code> scoring.</p>
+          <div class="card-links">
+            <a href="./guides/federal-govcon-recompete-pipeline.html">Read Engineering Guide →</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -906,7 +935,7 @@
     </section>
 
     <section>
-      <h2>Daily Live Open-Data Preview (Pulled 2026-11-29T09:46:52Z)</h2>
+      <h2>Daily Live Open-Data Preview (Pulled 2026-11-29T15:36:52Z)</h2>
       <p class="section-note">Automatically refreshed every day at <code>07:15 UTC</code> with 0 LLM tokens from live public-domain APIs. Full markdown archive: <a href="https://github.com/desastreger/open-data-mcp-servers/blob/main/samples/LATEST_SNAPSHOT.md" target="_blank" rel="noopener">samples/LATEST_SNAPSHOT.md</a>.</p>
 
       <div class="table-card">
@@ -950,7 +979,9 @@
         <table>
           <thead><tr><th>Registry ID</th><th>Facility Name</th><th>Location</th><th>SNC Flag</th><th>Quarters NC</th><th>SIC</th></tr></thead>
           <tbody>
-            <tr><td colspan="6" class="muted">No live rows returned during this cycle.</td></tr>
+            <tr><td><code>110071320510</code></td><td>SOUTH CENTRAL WATER COMPANY</td><td>JUSTIN, TX</td><td><code>N</code></td><td>1</td><td><code>4952</code></td></tr>
+<tr><td><code>110072155318</code></td><td>$1 PLUS LATINO</td><td>HOUSTON, TX</td><td><code>N</code></td><td>0</td><td><code>—</code></td></tr>
+<tr><td><code>110001874669</code></td><td>$1.25 CLEANERS</td><td>HOUSTON, TX</td><td><code>N</code></td><td>0</td><td><code>7216</code></td></tr>
           </tbody>
         </table>
       </div>
@@ -1093,7 +1124,7 @@ Sports, water sports and outdoor stores nationwide and online at Fidlock.us and 
 
     <footer>
       <span>MIT License · Built by <a href="https://github.com/desastreger" target="_blank" rel="noopener">desastreger</a></span>
-      <span><a href="https://apify.com/desastreger" target="_blank" rel="noopener">Apify Store</a> · <a href="https://agensi.io" target="_blank" rel="noopener">Agensi</a> · <a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a></span>
+      <span><a href="https://glama.ai/mcp/servers/@desastreger/open-data-mcp-servers" target="_blank" rel="noopener">Glama</a> · <a href="https://apify.com/desastreger" target="_blank" rel="noopener">Apify Store</a> · <a href="https://agensi.io" target="_blank" rel="noopener">Agensi</a> · <a href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a> · <a href="./sitemap.xml">Sitemap</a></span>
     </footer>
   </main>
 
