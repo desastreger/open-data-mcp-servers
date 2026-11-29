@@ -715,6 +715,17 @@ function renderTableRows(rows, columns) {
 
 function buildHtml(generatedAt, catalog, sources) {
   const oauthAllUrl = catalog.oauthGatewayUrl;
+  const oauthHeroUrl =
+    "https://mcp.apify.com/?tools=" +
+    [
+      "desastreger/us-kyb-compliance-dossier",
+      "desastreger/ofac-sanctions-aml-pep-screener-mcp",
+      "desastreger/fdic-bank-financial-health-screener",
+      "desastreger/sec-form-d-funding-leads",
+      "desastreger/sec-8k-material-events-cyber-ma-radar",
+      "desastreger/federal-govcon-recompete-radar",
+      "desastreger/us-metro-building-trade-permits",
+    ].join(",");
   const skillsCmd = "npx skills add desastreger/open-data-mcp-servers --all";
   const jsonLd = {
     "@context": "https://schema.org",
@@ -724,7 +735,7 @@ function buildHtml(generatedAt, catalog, sources) {
     operatingSystem: "Cross-platform (Streamable HTTP MCP / STDIO)",
     url: "https://desastreger.github.io/open-data-mcp-servers/",
     downloadUrl: "https://github.com/desastreger/open-data-mcp-servers",
-    softwareVersion: "1.6.0",
+    softwareVersion: catalog.version || "2.0.0",
     license: "https://opensource.org/licenses/MIT",
     description:
       "20 deterministic, zero-API-key Streamable HTTP MCP servers & Apify Actors for FDIC BankFind Call Reports, CPSC/NHTSA/FDA Product Recalls, SEC Form 8-K/D/4/13F, US Federal Register, US Treasury OFAC SDN/AML, IRS Form 990, CISA KEV + EPSS + NVD, US KYB, GovCon, building permits, tariffs, NPPES clinics, DNS/DMARC, code violations, EPA ECHO, and ClinicalTrials.gov.",
@@ -898,6 +909,17 @@ function buildHtml(generatedAt, catalog, sources) {
     .card-links { display: flex; gap: 16px; font-size: 13px; font-weight: 600; }
     .standby-details { font-size: 12px; color: var(--muted); }
     .standby-details summary { cursor: pointer; }
+    .pack-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pack-pill {
+      background: #0f172a; color: #cbd5e1; border: 1px solid #334155;
+      border-radius: 999px; padding: 6px 13px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .pack-pill.active { background: #0284c7; border-color: #38bdf8; color: #ffffff; }
+    .stack-card { border-color: rgba(56, 189, 248, 0.45); background: linear-gradient(160deg, #132138, #0f172a); }
+    .callout-free {
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; font-size: 0.94rem; color: #d1fae5;
+    }
     .table-card {
       background: var(--panel); border: 1px solid var(--border);
       border-radius: 14px; padding: 18px; margin-bottom: 18px; overflow-x: auto;
@@ -914,37 +936,127 @@ function buildHtml(generatedAt, catalog, sources) {
   <main class="container">
     <section class="hero">
       <div class="pill-row">
-        <span class="badge green">1-Click Browser OAuth · Zero API Keys</span>
-        <span class="badge">52 Read-Only MCP Tools</span>
-        <span class="badge">Official MCP Registry: io.github.desastreger/open-data-mcp-servers</span>
+        <span class="badge green">v2.0.0 · Instant 3-Row Preview (Zero API Keys)</span>
+        <span class="badge green">$5/mo Free Apify Credit = 5,000–10,000 Full Records/Mo</span>
+        <span class="badge">52 Read-Only MCP Tools · Persona --pack Bundles</span>
         <span class="badge">Live Snapshot: ${escapeHtml(generatedAt)}</span>
       </div>
-      <h1>Open Data B2B &amp; Compliance MCP Servers</h1>
+      <h1>Works Instantly Without API Keys — 52 US/EU Open-Data MCP Tools</h1>
       <p class="subtitle">
-        Twenty deterministic, zero-third-party-API-key remote Streamable HTTP MCP servers &amp; Apify Actors backed by FDIC BankFind Call Reports &amp; Failures, CPSC/NHTSA/FDA Recalls, SEC EDGAR (Form 8-K, Form D, Form 4 &amp; Form 13F-HR), US Federal Register API v1, US Treasury OFAC SLS (SDN, ALT, ADD, Consolidated Non-SDN), IRS Form 990 (ProPublica), CISA KEV + FIRST EPSS + NIST NVD, GLEIF LEI, USASpending, Grants.gov, CMS NPPES, US EPA ECHO, ClinicalTrials.gov, USITC HTS, EC VIES, EU TED, Socrata Municipal Portals, and RFC DNS/TLS/RDAP/BGP.
+        Run <code>npx -y open-data-mcp-servers --pack=hero</code> immediately for a <strong>3-row live preview</strong> directly from official US/EU public registries — or unlock <strong>5,000–10,000 full enriched records/month for $0 out-of-pocket</strong> via <strong>1-Click Apify Browser OAuth</strong> using Apify's included <strong>$5.00/mo free credit</strong>.
       </p>
+      <div class="callout-free">
+        <strong>Zero-Friction Conversion Funnel:</strong> Start with <strong>0 credentials</strong> in STDIO preview mode, then connect via <strong>1-Click Browser OAuth</strong> (no token copy-paste) for 500+ rows/call, multi-registry cross-enrichment, historical backfills, and composite risk scoring.
+      </div>
       <div class="hero-actions">
         <div class="install-box">
-          <span class="label">1-Click All-in-One OAuth MCP URL (Claude / Cursor / VS Code / Antigravity)</span>
+          <span class="label">1-Click Hero Stack OAuth MCP URL (Top 7 Servers · Zero Key)</span>
           <div class="copy-row">
-            <code>${escapeHtml(oauthAllUrl)}</code>
-            <button type="button" class="copy-btn" data-copy="${escapeHtml(oauthAllUrl)}">Copy URL</button>
+            <code>${escapeHtml(oauthHeroUrl)}</code>
+            <button type="button" class="copy-btn" data-copy="${escapeHtml(oauthHeroUrl)}">Copy Hero URL</button>
           </div>
         </div>
         <div class="install-box">
-          <span class="label">Install All 20 Agent Skills (skills.sh)</span>
+          <span class="label">Instant Zero-Key STDIO Preview CLI (Hero Pack)</span>
           <div class="copy-row">
-            <code>${escapeHtml(skillsCmd)}</code>
-            <button type="button" class="copy-btn" data-copy="${escapeHtml(skillsCmd)}">Copy CLI</button>
+            <code>npx -y open-data-mcp-servers --pack=hero</code>
+            <button type="button" class="copy-btn" data-copy="npx -y open-data-mcp-servers --pack=hero">Copy CLI</button>
           </div>
         </div>
       </div>
       <div class="cta-links">
-        <a class="btn primary" href="https://apify.com/desastreger" target="_blank" rel="noopener">Browse Apify Store ↗</a>
+        <a class="btn primary" href="https://apify.com/desastreger" target="_blank" rel="noopener">Get $5/mo Free Apify Credit ↗</a>
         <a class="btn" href="https://github.com/desastreger/open-data-mcp-servers" target="_blank" rel="noopener">GitHub Repository ↗</a>
         <a class="btn" href="https://agensi.io" target="_blank" rel="noopener">Agensi Marketplace ↗</a>
         <a class="btn" href="https://github.com/desastreger/open-data-mcp-servers/tree/main/templates/n8n" target="_blank" rel="noopener">n8n Workflows ↗</a>
         <a class="btn" href="https://github.com/desastreger/open-data-mcp-servers/blob/main/templates/clay/README.md" target="_blank" rel="noopener">Clay HTTP Recipes ↗</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Top 3 Hero Solution Stacks</h2>
+      <p class="section-note">Curated multi-registry workflows built for immediate ROI ($0.50–$1.00 / 1k records — 5,000 to 10,000 records/mo covered by Apify's free $5 credit).</p>
+      <div class="grid">
+        <article class="card stack-card">
+          <h3>1. FinTech KYB, OFAC Sanctions &amp; Bank Risk</h3>
+          <p class="card-desc">Screen vendors, UBOs, crypto wallets, and sponsor banks across GLEIF LEI, SEC EDGAR, US Treasury OFAC SDN/Consolidated lists, FDIC Call Reports, and CFPB complaints.</p>
+          <div class="tools-wrap">
+            <span class="tool-pill">us-kyb-compliance-dossier ($1/1k)</span>
+            <span class="tool-pill">ofac-sanctions-aml-pep-screener-mcp ($0.80/1k)</span>
+            <span class="tool-pill">fdic-bank-financial-health-screener ($0.80/1k)</span>
+          </div>
+          <div class="endpoint-box">
+            <span class="label">1-Click OAuth Stack URL</span>
+            <div class="copy-row">
+              <code>https://mcp.apify.com/?tools=desastreger/us-kyb-compliance-dossier,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/fdic-bank-financial-health-screener</code>
+              <button type="button" class="copy-btn" data-copy="https://mcp.apify.com/?tools=desastreger/us-kyb-compliance-dossier,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/fdic-bank-financial-health-screener">Copy</button>
+            </div>
+          </div>
+        </article>
+        <article class="card stack-card">
+          <h3>2. Venture Funding &amp; Real-Time SEC Triggers</h3>
+          <p class="card-desc">Catch newly funded startups from SEC Form D XML (excluding hedge/PE funds) plus public-company Item 1.05 cyber breaches, M&amp;A deals, and C-suite departures from Form 8-K.</p>
+          <div class="tools-wrap">
+            <span class="tool-pill">sec-form-d-funding-leads ($1/1k)</span>
+            <span class="tool-pill">sec-8k-material-events-cyber-ma-radar ($0.80/1k)</span>
+          </div>
+          <div class="endpoint-box">
+            <span class="label">1-Click OAuth Stack URL</span>
+            <div class="copy-row">
+              <code>https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/sec-8k-material-events-cyber-ma-radar</code>
+              <button type="button" class="copy-btn" data-copy="https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/sec-8k-material-events-cyber-ma-radar">Copy</button>
+            </div>
+          </div>
+        </article>
+        <article class="card stack-card">
+          <h3>3. GovCon Recompetes &amp; Commercial Permits</h3>
+          <p class="card-desc">Track expiring federal contracts 6–12 months before RFP release (USASpending + Grants.gov) and high-ticket solar, roofing &amp; HVAC building permits across 5 major US metros.</p>
+          <div class="tools-wrap">
+            <span class="tool-pill">federal-govcon-recompete-radar ($0.80/1k)</span>
+            <span class="tool-pill">us-metro-building-trade-permits ($0.50/1k)</span>
+          </div>
+          <div class="endpoint-box">
+            <span class="label">1-Click OAuth Stack URL</span>
+            <div class="copy-row">
+              <code>https://mcp.apify.com/?tools=desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits</code>
+              <button type="button" class="copy-btn" data-copy="https://mcp.apify.com/?tools=desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits">Copy</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Persona <code>--pack</code> Quick-Start Picker</h2>
+      <p class="section-note">Keep Claude/Cursor context windows focused (4–18 tools) and run instantly without API keys in 3-row live preview mode.</p>
+      <div class="pack-pills" id="pack-pills">
+        <button type="button" class="pack-pill active" data-pack="hero">hero (18 tools)</button>
+        <button type="button" class="pack-pill" data-pack="kyb-aml">kyb-aml (11 tools)</button>
+        <button type="button" class="pack-pill" data-pack="venture-sec">venture-sec (12 tools)</button>
+        <button type="button" class="pack-pill" data-pack="govcon-reg">govcon-reg (10 tools)</button>
+        <button type="button" class="pack-pill" data-pack="cyber-infra">cyber-infra (5 tools)</button>
+        <button type="button" class="pack-pill" data-pack="healthcare-safety">healthcare-safety (10 tools)</button>
+        <button type="button" class="pack-pill" data-pack="real-assets">real-assets (4 tools)</button>
+        <button type="button" class="pack-pill" data-pack="all">all (52 tools)</button>
+      </div>
+      <div class="hero-actions">
+        <div class="install-box">
+          <span class="label">Selected STDIO Command (Works Without API Key)</span>
+          <div class="copy-row">
+            <code id="pack-cli-code">npx -y open-data-mcp-servers --pack=hero</code>
+            <button type="button" class="copy-btn" id="pack-cli-copy" data-copy="npx -y open-data-mcp-servers --pack=hero">Copy CLI</button>
+          </div>
+        </div>
+        <div class="install-box">
+          <span class="label">Selected 1-Click Browser OAuth MCP URL ($5/mo Free Credit)</span>
+          <div class="copy-row">
+            <code id="pack-oauth-code">${escapeHtml(oauthHeroUrl)}</code>
+            <button type="button" class="copy-btn" id="pack-oauth-copy" data-copy="${escapeHtml(oauthHeroUrl)}">Copy OAuth URL</button>
+          </div>
+        </div>
+      </div>
+      <div class="install-box" style="margin-bottom: 12px;">
+        <span class="label">Install All 20 Agent Skills (skills.sh) · <span class="muted">${escapeHtml(skillsCmd)}</span> · All-20 OAuth: <a href="${escapeHtml(oauthAllUrl)}" target="_blank" rel="noopener">mcp.apify.com</a></span>
       </div>
     </section>
 
@@ -1228,6 +1340,29 @@ function buildHtml(generatedAt, catalog, sources) {
   </main>
 
   <script>
+    const PACK_SLUGS = {
+      hero: ['us-kyb-compliance-dossier','ofac-sanctions-aml-pep-screener-mcp','fdic-bank-financial-health-screener','sec-form-d-funding-leads','sec-8k-material-events-cyber-ma-radar','federal-govcon-recompete-radar','us-metro-building-trade-permits'],
+      'kyb-aml': ['us-kyb-compliance-dossier','ofac-sanctions-aml-pep-screener-mcp','fdic-bank-financial-health-screener','cross-border-tariff-eu-trade-mcp'],
+      'venture-sec': ['sec-form-d-funding-leads','sec-8k-material-events-cyber-ma-radar','sec-form4-insider-cluster-signals','sec-13f-institutional-whale-holdings'],
+      'govcon-reg': ['federal-govcon-recompete-radar','federal-register-regulatory-rule-radar','epa-echo-industrial-facility-compliance','irs-990-nonprofit-grantmaker-leads'],
+      'cyber-infra': ['cisa-kev-nvd-exploit-prioritizer-mcp','b2b-domain-mail-security-posture'],
+      'healthcare-safety': ['us-healthcare-practice-owners','fda-medtech-510k-approval-tracker','openalex-pubmed-expert-finder-mcp','cpsc-consumer-product-recall-monitor'],
+      'real-assets': ['us-metro-building-trade-permits','us-municipal-code-violation-distressed-leads'],
+      all: ${JSON.stringify(catalog.servers.map((s) => s.id))}
+    };
+    document.querySelectorAll('#pack-pills .pack-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#pack-pills .pack-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        const pack = pill.getAttribute('data-pack') || 'hero';
+        const cli = 'npx -y open-data-mcp-servers --pack=' + pack;
+        const oauth = 'https://mcp.apify.com/?tools=' + (PACK_SLUGS[pack] || PACK_SLUGS.all).map((s) => 'desastreger/' + s).join(',');
+        document.getElementById('pack-cli-code').textContent = cli;
+        document.getElementById('pack-cli-copy').setAttribute('data-copy', cli);
+        document.getElementById('pack-oauth-code').textContent = oauth;
+        document.getElementById('pack-oauth-copy').setAttribute('data-copy', oauth);
+      });
+    });
     document.querySelectorAll('.copy-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const value = btn.getAttribute('data-copy');

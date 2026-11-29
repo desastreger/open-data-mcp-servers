@@ -3,6 +3,38 @@
   "nodes": [
     {
       "parameters": {
+        "content": "## Quick Setup — 6,250 SEC 8-K Scans/Mo Free ($5/mo Apify Credit)\n1. Create a free Apify account at https://console.apify.com (**$5.00/mo free credit** included — covers ~6,250 Form 8-K events/mo at $0.80/1k).\n2. Copy your token from https://console.apify.com/settings/integrations and set n8n env var **`APIFY_TOKEN`** (or paste it into the `token` query param of **Scan SEC EDGAR Form 8-K Filings**).\n3. Monitors SEC EDGAR Form 8-K Item 1.05 (Cybersecurity), Item 1.01/2.01 (M&A), and Item 5.02 (C-Suite Changes).\n\n_Using Claude or Cursor? 1-Click OAuth MCP: `https://mcp.apify.com/?tools=desastreger/sec-8k-material-events-cyber-ma-radar`_",
+        "height": 230,
+        "width": 460,
+        "color": 4
+      },
+      "id": "e5f6a7b8-0009-4000-8000-000000000091",
+      "name": "Sticky Note — Apify Setup ($5/mo Free Credit)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Webhook & Materiality Customization\n- **Test POST payload:** `{\"eventCategory\": \"cybersecurity\", \"daysBack\": 30, \"maxResults\": 10}` (supports `ma`, `executive_change`, `distress`, or `ciksOrTickers`).\n- **Trigger Swap:** Replace the Webhook node with a Schedule Trigger + Slack node for automated daily Item 1.05 cyber breach briefings.\n- **Scoring Threshold:** Adjust `materialityScore >= 70` in the IF node.",
+        "height": 230,
+        "width": 460,
+        "color": 6
+      },
+      "id": "e5f6a7b8-0009-4000-8000-000000000092",
+      "name": "Sticky Note — Trigger & Threshold Customization",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        680,
+        20
+      ]
+    },
+    {
+      "parameters": {
         "httpMethod": "POST",
         "path": "sec-8k-trigger-scan",
         "responseMode": "responseNode",

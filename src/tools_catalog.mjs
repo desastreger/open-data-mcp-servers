@@ -3,8 +3,8 @@
 
 export const SERVER_INFO = Object.freeze({
   "name": "open-data-mcp-servers",
-  "version": "1.6.0",
-  "description": "Unified STDIO-to-Streamable-HTTP MCP router for 20 official US/EU public-registry & RFC security MCP servers (52 read-only tools)."
+  "version": "2.0.0",
+  "description": "Unified STDIO-to-Streamable-HTTP MCP router for 20 US/EU public-registry & RFC security MCP servers (52 read-only tools, instant 3-row Freemium Preview without API keys, and --pack persona bundles)."
 });
 
 export const TOOL_ROUTES = Object.freeze({
@@ -217,6 +217,64 @@ export const TOOL_ROUTES = Object.freeze({
     "endpoint": "https://desastreger--sec-8k-material-events-cyber-ma-radar.apify.actor/mcp"
   }
 });
+
+export const TOOL_PACKS = Object.freeze({
+  "all": null,
+  "hero": Object.freeze([
+    "us-kyb-compliance-dossier",
+    "ofac-sanctions-aml-pep-screener-mcp",
+    "fdic-bank-financial-health-screener",
+    "sec-form-d-funding-leads",
+    "sec-8k-material-events-cyber-ma-radar",
+    "federal-govcon-recompete-radar",
+    "us-metro-building-trade-permits"
+  ]),
+  "kyb-aml": Object.freeze([
+    "us-kyb-compliance-dossier",
+    "ofac-sanctions-aml-pep-screener-mcp",
+    "fdic-bank-financial-health-screener",
+    "cross-border-tariff-eu-trade-mcp"
+  ]),
+  "venture-sec": Object.freeze([
+    "sec-form-d-funding-leads",
+    "sec-8k-material-events-cyber-ma-radar",
+    "sec-form4-insider-cluster-signals",
+    "sec-13f-institutional-whale-holdings"
+  ]),
+  "govcon-reg": Object.freeze([
+    "federal-govcon-recompete-radar",
+    "federal-register-regulatory-rule-radar",
+    "epa-echo-industrial-facility-compliance",
+    "irs-990-nonprofit-grantmaker-leads"
+  ]),
+  "cyber-infra": Object.freeze([
+    "cisa-kev-nvd-exploit-prioritizer-mcp",
+    "b2b-domain-mail-security-posture"
+  ]),
+  "healthcare-safety": Object.freeze([
+    "us-healthcare-practice-owners",
+    "fda-medtech-510k-approval-tracker",
+    "openalex-pubmed-expert-finder-mcp",
+    "cpsc-consumer-product-recall-monitor"
+  ]),
+  "real-assets": Object.freeze([
+    "us-metro-building-trade-permits",
+    "us-municipal-code-violation-distressed-leads"
+  ])
+});
+
+export function resolvePackName(rawPack) {
+  const normalized = String(rawPack || "all").trim().toLowerCase();
+  return Object.hasOwn(TOOL_PACKS, normalized) ? normalized : "all";
+}
+
+export function getToolsForPack(rawPack) {
+  const packName = resolvePackName(rawPack);
+  const allowedSlugs = TOOL_PACKS[packName];
+  if (!allowedSlugs) return MCP_TOOLS;
+  const slugSet = new Set(allowedSlugs);
+  return MCP_TOOLS.filter((tool) => slugSet.has(TOOL_ROUTES[tool.name]?.slug));
+}
 
 export const MCP_TOOLS = Object.freeze([
   {

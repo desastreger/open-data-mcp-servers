@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.desastreger/open-data-mcp-servers",
   "title": "Open Data B2B & Compliance MCP Servers",
-  "description": "20 zero-key US/EU public-registry & compliance MCP servers (SEC 8-K, FDIC, Recalls, OFAC, FedReg).",
-  "version": "1.6.0",
+  "description": "52 zero-key US/EU public-registry MCP tools with instant 3-row live preview & persona packs.",
+  "version": "2.0.0",
   "websiteUrl": "https://desastreger.github.io/open-data-mcp-servers/",
   "repository": {
     "url": "https://github.com/desastreger/open-data-mcp-servers",
@@ -23,16 +23,22 @@
     {
       "registryType": "npm",
       "identifier": "open-data-mcp-servers",
-      "version": "1.6.0",
+      "version": "2.0.0",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "APIFY_TOKEN",
-          "description": "Apify API token used when calling live remote public-registry tools.",
+          "description": "Optional Apify API token for full 500+ row cloud mode ($5/mo free credit = 5k-10k rows/mo). Leave empty for instant 3-row live preview.",
           "isRequired": false,
           "isSecret": true
+        },
+        {
+          "name": "OPEN_DATA_PACK",
+          "description": "Optional persona tool-pack filter (all, hero, kyb-aml, venture-sec, govcon-reg, cyber-infra, healthcare-safety, real-assets).",
+          "isRequired": false,
+          "isSecret": false
         }
       ]
     }

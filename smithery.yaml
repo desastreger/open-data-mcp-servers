@@ -1,0 +1,40 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      apifyToken:
+        type: string
+        default: ""
+        description: >-
+          Optional Apify API token (https://console.apify.com/settings/integrations)
+          for full cloud mode (5,000–10,000 records/mo free via $5/mo Apify credit).
+          Leave empty for instant 3-row live Freemium Preview mode.
+      openDataPack:
+        type: string
+        default: "all"
+        enum:
+          - all
+          - hero
+          - kyb-aml
+          - venture-sec
+          - govcon-reg
+          - cyber-infra
+          - healthcare-safety
+          - real-assets
+        description: >-
+          Optional persona tool-pack filter (--pack / OPEN_DATA_PACK). Defaults to
+          "all" (52 tools); use "hero" or a domain pack to keep context windows lean.
+  commandFunction:
+    # A JS function that produces the CLI command based on the given config to start the MCP on stdio.
+    |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'open-data-mcp-servers', `--pack=${config.openDataPack || 'all'}`],
+      env: {
+        ...(config.apifyToken ? { APIFY_TOKEN: config.apifyToken } : {}),
+        OPEN_DATA_PACK: config.openDataPack || 'all'
+      }
+    })

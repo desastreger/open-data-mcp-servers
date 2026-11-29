@@ -3,6 +3,38 @@
   "nodes": [
     {
       "parameters": {
+        "content": "## Quick Setup — 6,250 Bank Checks/Mo Free ($5/mo Apify Credit)\n1. Create a free Apify account at https://console.apify.com (**$5.00/mo free credit** included — covers ~6,250 bank checks/mo at $0.80/1k).\n2. Copy your token from https://console.apify.com/settings/integrations and set n8n env var **`APIFY_TOKEN`** (or paste it into the `token` query param of **Screen Counterparty Banks via FDIC API**).\n3. Set **`SLACK_WEBHOOK_URL`** in n8n env vars for automated treasury risk alerts.\n\n_Using Claude or Cursor? 1-Click OAuth MCP: `https://mcp.apify.com/?tools=desastreger/fdic-bank-financial-health-screener`_",
+        "height": 230,
+        "width": 460,
+        "color": 4
+      },
+      "id": "e5f6a7b8-0007-4000-8000-000000000091",
+      "name": "Sticky Note — Apify Setup ($5/mo Free Credit)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Treasury Watchlist & Alert Customization\n- **Watchlist:** Edit `bankNames` (or pass `certNumbers` / `states` / `minAssetsMillions`) inside **Screen Counterparty Banks via FDIC API**.\n- **Schedule:** Adjust `Daily 08:00 Treasury Check` to your preferred morning check-in time.\n- **Alert Rule:** Triggers when `bankHealthScore < 65` OR `failedBank === true` (using FDIC Call Report `RBC1AAJ`, `ROA`, non-current loans & CFPB complaints).",
+        "height": 230,
+        "width": 460,
+        "color": 6
+      },
+      "id": "e5f6a7b8-0007-4000-8000-000000000092",
+      "name": "Sticky Note — Watchlist & Threshold Customization",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        680,
+        20
+      ]
+    },
+    {
+      "parameters": {
         "rule": {
           "interval": [
             {

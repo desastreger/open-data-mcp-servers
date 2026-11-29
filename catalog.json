@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.github.desastreger/open-data-mcp-servers",
   "title": "Open Data B2B & Compliance MCP Servers",
-  "description": "20 production-ready, zero-key remote Streamable HTTP MCP servers & Apify Actors backed by official US/EU government registries and RFC protocols.",
-  "version": "1.6.0",
+  "description": "20 production-ready, zero-key remote Streamable HTTP MCP servers & Apify Actors backed by official US/EU government registries and RFC protocols, with instant 3-row Freemium Local Preview.",
+  "version": "2.0.0",
   "repository": {
     "url": "https://github.com/desastreger/open-data-mcp-servers",
     "source": "github"

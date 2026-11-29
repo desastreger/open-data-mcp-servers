@@ -3,6 +3,38 @@
   "nodes": [
     {
       "parameters": {
+        "content": "## Quick Setup — 5,000 Records/Mo Free ($5/mo Apify Credit)\n1. Create a free Apify account at https://console.apify.com (**$5.00/mo free platform credit** included — covers ~5,000 SEC Form D leads/mo at $1/1k).\n2. Copy your token from https://console.apify.com/settings/integrations and set n8n env var **`APIFY_TOKEN`** (or paste it directly into the `token` query param of **Fetch SEC Form D Funded Startups**).\n3. Set **`SLACK_WEBHOOK_URL`** in n8n env vars (or replace the URL in the final Slack node).\n\n_Using Claude or Cursor instead? Connect via 1-Click OAuth MCP: `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads`_",
+        "height": 230,
+        "width": 440,
+        "color": 4
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000091",
+      "name": "Sticky Note — Apify Setup ($5/mo Free Credit)",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        200,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Customization Tips\n- **Schedule:** Change `Daily 09:00 Schedule` to hourly/weekly or swap for a Webhook trigger.\n- **Filters:** Edit JSON body in **Fetch SEC Form D Funded Startups** (`daysBack`, `minAmountSold`, `states`, `industries`). `operatingCompaniesOnly: true` automatically excludes pooled hedge/PE funds.\n- **Alert Threshold:** Adjust `250000` in **Filter >= $250k Closed** for seed vs. Series A/B thresholds.",
+        "height": 230,
+        "width": 440,
+        "color": 6
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000092",
+      "name": "Sticky Note — Trigger & Filter Customization",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        680,
+        20
+      ]
+    },
+    {
+      "parameters": {
         "rule": {
           "interval": [
             {

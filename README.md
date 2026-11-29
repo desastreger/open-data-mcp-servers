@@ -1,18 +1,54 @@
-# Open Data B2B & Compliance MCP Servers + Apify Actors
+# Open Data B2B & Compliance MCP Servers + Apify Actors (`v2.0.0`)
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/desastreger-open-data-mcp-servers-fy4dv2?v=58aa41fe4cae2c2c264b540e16a76cc8)](https://m8ven.ai/mcp/desastreger-open-data-mcp-servers-fy4dv2?s=readme)
 [![Live Showcase](https://img.shields.io/badge/Live_Showcase-GitHub_Pages-0ea5e9)](https://desastreger.github.io/open-data-mcp-servers/)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.desastreger-10b981)](https://registry.modelcontextprotocol.io/)
 
-Twenty production-grade, **100% deterministic, zero-third-party-API-key** remote **Streamable HTTP Model Context Protocol (MCP)** servers (plus a zero-dependency **52-tool local STDIO MCP router** in [`src/index.mjs`](./src/index.mjs)) and Apify Store Actors backed exclusively by official US/EU public-domain registries and RFC network protocols.
+**Works Instantly Without API Keys (3-Row Live Preview) — Unlock 5,000–10,000 Full Records/Mo Free via 1-Click Apify OAuth ($5/mo Included Credit).**
 
-- **Interactive Showcase & Daily Live Data:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
+Twenty production-grade, **100% deterministic, zero-third-party-API-key** remote **Streamable HTTP Model Context Protocol (MCP)** servers (plus a zero-dependency **52-tool local STDIO MCP router** in [`src/index.mjs`](./src/index.mjs) with **Persona `--pack` bundles** and **Zero-Key 3-Row Live Preview**) backed exclusively by official US/EU public-domain registries and RFC network protocols.
+
+- **Interactive Showcase, Pack Picker & Daily Live Data:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 - **Daily Live Registry Snapshot:** [`samples/LATEST_SNAPSHOT.md`](./samples/LATEST_SNAPSHOT.md) *(refreshed daily at `07:15 UTC` via GitHub Actions)*
-- **1-Click All-in-One OAuth MCP URL (Zero API Key Needed):** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
+- **1-Click Hero Stack OAuth MCP URL (Top 7 Flagship Servers, Zero API Key):** `https://mcp.apify.com/?tools=desastreger/us-kyb-compliance-dossier,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/fdic-bank-financial-health-screener,desastreger/sec-form-d-funding-leads,desastreger/sec-8k-material-events-cyber-ma-radar,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits`
+- **1-Click All-20-Servers OAuth MCP URL:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
-> [!IMPORTANT]
-> **Early-Adopter Launch Pricing (`$0.50–$1.00 / 1,000 records`) — Limited Launch Window:**
-> All 20 MCP servers & Apify Actors are currently live at **early-adopter launch rates (`$0.50–$1.00` per 1,000 records)** so early adopters can integrate and benchmark at near-compute cost. Once initial launch benchmarks are met, pricing will step up to our permanent **standard rates (`$1.50–$2.50` per 1,000 records)** — which still remain **75%–95% cheaper** than comparable Apify Store scrapers (`$10–$80/1k`).
+> [!TIP]
+> **Two Frictionless Ways to Start for `$0` Out-of-Pocket:**
+> 1. **Zero-Key Instant Local Preview (`npx -y open-data-mcp-servers --pack=hero`):** Run immediately with **no `APIFY_TOKEN`** — every tool call returns up to **3 real live preview records** directly from official `.gov`/`.eu`/RFC APIs (`isError: false`).
+> 2. **1-Click Browser OAuth (`$5.00/mo` Free Apify Credit = 5,000–10,000 Full Records/Mo):** Connect via `https://mcp.apify.com/?tools=desastreger/<slug>` (or set `APIFY_TOKEN` from [Apify Integrations](https://console.apify.com/settings/integrations)) to unlock **500+ rows/call**, multi-registry cross-enrichment, historical backfills, and composite risk scoring using Apify's included **$5.00/mo free platform credit** ($0.50–$1.00 / 1k launch rates).
+
+---
+
+## Top 3 Hero Solution Stacks
+
+| Hero Stack | Included MCP Servers & Launch Price | Best For | 1-Click OAuth / STDIO Pack |
+| :--- | :--- | :--- | :--- |
+| **1. FinTech KYB, OFAC & Bank Risk** | **[US KYB Dossier](./servers/us-kyb-compliance-dossier/README.md)** (`$1/1k`) · **[OFAC AML & Crypto](./servers/ofac-sanctions-aml-pep-screener-mcp/README.md)** (`$0.80/1k`) · **[FDIC Bank Health](./servers/fdic-bank-financial-health-screener/README.md)** (`$0.80/1k`) | Vendor onboarding, treasury counterparty checks, crypto wallet AML screening | `--pack=kyb-aml` · [1-Click OAuth](https://mcp.apify.com/?tools=desastreger/us-kyb-compliance-dossier,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/fdic-bank-financial-health-screener) |
+| **2. Venture Funding & SEC 8-K Triggers** | **[SEC Form D Startup Funding](./servers/sec-form-d-funding-leads/README.md)** (`$1/1k`) · **[SEC Form 8-K Cyber/M&A](./servers/sec-8k-material-events-cyber-ma-radar/README.md)** (`$0.80/1k`) | Outbound RevOps timing, VC deal sourcing, Item 1.05 cyber & C-suite alerts | `--pack=venture-sec` · [1-Click OAuth](https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/sec-8k-material-events-cyber-ma-radar) |
+| **3. GovCon Recompetes & Trade Permits** | **[GovCon Recompete Radar](./servers/federal-govcon-recompete-radar/README.md)** (`$0.80/1k`) · **[Metro Building Permits](./servers/us-metro-building-trade-permits/README.md)** (`$0.50/1k`) | Federal capture teams, commercial solar/roofing/HVAC contractors | `--pack=hero` · [1-Click OAuth](https://mcp.apify.com/?tools=desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits) |
+
+---
+
+## Persona `--pack` Quick-Start Picker (Keep Context Windows Lean)
+
+Avoid loading all 52 tools at once in Claude Desktop or Cursor — pass `--pack=<name>` (or `OPEN_DATA_PACK=<name>`) to expose a focused bundle:
+
+| `--pack` Value | Tools Loaded | Included Servers |
+| :--- | :--- | :--- |
+| **`hero`** *(Recommended)* | **18 tools** | `us-kyb-compliance-dossier`, `ofac-sanctions-aml-pep-screener-mcp`, `fdic-bank-financial-health-screener`, `sec-form-d-funding-leads`, `sec-8k-material-events-cyber-ma-radar`, `federal-govcon-recompete-radar`, `us-metro-building-trade-permits` |
+| **`kyb-aml`** | **11 tools** | `us-kyb-compliance-dossier`, `ofac-sanctions-aml-pep-screener-mcp`, `fdic-bank-financial-health-screener`, `cross-border-tariff-eu-trade-mcp` |
+| **`venture-sec`** | **12 tools** | `sec-form-d-funding-leads`, `sec-8k-material-events-cyber-ma-radar`, `sec-form4-insider-cluster-signals`, `sec-13f-institutional-whale-holdings` |
+| **`govcon-reg`** | **10 tools** | `federal-govcon-recompete-radar`, `federal-register-regulatory-rule-radar`, `epa-echo-industrial-facility-compliance`, `irs-990-nonprofit-grantmaker-leads` |
+| **`cyber-infra`** | **5 tools** | `cisa-kev-nvd-exploit-prioritizer-mcp`, `b2b-domain-mail-security-posture` |
+| **`healthcare-safety`** | **10 tools** | `us-healthcare-practice-owners`, `fda-medtech-510k-approval-tracker`, `openalex-pubmed-expert-finder-mcp`, `cpsc-consumer-product-recall-monitor` |
+| **`real-assets`** | **4 tools** | `us-metro-building-trade-permits`, `us-municipal-code-violation-distressed-leads` |
+| **`all`** *(Default)* | **52 tools** | All 20 servers (100% backward-compatible default) |
+
+```bash
+# Instant zero-key 3-row live preview with the Hero stack:
+npx -y open-data-mcp-servers --pack=hero
+```
 
 ## Why These MCP Servers?
 
@@ -139,18 +175,18 @@ For headless agents, CI pipelines, or direct token-authenticated requests, repla
 }
 ```
 
-### Option 3: Unified Local STDIO Router (All 52 Read-Only Tools via One Entrypoint)
+### Option 3: Unified Local STDIO Router (Zero-Key 3-Row Preview + `--pack` Persona Bundles)
 
-For MCP clients that prefer local `stdio` transport, run the zero-dependency router in [`src/index.mjs`](./src/index.mjs):
+For MCP clients that prefer local `stdio` transport, run the zero-dependency router in [`src/index.mjs`](./src/index.mjs). Omit `APIFY_TOKEN` for instant **3-row Freemium Local Preview**, or add `APIFY_TOKEN` (using Apify's free `$5.00/mo` credit = 5,000–10,000 records/mo) for full 500+ row cloud enrichment:
 
 ```json
 {
   "mcpServers": {
     "open-data-mcp-router": {
       "command": "npx",
-      "args": ["-y", "open-data-mcp-servers"],
+      "args": ["-y", "open-data-mcp-servers", "--pack=hero"],
       "env": {
-        "APIFY_TOKEN": "<YOUR_APIFY_TOKEN>"
+        "APIFY_TOKEN": ""
       }
     }
   }

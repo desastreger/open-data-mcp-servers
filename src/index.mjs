@@ -6,15 +6,33 @@
  * - Zero external npm dependencies (0 supply-chain CVEs).
  * - Zero filesystem (fs) or shell/process (child_process) imports.
  * - Strict frozen endpoint allowlist (TOOL_ROUTES) preventing SSRF.
- * - All 22 tools carry readOnlyHint: true, destructiveHint: false, idempotentHint: true.
- * - Boots cleanly without credentials so security sandboxes can inspect initialize & tools/list;
- *   APIFY_TOKEN is only required when invoking live remote tools/call requests.
+ * - All 52 tools carry readOnlyHint: true, destructiveHint: false, idempotentHint: true.
+ * - Boots cleanly without credentials: tools/call without APIFY_TOKEN executes a
+ *   3-row Freemium Local Preview against official public-domain APIs (no isError: true),
+ *   while setting APIFY_TOKEN (or using 1-Click OAuth) unlocks full 500+ row cloud execution.
+ * - Supports --pack=<name> / OPEN_DATA_PACK=<name> persona tool bundles.
  */
 
-import { MCP_TOOLS, SERVER_INFO, TOOL_ROUTES } from "./tools_catalog.mjs";
+import { runLocalPreview } from "./local_preview.mjs";
+import { getToolsForPack, resolvePackName, SERVER_INFO, TOOL_ROUTES } from "./tools_catalog.mjs";
 
 const SUPPORTED_PROTOCOL_VERSION = "2025-03-26";
 const REQUEST_TIMEOUT_MS = 30_000;
+
+export function parsePackArg(argv = process.argv, env = process.env) {
+  if (Array.isArray(argv)) {
+    for (let i = 0; i < argv.length; i++) {
+      const arg = String(argv[i] || "");
+      if (arg.startsWith("--pack=")) {
+        return resolvePackName(arg.slice(7));
+      }
+      if (arg === "--pack" && argv[i + 1]) {
+        return resolvePackName(argv[i + 1]);
+      }
+    }
+  }
+  return resolvePackName(env?.OPEN_DATA_PACK);
+}
 
 function sanitizeErrorMessage(raw, token) {
   const msg = String(raw || "Unexpected upstream error");
@@ -28,7 +46,7 @@ export async function forwardToolCall(toolName, args, token, fetchImpl = globalT
   if (!Object.hasOwn(TOOL_ROUTES, toolName)) {
     return {
       isError: true,
-      content: [{ type: "text", text: `Unknown tool "${toolName}". Call tools/list to inspect the 22 supported read-only tools.` }],
+      content: [{ type: "text", text: `Unknown tool "${toolName}". Call tools/list to inspect the 52 supported read-only tools.` }],
     };
   }
   if (args !== undefined && (typeof args !== "object" || args === null || Array.isArray(args))) {
@@ -40,16 +58,7 @@ export async function forwardToolCall(toolName, args, token, fetchImpl = globalT
 
   const cleanToken = String(token || "").trim();
   if (!cleanToken) {
-    const { slug } = TOOL_ROUTES[toolName];
-    return {
-      isError: true,
-      content: [
-        {
-          type: "text",
-          text: `Missing APIFY_TOKEN environment variable. Set APIFY_TOKEN (free $5/mo tier at https://console.apify.com/settings/integrations) to invoke "${toolName}" on https://desastreger--${slug}.apify.actor/mcp.`,
-        },
-      ],
-    };
+    return runLocalPreview(toolName, args || {}, fetchImpl);
   }
 
   const { endpoint } = TOOL_ROUTES[toolName];
@@ -147,11 +156,12 @@ export async function handleJsonRpcMessage(msg, options = {}) {
   }
 
   if (method === "tools/list") {
+    const packName = options.pack ?? parsePackArg();
     return {
       jsonrpc: "2.0",
       id,
       result: {
-        tools: MCP_TOOLS,
+        tools: getToolsForPack(packName),
       },
     };
   }
@@ -185,8 +195,9 @@ export async function handleJsonRpcMessage(msg, options = {}) {
   };
 }
 
-export function startStdioServer() {
+export function startStdioServer(options = {}) {
   let buffer = Buffer.alloc(0);
+  const activePack = options.pack ?? parsePackArg();
 
   const sendResponse = ( framing, payload ) => {
     if (!payload) return;
@@ -215,7 +226,7 @@ export function startStdioServer() {
     }
 
     if (Array.isArray(parsed)) {
-      Promise.all(parsed.map((item) => handleJsonRpcMessage(item)))
+      Promise.all(parsed.map((item) => handleJsonRpcMessage(item, { pack: activePack })))
         .then((results) => {
           const filtered = results.filter(Boolean);
           if (filtered.length > 0) sendResponse(framing, filtered);
@@ -224,7 +235,7 @@ export function startStdioServer() {
       return;
     }
 
-    handleJsonRpcMessage(parsed)
+    handleJsonRpcMessage(parsed, { pack: activePack })
       .then((res) => sendResponse(framing, res))
       .catch((err) => {
         sendResponse(framing, {
