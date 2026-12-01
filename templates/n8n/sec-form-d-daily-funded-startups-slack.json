@@ -1,188 +1,1135 @@
 {
-  "name": "SEC Form D Daily Funded Startups to Slack",
+  "name": "Score SEC Form D funded startups with KYB, OFAC, OpenAI, Google Sheets and Slack",
   "nodes": [
     {
-      "parameters": {
-        "content": "## Quick Setup — 5,000 Records/Mo Free ($5/mo Apify Credit)\n1. Create a free Apify account at https://console.apify.com (**$5.00/mo free platform credit** included — covers ~5,000 SEC Form D leads/mo at $1/1k).\n2. Copy your token from https://console.apify.com/settings/integrations and set n8n env var **`APIFY_TOKEN`** (or paste it directly into the `token` query param of **Fetch SEC Form D Funded Startups**).\n3. Set **`SLACK_WEBHOOK_URL`** in n8n env vars (or replace the URL in the final Slack node).\n\n_Using Claude or Cursor instead? Connect via 1-Click OAuth MCP: `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads`_",
-        "height": 230,
-        "width": 440,
-        "color": 4
-      },
-      "id": "a1b2c3d4-0001-4000-8000-000000000091",
-      "name": "Sticky Note — Apify Setup ($5/mo Free Credit)",
+      "id": "ef100001-0000-4000-8000-000000000001",
+      "name": "Note: Main workflow overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        200,
-        20
-      ]
+        -688,
+        224
+      ],
+      "parameters": {
+        "width": 624,
+        "height": 928,
+        "content": "## Score SEC Form D funded startups with KYB, OFAC, OpenAI, Google Sheets and Slack\n\nMonitors daily US SEC EDGAR Form D private funding filings via Apify, enriches each operating startup with corporate KYB verification and US Treasury OFAC screening, scores ICP fit with an OpenAI agent, syncs Google Sheets, and routes Slack partner approvals.\n\n### How it works\n1. A **daily schedule** or manual run loads filter thresholds, sheet IDs, Slack channels, and ICP criteria from **Config**.\n2. **Fetch SEC Form D startups** collects recent Regulation D operating-company filings and **Normalize and deduplicate filings** drops repeats using 30-day accession memory.\n3. Inside **Loop over funded startups**, each issuer is enriched with **US KYB entity verification** (GLEIF LEI, SEC CIK, federal awards) and **OFAC SDN/AML screening** on both the company and executive officer.\n4. **AI deal analyst** blends deterministic round/KYB scoring with a structured investment brief and founder outreach opener.\n5. Every dossier is upserted to **Google Sheets**, then **Route by compliance and ICP tier** escalates OFAC hits, sends **Hot** deals to Slack for Approve/Pass sign-off, and posts **Warm** leads to watchlist.\n6. **Error Trigger** alerts Slack if any run fails.\n\n### Setup\n- [ ] Create an **HTTP Header Auth** credential (`Authorization: Bearer <YOUR_APIFY_TOKEN>`) and attach it to the three Apify HTTP Request nodes.\n- [ ] Connect **OpenAI**, **Google Sheets**, and **Slack** credentials on their nodes.\n- [ ] Fill `googleSheetId`, `sheetTab`, Slack channel IDs, and `icpThesis` in **Config**, then test via **Run manually**.\n\n### Customization\n- Tune `minAmountSold` and `hotScore` in **Config**, or swap Google Sheets for HubSpot/Attio.\n\n**Disclosure:** Maintained by the creator of the `desastreger` Apify actors (pay-per-event tools; Apify's free $5/mo credit covers ~1,500–5,000 records/mo—check Store pages for current pricing before scheduling)."
+      }
     },
     {
-      "parameters": {
-        "content": "## Customization Tips\n- **Schedule:** Change `Daily 09:00 Schedule` to hourly/weekly or swap for a Webhook trigger.\n- **Filters:** Edit JSON body in **Fetch SEC Form D Funded Startups** (`daysBack`, `minAmountSold`, `states`, `industries`). `operatingCompaniesOnly: true` automatically excludes pooled hedge/PE funds.\n- **Alert Threshold:** Adjust `250000` in **Filter >= $250k Closed** for seed vs. Series A/B thresholds.",
-        "height": 230,
-        "width": 440,
-        "color": 6
-      },
-      "id": "a1b2c3d4-0001-4000-8000-000000000092",
-      "name": "Sticky Note — Trigger & Filter Customization",
+      "id": "ef100001-0000-4000-8000-000000000002",
+      "name": "Note: 1. Triggers and configuration",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        680,
-        20
-      ]
+        0,
+        224
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 544,
+        "height": 496,
+        "content": "## 1. Triggers and configuration\nRuns on a daily morning schedule or manual test trigger. All filter thresholds, sheet IDs, Slack channels, and ICP criteria live in Config."
+      }
     },
     {
+      "id": "ef100001-0000-4000-8000-000000000003",
+      "name": "Note: 2. Ingest and deduplicate SEC Form D filings",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        592,
+        224
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 992,
+        "height": 560,
+        "content": "## 2. Ingest and deduplicate SEC Form D filings\nQueries operating-company Regulation D filings via Apify, normalizes capital raised and officer contacts, and drops accession numbers seen in the last 30 days."
+      }
+    },
+    {
+      "id": "ef100001-0000-4000-8000-000000000004",
+      "name": "Note: 3. Enrich corporate KYB and OFAC compliance",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1632,
+        224
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 1232,
+        "height": 560,
+        "content": "## 3. Enrich corporate KYB and OFAC compliance\nIterates one startup at a time to cross-check GLEIF LEI / SEC / federal award records and screen both the issuer and primary executive against US Treasury OFAC lists."
+      }
+    },
+    {
+      "id": "ef100001-0000-4000-8000-000000000005",
+      "name": "Note: 4. Score with AI deal analyst",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2912,
+        224
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 784,
+        "height": 640,
+        "content": "## 4. Score with AI deal analyst\nCombines deterministic round/KYB rule scoring with a structured OpenAI agent memo and tailored cold outreach opener, then loops back until all startups are processed."
+      }
+    },
+    {
+      "id": "ef100001-0000-4000-8000-000000000006",
+      "name": "Note: 5. Sync Google Sheets CRM and route Slack review",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3744,
+        224
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 1296,
+        "height": 752,
+        "content": "## 5. Sync Google Sheets CRM and route Slack review\nUpserts every enriched dossier into Google Sheets, escalates OFAC/compliance flags, sends Hot deals to Slack for interactive Approve/Dismiss sign-off, and posts Warm deals to watchlist."
+      }
+    },
+    {
+      "id": "ef100001-0000-4000-8000-000000000007",
+      "name": "Note: 6. Capture execution errors",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        848
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 768,
+        "height": 304,
+        "content": "## 6. Capture execution errors\nCatches any failed workflow execution and posts the failing node, error message, and execution URL to your Slack alerts channel."
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000001",
+      "name": "Daily 08:30 schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        64,
+        384
+      ],
+      "notesInFlow": true,
+      "notes": "Runs every morning at 08:30 local workflow time.",
       "parameters": {
         "rule": {
           "interval": [
             {
               "field": "days",
-              "triggerAtHour": 9
+              "triggerAtHour": 8,
+              "triggerAtMinute": 30
             }
           ]
         }
-      },
-      "id": "a1b2c3d4-0001-4000-8000-000000000001",
-      "name": "Daily 09:00 Schedule",
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.2,
-      "position": [
-        240,
-        300
-      ]
+      }
     },
     {
+      "id": "ef200001-0000-4000-8000-000000000002",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        64,
+        560
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000003",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        336,
+        464
+      ],
+      "notesInFlow": true,
+      "notes": "Central settings: SEC filters, scoring thresholds, Sheet & Slack IDs.",
       "parameters": {
-        "method": "POST",
-        "url": "https://api.apify.com/v2/acts/desastreger~sec-form-d-funding-leads/run-sync-get-dataset-items",
-        "sendQuery": true,
-        "queryParameters": {
-          "parameters": [
+        "options": {},
+        "assignments": {
+          "assignments": [
             {
-              "name": "token",
-              "value": "={{$env.APIFY_TOKEN}}"
+              "id": "cf000001-0000-4000-8000-000000000001",
+              "name": "apifyApiBase",
+              "type": "string",
+              "value": "https://api.apify.com"
+            },
+            {
+              "id": "cf000001-0000-4000-8000-000000000002",
+              "name": "daysBack",
+              "type": "number",
+              "value": 2
+            },
+            {
+              "id": "cf000001-0000-4000-8000-000000000003",
+              "name": "maxResults",
+              "type": "number",
+              "value": 10
+            },
+            {
+              "id": "cf000001-0000-4000-8000-000000000004",
+              "name": "minAmountSold",
+              "type": "number",
+              "value": 500000
+            },
+            {
+              "id": "cf000001-0000-4000-8000-000000000005",
+              "name": "dedupeMemoryDays",
+              "type": "number",
+              "value": 30
+            },
+            {
+              "id": "cf000001-0000-4000-8000-000000000006",
+              "name": "hotScore",
+              "type": "number",
+              "value": 70
+            },
+            {
+              "id": "cf000001-0000-4000-8000-000000000007",
+              "name": "ofacMinMatchScore",
+              "type": "number",
+              "value": 85
+            },
+            {
+              "id": "cf000001-0000-4000-8000-000000000008",
+              "name": "icpThesis",
+              "type": "string",
+              "value": "US operating B2B software, healthcare, industrial, and fintech companies raising $500k–$25M in fresh equity capital with verified executive leadership."
+            },
+            {
+              "id": "cf000001-0000-4000-8000-000000000009",
+              "name": "googleSheetId",
+              "type": "string",
+              "value": "PASTE_YOUR_GOOGLE_SHEET_ID"
+            },
+            {
+              "id": "cf000001-0000-4000-8000-000000000010",
+              "name": "sheetTab",
+              "type": "string",
+              "value": "Deals"
+            },
+            {
+              "id": "cf000001-0000-4000-8000-000000000011",
+              "name": "slackDealsChannelId",
+              "type": "string",
+              "value": "PASTE_DEALS_SLACK_CHANNEL_ID"
+            },
+            {
+              "id": "cf000001-0000-4000-8000-000000000012",
+              "name": "slackComplianceChannelId",
+              "type": "string",
+              "value": "PASTE_COMPLIANCE_SLACK_CHANNEL_ID"
+            },
+            {
+              "id": "cf000001-0000-4000-8000-000000000013",
+              "name": "slackAlertsChannelId",
+              "type": "string",
+              "value": "PASTE_ALERTS_SLACK_CHANNEL_ID"
             }
           ]
-        },
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Content-Type",
-              "value": "application/json"
-            }
-          ]
-        },
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "{\n  \"daysBack\": 2,\n  \"maxResults\": 25,\n  \"operatingCompaniesOnly\": true,\n  \"minAmountSold\": 250000,\n  \"includeSecEntityMetadata\": true,\n  \"enrichWithFederalAwards\": true\n}",
-        "options": {
-          "timeout": 120000
         }
-      },
-      "id": "a1b2c3d4-0001-4000-8000-000000000002",
-      "name": "Fetch SEC Form D Funded Startups",
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000004",
+      "name": "Fetch SEC Form D startups",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        480,
-        300
-      ]
+        656,
+        464
+      ],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notesInFlow": true,
+      "notes": "Queries SEC EDGAR Form D operating startups via Apify.",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "apify-header-auth",
+          "name": "Apify API Bearer Token"
+        }
+      },
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.apifyApiBase }}/v2/acts/desastreger~sec-form-d-funding-leads/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ daysBack: $('Config').first().json.daysBack, maxResults: $('Config').first().json.maxResults, operatingCompaniesOnly: true, includeAmendments: false, minAmountSold: $('Config').first().json.minAmountSold, includeSecEntityMetadata: true, enrichWithFederalAwards: true }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      }
     },
     {
+      "id": "ef200001-0000-4000-8000-000000000005",
+      "name": "Normalize and deduplicate filings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        912,
+        464
+      ],
+      "notesInFlow": true,
+      "notes": "Drops accession numbers seen within 30 days and calculates base round score.",
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\nconst store = $getWorkflowStaticData('global');\nconst now = Date.now();\nconst ttlMs = (Number(cfg.dedupeMemoryDays) || 30) * 86400 * 1000;\nstore.seenAccessions = store.seenAccessions || {};\n\nfor (const [acc, ts] of Object.entries(store.seenAccessions)) {\n  if (now - ts > ttlMs) delete store.seenAccessions[acc];\n}\n\nconst fresh = [];\nfor (const item of $input.all()) {\n  const r = item.json || {};\n  const acc = String(r.accessionNumber || '').trim();\n  if (!acc || r.isPooledInvestmentFund === true) continue;\n  if (store.seenAccessions[acc]) continue;\n  store.seenAccessions[acc] = now;\n\n  const amountSold = Number(r.totalAmountSold || 0);\n  const offeringAmount = Number(r.totalOfferingAmount || amountSold || 0);\n  let roundStage = 'Seed ($500k–$2M)';\n  let ruleScore = 35;\n  if (amountSold >= 15000000) {\n    roundStage = 'Growth ($15M+)';\n    ruleScore = 65;\n  } else if (amountSold >= 2000000) {\n    roundStage = 'Series A/B ($2M–$15M)';\n    ruleScore = 55;\n  }\n  if (r.primaryContactName) ruleScore += 10;\n  if (!r.isAmendment) ruleScore += 5;\n\n  fresh.push({\n    json: {\n      _hasNew: true,\n      accessionNumber: acc,\n      cik: r.cik || '',\n      companyName: r.companyName || 'Unknown Issuer',\n      entityType: r.entityType || 'Corporation',\n      industryGroup: r.industryGroup || 'Operating Business',\n      jurisdictionOfInc: r.jurisdictionOfInc || '',\n      state: r.address?.state || r.state || '',\n      filingDate: r.filingDate || '',\n      dateOfFirstSale: r.dateOfFirstSale || '',\n      amountSoldUsd: amountSold,\n      offeringAmountUsd: offeringAmount,\n      investorCount: Number(r.investorCount || 0),\n      roundStage,\n      primaryContactName: r.primaryContactName || '',\n      primaryContactTitle: r.primaryContactTitle || '',\n      phone: r.phone || '',\n      edgarFilingUrl: r.edgarFilingUrl || (r.cik ? `https://www.sec.gov/edgar/browse/?CIK=${r.cik}` : ''),\n      ruleScore\n    }\n  });\n}\n\nif (fresh.length === 0) {\n  return [{ json: { _hasNew: false, skippedReason: 'No unseen Form D filings matched filters' } }];\n}\nreturn fresh;"
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000006",
+      "name": "Any new startups today?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1168,
+        464
+      ],
       "parameters": {
         "conditions": {
           "options": {
             "caseSensitive": true,
             "leftValue": "",
-            "typeValidation": "strict"
+            "typeValidation": "strict",
+            "version": 2
           },
           "conditions": [
             {
-              "id": "cond-amount-sold",
-              "leftValue": "={{ Number($json.totalAmountSold || 0) }}",
-              "rightValue": 250000,
+              "id": "cd000001-0000-4000-8000-000000000001",
+              "leftValue": "={{ $json._hasNew }}",
+              "rightValue": true,
               "operator": {
-                "type": "number",
-                "operation": "gte"
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
               }
             }
           ],
           "combinator": "and"
-        }
-      },
-      "id": "a1b2c3d4-0001-4000-8000-000000000003",
-      "name": "Filter >= $250k Closed",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2,
-      "position": [
-        720,
-        300
-      ]
+        },
+        "options": {}
+      }
     },
     {
+      "id": "ef200001-0000-4000-8000-000000000007",
+      "name": "No new filings today",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1424,
+        608
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000008",
+      "name": "Loop over funded startups",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1696,
+        400
+      ],
+      "notesInFlow": true,
+      "notes": "Processes 1 startup per batch so enrichment calls stay strictly aligned.",
       "parameters": {
-        "method": "POST",
-        "url": "={{$env.SLACK_WEBHOOK_URL}}",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Content-Type",
-              "value": "application/json"
-            }
-          ]
-        },
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={\n  \"text\": \"*New SEC Form D Funded Startup:* {{$json.companyName}}\\n*Raised:* ${{Number($json.totalAmountSold || 0).toLocaleString()}} / ${{Number($json.totalOfferingAmount || 0).toLocaleString()}}\\n*Contact:* {{$json.primaryContactName || 'N/A'}} ({{$json.primaryContactTitle || 'Officer'}}) | {{$json.phone || 'N/A'}}\\n*Industry / State:* {{$json.industryGroup || 'N/A'}} | {{$json.address?.state || 'US'}}\\n*EIN:* {{$json.secEntityMetadata?.ein || 'N/A'}} | *Lead Score:* {{$json.leadScore || 0}}/100\\n*Filing:* {{$json.edgarFilingUrl}}\"\n}",
+        "batchSize": 1,
         "options": {}
-      },
-      "id": "a1b2c3d4-0001-4000-8000-000000000004",
-      "name": "Post Startup Lead to Slack",
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000009",
+      "name": "Snapshot current startup",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1952,
+        544
+      ],
+      "parameters": {
+        "includeOtherFields": true,
+        "options": {},
+        "assignments": {
+          "assignments": []
+        }
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000010",
+      "name": "Enrich US KYB dossier",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        980,
-        240
-      ]
+        2208,
+        544
+      ],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notesInFlow": true,
+      "notes": "Cross-checks GLEIF LEI, SEC CIK, federal contracts, FDA & CFPB.",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "apify-header-auth",
+          "name": "Apify API Bearer Token"
+        }
+      },
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.apifyApiBase }}/v2/acts/desastreger~us-kyb-compliance-dossier/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ companyName: $('Snapshot current startup').first().json.companyName, includeGleifLei: true, includeSecFilings: true, includeFdaEnforcement: true, includeCfpbComplaints: true, includeFederalAwards: true }) }}",
+        "options": {
+          "timeout": 90000
+        }
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000011",
+      "name": "Screen OFAC sanctions and AML",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2464,
+        544
+      ],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notesInFlow": true,
+      "notes": "Screens both company legal name and executive officer against OFAC SDN/CONS.",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "apify-header-auth",
+          "name": "Apify API Bearer Token"
+        }
+      },
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.apifyApiBase }}/v2/acts/desastreger~ofac-sanctions-aml-pep-screener-mcp/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ queries: [$('Snapshot current startup').first().json.companyName, $('Snapshot current startup').first().json.primaryContactName].filter(Boolean), minMatchScore: $('Config').first().json.ofacMinMatchScore, includeClearResults: true, maxResults: 5 }) }}",
+        "options": {
+          "timeout": 90000
+        }
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000012",
+      "name": "Build enrichment packet",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2704,
+        544
+      ],
+      "notesInFlow": true,
+      "notes": "Collapses Form D, KYB, and OFAC rows into a single startup dossier.",
+      "parameters": {
+        "jsCode": "const startup = $('Snapshot current startup').first().json;\nconst kyb = $('Enrich US KYB dossier').first()?.json || {};\nconst ofacRows = $input.all().map((i) => i.json || {}).filter((r) => r.matchDecision);\n\nconst ofacHits = ofacRows.filter((r) => r.matchDecision && r.matchDecision !== 'CLEAR_NO_HIT');\nconst hasSanctionsHit = ofacHits.length > 0;\nconst kybScore = Number(kyb.kybVerificationScore || 0);\nconst kybFlags = Array.isArray(kyb.riskFlags) ? kyb.riskFlags : [];\n\nlet enrichedRuleScore = Number(startup.ruleScore || 40);\nif (kybScore >= 60) enrichedRuleScore += 15;\nif (kyb.lei) enrichedRuleScore += 5;\nif (kyb.isFederalContractor) enrichedRuleScore += 10;\nif (kybFlags.length > 0) enrichedRuleScore -= 10;\n\nreturn [{\n  json: {\n    ...startup,\n    kybVerificationStatus: kyb.verificationStatus || 'UNVERIFIED_PRIVATE_ISSUER',\n    kybVerificationScore: kybScore,\n    lei: kyb.lei || '',\n    isFederalContractor: Boolean(kyb.isFederalContractor),\n    kybRiskFlags: kybFlags.join(', ') || 'None',\n    ofacStatus: hasSanctionsHit ? ofacHits[0].matchDecision : 'CLEAR_NO_HIT',\n    ofacMatchedEntity: hasSanctionsHit ? (ofacHits[0].primaryName || '') : '',\n    ofacPrograms: hasSanctionsHit ? (ofacHits[0].programs || []).join(', ') : '',\n    hasSanctionsHit,\n    enrichedRuleScore: Math.max(0, Math.min(100, enrichedRuleScore))\n  }\n}];"
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000013",
+      "name": "AI deal analyst",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        2992,
+        432
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "=Evaluate this newly funded SEC Form D startup against our ICP thesis and write a concise deal brief plus a 2-sentence founder outreach opener.\n\nICP Thesis: {{ $('Config').first().json.icpThesis }}\n\nStartup Dossier:\n- Company: {{ $json.companyName }} ({{ $json.entityType }}, {{ $json.state || $json.jurisdictionOfInc }})\n- Industry: {{ $json.industryGroup }}\n- Capital Raised: ${{ $json.amountSoldUsd.toLocaleString() }} of ${{ $json.offeringAmountUsd.toLocaleString() }} ({{ $json.roundStage }}, {{ $json.investorCount }} investors)\n- Executive Contact: {{ $json.primaryContactName || 'Not listed' }} ({{ $json.primaryContactTitle || 'N/A' }})\n- KYB Status: {{ $json.kybVerificationStatus }} (Score {{ $json.kybVerificationScore }}/100, LEI: {{ $json.lei || 'None' }}, Federal Contractor: {{ $json.isFederalContractor }}, Flags: {{ $json.kybRiskFlags }})\n- OFAC Screening: {{ $json.ofacStatus }} {{ $json.ofacMatchedEntity ? '(' + $json.ofacMatchedEntity + ')' : '' }}\n- Deterministic Rule Score: {{ $json.enrichedRuleScore }}/100",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a rigorous venture capital and B2B RevOps intelligence analyst. Score each SEC Form D issuer objectively from 0 to 100 based on capital closed, operating industry fit, KYB verification, and compliance posture. Never fabricate facts outside the provided dossier."
+        }
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000014",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        2976,
+        672
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "openai-creds",
+          "name": "OpenAI Account"
+        }
+      },
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.2
+        }
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000015",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        3168,
+        672
+      ],
+      "parameters": {
+        "autoFix": false,
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"aiIcpScore\": {\n      \"type\": \"integer\",\n      \"description\": \"Objective ICP fit score from 0 to 100\"\n    },\n    \"aiVerdict\": {\n      \"type\": \"string\",\n      \"description\": \"Short label: Priority Outreach, Watchlist, or Compliance Hold\"\n    },\n    \"dealMemo\": {\n      \"type\": \"string\",\n      \"description\": \"2-sentence analytical summary of the funding round and corporate footprint\"\n    },\n    \"outreachOpener\": {\n      \"type\": \"string\",\n      \"description\": \"Personalized 2-sentence congratulatory opener referencing the Form D round\"\n    }\n  },\n  \"required\": [\n    \"aiIcpScore\",\n    \"aiVerdict\",\n    \"dealMemo\",\n    \"outreachOpener\"\n  ],\n  \"additionalProperties\": false\n}"
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000016",
+      "name": "Finalize scored deal record",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3456,
+        432
+      ],
+      "notesInFlow": true,
+      "notes": "Blends rule + AI scores and assigns final routing tier before looping.",
+      "parameters": {
+        "jsCode": "const cfg = $('Config').first().json;\nconst dossier = $('Build enrichment packet').first().json;\nconst ai = $input.first().json.output || $input.first().json || {};\n\nconst aiScore = Number(ai.aiIcpScore ?? dossier.enrichedRuleScore ?? 50);\nconst blendedScore = Math.round(dossier.enrichedRuleScore * 0.5 + aiScore * 0.5);\nconst hotThreshold = Number(cfg.hotScore || 70);\n\nlet routeTier = 'warm';\nif (dossier.hasSanctionsHit) {\n  routeTier = 'compliance_hold';\n} else if (blendedScore >= hotThreshold) {\n  routeTier = 'hot';\n}\n\nreturn [{\n  json: {\n    accessionNumber: dossier.accessionNumber,\n    filingDate: dossier.filingDate,\n    companyName: dossier.companyName,\n    industryGroup: dossier.industryGroup,\n    state: dossier.state || dossier.jurisdictionOfInc,\n    roundStage: dossier.roundStage,\n    amountSoldUsd: dossier.amountSoldUsd,\n    offeringAmountUsd: dossier.offeringAmountUsd,\n    primaryContactName: dossier.primaryContactName,\n    primaryContactTitle: dossier.primaryContactTitle,\n    phone: dossier.phone,\n    kybVerificationStatus: dossier.kybVerificationStatus,\n    kybVerificationScore: dossier.kybVerificationScore,\n    lei: dossier.lei,\n    kybRiskFlags: dossier.kybRiskFlags,\n    ofacStatus: dossier.ofacStatus,\n    ofacPrograms: dossier.ofacPrograms,\n    ruleScore: dossier.enrichedRuleScore,\n    aiIcpScore: aiScore,\n    finalScore: blendedScore,\n    routeTier,\n    aiVerdict: ai.aiVerdict || (routeTier === 'hot' ? 'Priority Outreach' : 'Watchlist'),\n    dealMemo: ai.dealMemo || '',\n    outreachOpener: ai.outreachOpener || '',\n    reviewStatus: dossier.hasSanctionsHit ? 'COMPLIANCE_HOLD' : (routeTier === 'hot' ? 'PENDING_PARTNER_APPROVAL' : 'WATCHLIST_LOGGED'),\n    edgarFilingUrl: dossier.edgarFilingUrl\n  }\n}];"
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000017",
+      "name": "Upsert deal to Google Sheets CRM",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3808,
+        528
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notesInFlow": true,
+      "notes": "Logs every enriched startup keyed by SEC accessionNumber.",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-creds",
+          "name": "Google Sheets Account"
+        }
+      },
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.googleSheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Config').first().json.sheetTab }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "accessionNumber"
+          ],
+          "schema": []
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000018",
+      "name": "Route by compliance and ICP tier",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        4064,
+        528
+      ],
+      "notesInFlow": true,
+      "notes": "Splits sanctions hits, Hot priority deals, and Warm watchlist items.",
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Compliance Hold",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "sw000001-0000-4000-8000-000000000001",
+                    "leftValue": "={{ $json.routeTier }}",
+                    "rightValue": "compliance_hold",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "outputKey": "Hot Deal",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "sw000001-0000-4000-8000-000000000002",
+                    "leftValue": "={{ $json.routeTier }}",
+                    "rightValue": "hot",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "outputKey": "Warm Watchlist",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "sw000001-0000-4000-8000-000000000003",
+                    "leftValue": "={{ $json.routeTier }}",
+                    "rightValue": "warm",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000019",
+      "name": "Slack: compliance escalation",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        4352,
+        368
+      ],
+      "notesInFlow": true,
+      "notes": "Alerts compliance team immediately if OFAC screening flags a match.",
+      "credentials": {
+        "slackApi": {
+          "id": "slack-creds",
+          "name": "Slack Workspace Bot"
+        }
+      },
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.slackComplianceChannelId }}"
+        },
+        "text": "=🚨 *OFAC / Compliance Hold — SEC Form D Issuer*\n*Company:* {{ $json.companyName }} ({{ $json.state }})\n*Officer:* {{ $json.primaryContactName || 'N/A' }} ({{ $json.primaryContactTitle || 'N/A' }})\n*OFAC Decision:* `{{ $json.ofacStatus }}` | *Programs:* {{ $json.ofacPrograms || 'Review Required' }}\n*KYB Flags:* {{ $json.kybRiskFlags }}\n*EDGAR Filing:* {{ $json.edgarFilingUrl }}",
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000020",
+      "name": "Slack: approve hot deal outreach",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        4352,
+        560
+      ],
+      "webhookId": "ef200020-0000-4000-8000-000000000020",
+      "notesInFlow": true,
+      "notes": "Interactive Approve / Pass review before outreach is cleared in CRM.",
+      "credentials": {
+        "slackApi": {
+          "id": "slack-creds",
+          "name": "Slack Workspace Bot"
+        }
+      },
+      "parameters": {
+        "operation": "sendAndWait",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.slackDealsChannelId }}"
+        },
+        "message": "=🔥 *Priority SEC Form D Deal ({{ $json.finalScore }}/100): {{ $json.companyName }}*\n• *Raised:* ${{ Number($json.amountSoldUsd || 0).toLocaleString() }} ({{ $json.roundStage }}) | *Industry:* {{ $json.industryGroup }} | *State:* {{ $json.state }}\n• *Executive:* {{ $json.primaryContactName || 'N/A' }} ({{ $json.primaryContactTitle || 'Officer' }}) | *KYB:* `{{ $json.kybVerificationStatus }}` | *OFAC:* `CLEAR`\n• *AI Brief:* {{ $json.dealMemo }}\n• *Draft Opener:* _{{ $json.outreachOpener }}_\n• *EDGAR:* {{ $json.edgarFilingUrl }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Approve Outreach",
+            "disapproveLabel": "Pass"
+          }
+        },
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "limitType": "afterTimeInterval",
+              "resumeAmount": 48,
+              "resumeUnit": "hours"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000021",
+      "name": "Record partner decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4608,
+        560
+      ],
+      "parameters": {
+        "jsCode": "const deal = $('Route by compliance and ICP tier').item.json;\nconst approved = $input.first().json?.data?.approved === true;\nreturn [{\n  json: {\n    accessionNumber: deal.accessionNumber,\n    reviewStatus: approved ? 'APPROVED_FOR_OUTREACH' : 'PASSED_BY_PARTNER',\n    reviewedAt: new Date().toISOString()\n  }\n}];"
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000022",
+      "name": "Sheets: save partner decision",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        4864,
+        560
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-creds",
+          "name": "Google Sheets Account"
+        }
+      },
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.googleSheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Config').first().json.sheetTab }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "accessionNumber"
+          ],
+          "schema": []
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000023",
+      "name": "Slack: post watchlist summary",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        4352,
+        768
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "slack-creds",
+          "name": "Slack Workspace Bot"
+        }
+      },
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.slackDealsChannelId }}"
+        },
+        "text": "=📋 *Watchlist SEC Form D Filing ({{ $json.finalScore }}/100):* *{{ $json.companyName }}* — ${{ Number($json.amountSoldUsd || 0).toLocaleString() }} ({{ $json.industryGroup }}, {{ $json.state }}) | {{ $json.dealMemo }} | <{{ $json.edgarFilingUrl }}|EDGAR>",
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000024",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        64,
+        992
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000025",
+      "name": "Format failure alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        992
+      ],
+      "parameters": {
+        "jsCode": "const err = $input.first().json || {};\nconst wfName = err.workflow?.name || 'SEC Form D Deal Pipeline';\nconst lastNode = err.execution?.lastNodeExecuted || 'Unknown node';\nconst msg = err.execution?.error?.message || 'Unexpected execution error';\nconst url = err.execution?.url || '';\nreturn [{\n  json: {\n    alertText: `⚠️ *Workflow Error:* *${wfName}*\\n• *Node:* ${lastNode}\\n• *Message:* ${msg}${url ? '\\n• *Execution:* ' + url : ''}`\n  }\n}];"
+      }
+    },
+    {
+      "id": "ef200001-0000-4000-8000-000000000026",
+      "name": "Slack: workflow error alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        576,
+        992
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "slack-creds",
+          "name": "Slack Workspace Bot"
+        }
+      },
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "PASTE_ALERTS_SLACK_CHANNEL_ID"
+        },
+        "text": "={{ $json.alertText }}",
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      }
     }
   ],
   "connections": {
-    "Daily 09:00 Schedule": {
+    "Daily 08:30 schedule": {
       "main": [
         [
           {
-            "node": "Fetch SEC Form D Funded Startups",
+            "node": "Config",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Fetch SEC Form D Funded Startups": {
+    "Run manually": {
       "main": [
         [
           {
-            "node": "Filter >= $250k Closed",
+            "node": "Config",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Filter >= $250k Closed": {
+    "Config": {
       "main": [
         [
           {
-            "node": "Post Startup Lead to Slack",
+            "node": "Fetch SEC Form D startups",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch SEC Form D startups": {
+      "main": [
+        [
+          {
+            "node": "Normalize and deduplicate filings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize and deduplicate filings": {
+      "main": [
+        [
+          {
+            "node": "Any new startups today?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any new startups today?": {
+      "main": [
+        [
+          {
+            "node": "Loop over funded startups",
             "type": "main",
             "index": 0
           }
         ],
-        []
+        [
+          {
+            "node": "No new filings today",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop over funded startups": {
+      "main": [
+        [
+          {
+            "node": "Upsert deal to Google Sheets CRM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Snapshot current startup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Snapshot current startup": {
+      "main": [
+        [
+          {
+            "node": "Enrich US KYB dossier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich US KYB dossier": {
+      "main": [
+        [
+          {
+            "node": "Screen OFAC sanctions and AML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Screen OFAC sanctions and AML": {
+      "main": [
+        [
+          {
+            "node": "Build enrichment packet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build enrichment packet": {
+      "main": [
+        [
+          {
+            "node": "AI deal analyst",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI deal analyst",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI deal analyst",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI deal analyst": {
+      "main": [
+        [
+          {
+            "node": "Finalize scored deal record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finalize scored deal record": {
+      "main": [
+        [
+          {
+            "node": "Loop over funded startups",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert deal to Google Sheets CRM": {
+      "main": [
+        [
+          {
+            "node": "Route by compliance and ICP tier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by compliance and ICP tier": {
+      "main": [
+        [
+          {
+            "node": "Slack: compliance escalation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack: approve hot deal outreach",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack: post watchlist summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack: approve hot deal outreach": {
+      "main": [
+        [
+          {
+            "node": "Record partner decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record partner decision": {
+      "main": [
+        [
+          {
+            "node": "Sheets: save partner decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Format failure alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format failure alert": {
+      "main": [
+        [
+          {
+            "node": "Slack: workflow error alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   },
@@ -198,10 +1145,16 @@
       "name": "sec-edgar"
     },
     {
+      "name": "lead-generation"
+    },
+    {
+      "name": "kyb-aml"
+    },
+    {
       "name": "apify"
     },
     {
-      "name": "lead-gen"
+      "name": "openai"
     }
   ]
 }
