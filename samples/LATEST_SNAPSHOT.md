@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-11-30T20:15:04Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-02T04:29:30Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -10,9 +10,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| GSC Rancho Partners, LLC | `0002167517` | `D` | `2026-11-30` | Vancouver, WA | `0002167517-26-000001` |
-| TWE Varda Space, LLC | `0002167484` | `D` | `2026-11-30` | Houston, TX | `0002167484-26-000001` |
-| TLC Viridian Co-Invest LLC | `0002167455` | `D` | `2026-11-30` | Austin, TX | `0002167455-26-000001` |
+| Preferred Capital Partners Fund LLC | `0002167917` | `D` | `2026-12-01` | Sheridan, WY | `0002167917-26-000001` |
+| Lawrence Series of Loan LLC | `0002167895` | `D` | `2026-12-01` | Las Vegas, NV | `0002167895-26-000001` |
+| New Legacy Goldcrest, LLC | `0002167873` | `D` | `2026-12-01` | New York, NY | `0002167873-26-000001` |
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
@@ -32,31 +32,35 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 ## 4. US EPA ECHO Industrial Facility Compliance (`epa-echo-industrial-facility-compliance`)
 
-_Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_st=TX&p_snc=Y&p_act=Y&responseset=3_
+| Registry ID | Facility Name | Location | SNC Flag | Quarters Non-Compliance | SIC |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `110071320510` | SOUTH CENTRAL WATER COMPANY | JUSTIN, TX | `N` | 1 | `4952` |
+| `110072155318` | $1 PLUS LATINO | HOUSTON, TX | `N` | 0 | `—` |
+| `110001874669` | $1.25 CLEANERS | HOUSTON, TX | `N` | 0 | `7216` |
 
 ## 5. NIH ClinicalTrials.gov Recruiting Studies (`openalex-pubmed-expert-finder-mcp`)
 
 | NCT ID | Study Title | Lead Sponsor | Phase | Central Contact | Email |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `NCT03183115` | RFA to Prevent Metachronous Squamous Neoplasia Recurrence After Complete Endoscopic Sub... | E-DA Hospital | `NA` | Wen-Lun Wang, Ph.D | `warrengodr@gmail.com` |
-| `NCT05367635` | A Study of SKB315 in Patients With Advanced Solid Tumors | Sichuan Kelun-Biotech Biopharmaceutical Co., Ltd. | `PHASE1` | Yi Ba, Professor | `bayi@tjmuch.com` |
-| `NCT07584135` | JS107 in Combination With Toripalimab and Chemotherapy for the Treatment of CLDN18.2-po... | NingBo Junyan Hongshi Biosciences Co., Ltd | `PHASE3` | Bifeng Liu | `bifeng_liu@junshipharma.com` |
+| `NCT06143488` | Endovascular Therapy Versus Best Medical Treatment for Acute Large Vessel Occlusion Str... | First Affiliated Hospital of Wannan Medical College | `NA` | Zhiming Zhou, PhD | `neuro_depar@hotmail.com` |
+| `NCT06874803` | Acupuncture and Moxibustion for Motor Symptoms in Early Parkinson's Disease | Jiani Wu | `NA` | Yu Liu, MD | `yliu133@mgh.harvard.edu` |
+| `NCT05436561` | Reduced MBF Regimen for Patients >=55 Years With Myeloid Malignancies | Shanghai Jiao Tong University School of Medicine | `PHASE2` | Jieling Jiang | `jiangjieling66@hotmail.com` |
 
 ## 6. SEC EDGAR Form 4 Insider Transactions (`sec-form4-insider-cluster-signals`)
 
 | Issuer | Reporting Insider | Form | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- |
-| Aura Minerals Inc. | Sousa Mauad Bruno | `4` | `2026-11-30` | `0002117905-26-000054` |
-| ExxonMobil Holdings Corp | Talley Darrin L | `4` | `2026-11-30` | `0002115436-26-000052` |
-| ExxonMobil Holdings Corp | Buchanan Susan Elaine | `4` | `2026-11-30` | `0002115436-26-000050` |
+| KEWAUNEE SCIENTIFIC CORP /DE/ | O'Leary Jonathan Edward | `4` | `2026-12-01` | `0002165180-26-000004` |
+| Oklo Inc. | Petit de Mange Edward | `4` | `2026-12-01` | `0002164059-26-000004` |
+| Oklo Inc. | Webster Ryan | `4` | `2026-12-01` | `0002163354-26-000006` |
 
 ## 7. US FDA 510(k) Medical Device Clearances (`fda-medtech-510k-approval-tracker`)
 
 | 510(k) ID | Device Name | Applicant | Specialty | Product Code | Decision Date |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `K261026` | Sine Monitoring Essential Tremor Smartphone (SMETSP) | Nordic Kinetics AB | Unknown | `—` | `2026-11-15` |
-| `K262992` | MiniMed Fit pump | Medtronic MiniMed | Clinical Chemistry | `QFG` | `2026-11-13` |
-| `K261411` | Disposable safety lancet (Impress, Impress Pro, Elite, Elite Pro, Lite4, Impress Max) | SteriLance Medical (Suzhou), Inc. | General, Plastic Surgery | `FMK` | `2026-11-13` |
+| `K263868` | Heel Incision Safety Lancet (SteriHeel, SteriHeel Plus, Heel Plus) | SteriLance Medical (Suzhou), Inc. | General, Plastic Surgery | `FMK` | `2026-11-22` |
+| `K260793` | Powder-Free Nitrile Examination Gloves Dual Colored White, Blue Tested for Use with Chemotherapy Drugs, Fentanyl Citrate, Gastric Acid, Xylazine, Diazepam and with Low Dermatitis Potential | Ansell Healthcare Products, LLC | General Hospital | `LZA` | `2026-11-21` |
+| `K261557` | IMPROSAFE® EzGuard Multi-Sample Needle, IMPROSAFE® EzGuard Multi-Sample Needle (with Pre-attached Holder) | Guangzhou Improve Medical Instruments Co., Ltd. | Clinical Chemistry | `JKA` | `2026-11-20` |
 
 ## 8. IRS Form 990 Nonprofits & Foundations (`irs-990-nonprofit-grantmaker-leads`)
 
@@ -70,17 +74,17 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-136716` | Drupal | Core | `2026-11-27` | `2026-11-30` | `Unknown` | `5.48%` |
-| `CVE-2026-129243` | OSGeo | GeoServer | `2026-11-27` | `2026-11-30` | `Unknown` | `—` |
-| `CVE-2026-120705` | OSGeo | GeoServer | `2026-11-27` | `2026-11-30` | `Unknown` | `—` |
+| `CVE-2026-61500` | Rejetto | HTTP File Server (HFS) | `2026-11-30` | `2026-12-03` | `Unknown` | `5.98%` |
+| `CVE-2026-125160` | TYPO3 | TYPO3 CMS | `2026-11-30` | `2026-12-14` | `Unknown` | `1.12%` |
+| `CVE-2026-136716` | Drupal | Core | `2026-11-27` | `2026-11-30` | `Unknown` | `5.56%` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
 | Institutional Manager | CIK | Form | Period Ending | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Oakmont Advisory Group, LLC | `0002115370` | `13F-HR` | `2026-09-30` | `2026-11-30` | Albuquerque, NM | `0002115370-26-000010` |
-| Core Capital Management & Research, inc. | `0001781919` | `13F-HR` | `2026-09-30` | `2026-11-30` | Houston, TX | `0001781919-26-000007` |
-| BI Asset Management Fondsmaeglerselskab A/S | `0001778131` | `13F-HR/A` | `2026-03-31` | `2026-11-30` | Kobenhavn, G7 | `0001778131-26-000024` |
+| Kalehua Capital Management LLC | `0002106181` | `13F-HR/A` | `2026-09-30` | `2026-12-01` | Dallas, TX | `0002106181-26-000011` |
+| TWIN CITY PRIVATE WEALTH, LLC | `0002021982` | `13F-HR` | `2026-09-30` | `2026-12-01` | Winston-salem, NC | `0002021982-26-000004` |
+| Greenway Wealth Advisors, LLC | `0002166394` | `13F-HR` | `2026-09-30` | `2026-12-01` | Charlotte, NC | `0001754960-26-001014` |
 
 ## 11. US Treasury OFAC SDN Sanctions List (`ofac-sanctions-aml-pep-screener-mcp`)
 
@@ -94,9 +98,9 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | Doc # | Title | Type | Primary Agency | Published | Deadline / Effective | CFR |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-24346` | Truth in Lending (Regulation Z) | `Rule` | Federal Reserve System | `2026-11-30` | `Effective: 2027-01-01` | `12 CFR 226, 12 CFR 1026` |
-| `2026-24345` | Consumer Leasing (Regulation M) | `Rule` | Federal Reserve System | `2026-11-30` | `Effective: 2027-01-01` | `12 CFR 213, 12 CFR 1013` |
-| `2026-24344` | Appraisals for Higher-Priced Mortgage Loans Exemption Threshold | `Rule` | Treasury Department | `2026-11-30` | `Effective: 2027-01-01` | `12 CFR 34, 12 CFR 226` |
+| `2026-24354` | Safety Zone; Charleston Captain of the Port Zone, Charleston, SC | `Proposed Rule` | Homeland Security Department | `2026-12-01` | `Comments: 2026-12-31` | `33 CFR 165` |
+| `2026-24349` | Firearms License Processes When Changing Control | `Proposed Rule` | Justice Department | `2026-12-01` | `Comments: 2027-03-01` | `27 CFR 478` |
+| `2026-24348` | Coastal Zone Management Act Regulations Governing the Review of State Coastal Zone... | `Proposed Rule` | Commerce Department | `2026-12-01` | `Comments: 2026-12-31` | `15 CFR 921, 15 CFR 923` |
 
 ## 13. FDIC Bank Financial Health & Call Reports (`fdic-bank-financial-health-screener`)
 
@@ -110,7 +114,7 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | Recall # | Date | Title | Firm | Retailers | Hazard |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `27104` | `2026-11-25` | HOMEAL US Recalls Portable Bed Rails Due to Risk of Serious Injury or Death... | — | Nationwide | See CPSC notice |
+| `27104` | `2026-11-25` | HOMEAL US Recalls Portable Bed Rails Due to Risk of Serious Injury or Death... | Foshan Yuekangkanghu Equipment Co... | Sold Online At: Amazon.com from December 2025 through October 2026 for about $48. | The recalled bed rails violate the mandatory standard for... |
 | `27103` | `2026-11-25` | Justforjoyful Recalls Farm Animals Refrigerator Magnets Due to Risk of Seri... | — | Sold Online At: Amazon.com from September 2024 through July 2025 for about $17., Shenzhen Jijia Trading Co., Ltd., dba Justforjoyful, of China | The refrigerator magnets contain levels of lead that exce... |
 | `27101` | `2026-11-25` | YALE-Direct Recalls YATORP Youth All-Terrain Vehicles (ATVs) Due to Risk of... | Shenzhen Yale Innovation Technolo... | Sold Online At: Amazon.com from March 2026 through July 2026 for about $611. | The recalled youth ATVs violate the federal mandatory ATV... |
 
@@ -118,6 +122,6 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Invesco Commercial Real Estate Finance Trust, Inc. | `0001976927` | `8-K` | `8.01` | `2026-11-30` | `0001976927-26-000094` |
-| Core Scientific, Inc./tx  (CORZ, CORZR, CORZW, CORZZ) | `0001839341` | `8-K` | `1.01, 2.03, 7.01, 9.01` | `2026-11-30` | `0001839341-26-000033` |
-| COMPASS Pathways plc  (CMPS) | `0001816590` | `8-K` | `5.02, 7.01, 9.01` | `2026-11-30` | `0001816590-26-000085` |
+| MN8 Energy Holdings LLC | `0002136853` | `8-K` | `1.01, 2.01, 2.03, 3.02` | `2026-12-01` | `0002136853-26-000005` |
+| Fundrise eREIT, LLC | `0002093809` | `8-K` | `8.01` | `2026-12-01` | `0002093809-26-000042` |
+| X-Energy, Inc.  (XE) | `0002088896` | `8-K` | `5.02, 7.01, 9.01` | `2026-12-01` | `0002088896-26-000008` |
