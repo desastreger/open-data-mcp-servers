@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-03T09:02:51Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-03T09:26:17Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -114,9 +114,7 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Recall # | Date | Title | Firm | Retailers | Hazard |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `27104` | `2026-11-25` | HOMEAL US Recalls Portable Bed Rails Due to Risk of Serious Injury or Death... | Foshan Yuekangkanghu Equipment Co... | Sold Online At: Amazon.com from December 2025 through October 2026 for about $48. | The recalled bed rails violate the mandatory standard for... |
-| `27103` | `2026-11-25` | Justforjoyful Recalls Farm Animals Refrigerator Magnets Due to Risk of Seri... | — | Sold Online At: Amazon.com from September 2024 through July 2025 for about $17., Shenzhen Jijia Trading Co., Ltd., dba Justforjoyful, of China | The refrigerator magnets contain levels of lead that exce... |
-| `27101` | `2026-11-25` | YALE-Direct Recalls YATORP Youth All-Terrain Vehicles (ATVs) Due to Risk of... | Shenzhen Yale Innovation Technolo... | Sold Online At: Amazon.com from March 2026 through July 2026 for about $611. | The recalled youth ATVs violate the federal mandatory ATV... |
+| `N/A` | `N/A` | Error retrieving Recalls: The underlying provider failed on Open. | — | Nationwide | See CPSC notice |
 
 ## 15. SEC EDGAR Form 8-K Material Corporate Events (`sec-8k-material-events-cyber-ma-radar`)
 

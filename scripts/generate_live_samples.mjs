@@ -934,6 +934,10 @@ function buildHtml(generatedAt, catalog, sources) {
 </head>
 <body>
   <main class="container">
+    <div style="margin-bottom:18px;padding:12px 18px;border-radius:10px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:0.92rem;">
+      <span><strong>Non-Technical / Sales / GovCon Team?</strong> Get daily CSV spreadsheets &amp; morning inbox briefings of newly funded startups &amp; expiring federal contracts (no code required).</span>
+      <a href="./feeds/" style="font-weight:700;color:#34d399;white-space:nowrap;">Explore Daily CSV Feeds &amp; Download Sample →</a>
+    </div>
     <section class="hero">
       <div class="pill-row">
         <span class="badge green">v2.0.0 · Instant 3-Row Preview (Zero API Keys)</span>

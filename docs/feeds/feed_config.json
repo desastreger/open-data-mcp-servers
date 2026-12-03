@@ -1,0 +1,15 @@
+{
+  "brandName": "RegPulse Data Briefings",
+  "contactEmail": "desastregeruk@gmail.com",
+  "checkoutUrls": {
+    "venture_radar": "",
+    "recompete_radar": "",
+    "event_radar": "",
+    "all_access": ""
+  },
+  "apifyUrls": {
+    "venture_radar": "https://apify.com/desastreger/sec-form-d-funding-leads",
+    "recompete_radar": "https://apify.com/desastreger/federal-govcon-recompete-radar",
+    "event_radar": "https://apify.com/desastreger/sec-8k-material-events-cyber-ma-radar"
+  }
+}
