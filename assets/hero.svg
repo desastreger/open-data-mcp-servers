@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" role="img" aria-label="Open Data B2B &amp; Compliance MCP Suite Architecture">
+  <style>
+    .bg        { fill: #f8fafc; stroke: #cbd5e1; }
+    .topbar    { fill: #f1f5f9; }
+    .card      { fill: #ffffff; stroke: #cbd5e1; }
+    .card-em   { fill: #f0fdf4; stroke: #10b981; }
+    .card-bl   { fill: #eff6ff; stroke: #3b82f6; }
+    .pill-em   { fill: #dcfce7; }
+    .pill-bl   { fill: #dbeafe; }
+    .pill-sub  { fill: #e2e8f0; }
+    .divider   { stroke: #e2e8f0; }
+    .wire      { stroke: #64748b; fill: none; }
+    .wire-em   { stroke: #10b981; fill: none; }
+    .txt-h     { fill: #0f172a; font-family: system-ui, -apple-system, sans-serif; font-weight: 700; }
+    .txt-b     { fill: #334155; font-family: system-ui, -apple-system, sans-serif; font-weight: 600; }
+    .txt-s     { fill: #64748b; font-family: system-ui, -apple-system, sans-serif; font-weight: 500; }
+    .mono      { fill: #0f172a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+    .txt-em    { fill: #047857; font-family: system-ui, -apple-system, sans-serif; font-weight: 700; }
+    .txt-bl    { fill: #1d4ed8; font-family: system-ui, -apple-system, sans-serif; font-weight: 700; }
+
+    @media (prefers-color-scheme: dark) {
+      .bg        { fill: #0b1120; stroke: #1e293b; }
+      .topbar    { fill: #111827; }
+      .card      { fill: #131c2e; stroke: #26354d; }
+      .card-em   { fill: #0c241d; stroke: #10b981; }
+      .card-bl   { fill: #11203a; stroke: #3b82f6; }
+      .pill-em   { fill: #064e3b; }
+      .pill-bl   { fill: #1e3a8a; }
+      .pill-sub  { fill: #1e293b; }
+      .divider   { stroke: #1e293b; }
+      .wire      { stroke: #64748b; fill: none; }
+      .wire-em   { stroke: #34d399; fill: none; }
+      .txt-h     { fill: #f8fafc; }
+      .txt-b     { fill: #cbd5e1; }
+      .txt-s     { fill: #94a3b8; }
+      .mono      { fill: #e2e8f0; }
+      .txt-em    { fill: #6ee7b7; }
+      .txt-bl    { fill: #93c5fd; }
+    }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="8" y="8" width="864" height="284" rx="12" class="bg" stroke-width="1.5"/>
+  <path d="M20 8 h840 a12 12 0 0 1 12 12 v30 h-864 v-30 a12 12 0 0 1 12 -12 z" class="topbar"/>
+  <line x1="8" y1="50" x2="872" y2="50" class="divider" stroke-width="1"/>
+
+  <!-- Header -->
+  <circle cx="28" cy="29" r="5" fill="#10b981"/>
+  <text x="42" y="34" font-size="13.5" class="txt-h">Open Data B2B &amp; Compliance Suite</text>
+  <rect x="606" y="19" width="120" height="21" rx="10" class="pill-em"/>
+  <text x="666" y="33" text-anchor="middle" font-size="10" class="txt-em">20 Servers · 52 Tools</text>
+  <rect x="734" y="19" width="124" height="21" rx="10" class="pill-bl"/>
+  <text x="796" y="33" text-anchor="middle" font-size="10" class="txt-bl">Zero API Keys Needed</text>
+
+  <!-- Column 1: Authoritative US/EU Registries -->
+  <rect x="22" y="64" width="234" height="212" rx="9" class="card" stroke-width="1"/>
+  <text x="36" y="85" font-size="10.5" class="txt-s" letter-spacing="0.06em">OFFICIAL PUBLIC REGISTRIES</text>
+  <line x1="22" y1="94" x2="256" y2="94" class="divider" stroke-width="1"/>
+
+  <rect x="34" y="106" width="210" height="34" rx="6" class="pill-sub"/>
+  <text x="44" y="122" font-size="10.5" class="txt-h">SEC EDGAR · Form D / 8-K / 13F / 4</text>
+  <text x="44" y="135" font-size="9.5" class="txt-s">Private rounds, Item 1.05 cyber, whales</text>
+
+  <rect x="34" y="148" width="210" height="34" rx="6" class="pill-sub"/>
+  <text x="44" y="164" font-size="10.5" class="txt-h">OFAC SDN · FDIC · GLEIF · EC VIES</text>
+  <text x="44" y="177" font-size="9.5" class="txt-s">AML/crypto screening, Call Reports, KYB</text>
+
+  <rect x="34" y="190" width="210" height="34" rx="6" class="pill-sub"/>
+  <text x="44" y="206" font-size="10.5" class="txt-h">USAspending · Grants · EU TED</text>
+  <text x="44" y="219" font-size="9.5" class="txt-s">Expiring federal recompetes &amp; tenders</text>
+
+  <rect x="34" y="232" width="210" height="34" rx="6" class="pill-sub"/>
+  <text x="44" y="248" font-size="10.5" class="txt-h">CISA KEV · FDA · EPA · NPPES · DNS</text>
+  <text x="44" y="261" font-size="9.5" class="txt-s">Exploits, 510(k), recalls, permits, DMARC</text>
+
+  <!-- Center Column: Deterministic Engine & Router -->
+  <rect x="292" y="88" width="248" height="164" rx="10" class="card-bl" stroke-width="1.5"/>
+  <text x="416" y="112" text-anchor="middle" font-size="12" class="txt-bl">Deterministic Normalization Engine</text>
+  <text x="416" y="128" text-anchor="middle" font-size="10" class="txt-s">100% Node.js · 0 LLM Hallucinations</text>
+  <line x1="308" y1="138" x2="524" y2="138" class="divider" stroke-width="1"/>
+
+  <text x="312" y="158" font-size="10.5" class="mono">$ npx -y open-data-mcp-servers</text>
+  <text x="324" y="174" font-size="10" class="txt-b">--pack=hero | kyb-aml | venture-sec</text>
+
+  <rect x="310" y="188" width="212" height="24" rx="5" class="pill-em"/>
+  <text x="416" y="204" text-anchor="middle" font-size="10" class="txt-em">✓ Instant 3-Row Live Preview (0 Keys)</text>
+
+  <rect x="310" y="218" width="212" height="24" rx="5" class="pill-sub"/>
+  <text x="416" y="234" text-anchor="middle" font-size="10" class="txt-b">✓ 1-Click OAuth ($5/mo Free Credit)</text>
+
+  <!-- Right Column: 2 Output Surfaces -->
+  <rect x="576" y="64" width="282" height="100" rx="9" class="card-em" stroke-width="1.4"/>
+  <text x="592" y="86" font-size="11.5" class="txt-em">1 · AI Agents &amp; IDE MCP Clients</text>
+  <text x="592" y="104" font-size="10" class="txt-b">Claude · Cursor · Codex · Antigravity · VS Code</text>
+  <text x="592" y="124" font-size="10" class="mono">mcp.apify.com/?tools=desastreger/...</text>
+  <text x="592" y="144" font-size="9.5" class="txt-s">Streamable HTTP OAuth + STDIO + 20 SKILL.md</text>
+
+  <rect x="576" y="176" width="282" height="100" rx="9" class="card" stroke-width="1.2"/>
+  <text x="592" y="198" font-size="11.5" class="txt-h">2 · Daily B2B CSV Feeds &amp; REST API</text>
+  <text x="592" y="216" font-size="10" class="txt-b">RevOps · VCs · GovCon Capture · FinTech KYB</text>
+  <text x="592" y="236" font-size="10" class="mono">/feeds/ · Morning CSV + Slack Briefings</text>
+  <text x="592" y="256" font-size="9.5" class="txt-s">Refreshed daily at 07:15 UTC via GitHub Actions</text>
+
+  <!-- Connectors -->
+  <path d="M256 170 L290 170" class="wire" stroke-width="1.8"/>
+  <polygon points="291,170 284,166 284,174" fill="#64748b"/>
+
+  <path d="M540 140 L558 140 L558 114 L574 114" class="wire-em" stroke-width="1.8"/>
+  <polygon points="575,114 568,110 568,118" fill="#10b981"/>
+
+  <path d="M540 198 L558 198 L558 226 L574 226" class="wire" stroke-width="1.8"/>
+  <polygon points="575,226 568,222 568,230" fill="#64748b"/>
+</svg>

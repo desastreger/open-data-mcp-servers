@@ -1,27 +1,34 @@
-# Open Data B2B & Compliance MCP Servers + Apify Actors (`v2.0.0`)
+<div align="center">
 
-[![M8ven Score](https://m8ven.ai/badge/mcp/desastreger-open-data-mcp-servers-fy4dv2?v=58aa41fe4cae2c2c264b540e16a76cc8)](https://m8ven.ai/mcp/desastreger-open-data-mcp-servers-fy4dv2?s=readme)
-[![Live Showcase](https://img.shields.io/badge/Live_Showcase-GitHub_Pages-0ea5e9)](https://desastreger.github.io/open-data-mcp-servers/)
+<img src="assets/icon.svg" width="72" height="72" alt="Open Data MCP Suite Icon" />
+
+# Open Data B2B & Compliance Suite
+
+**20 deterministic US/EU public-domain MCP servers (52 read-only tools), Apify Actors, and daily B2B CSV briefings — zero third-party API keys required.**
+
+[![npm version](https://img.shields.io/npm/v/open-data-mcp-servers?color=2563eb&label=npm)](https://www.npmjs.com/package/open-data-mcp-servers)
+[![Glama Rated A](https://glama.ai/mcp/servers/desastreger/open-data-mcp-servers/badges/score.svg)](https://glama.ai/mcp/servers/desastreger/open-data-mcp-servers)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.desastreger-10b981)](https://registry.modelcontextprotocol.io/)
-[![Glama MCP Server](https://img.shields.io/badge/Glama-MCP_Server-6366f1)](https://glama.ai/mcp/servers/@desastreger/open-data-mcp-servers)
+[![Live Showcase](https://img.shields.io/badge/Live_Data_&_CSV_Feeds-GitHub_Pages-0ea5e9)](https://desastreger.github.io/open-data-mcp-servers/feeds/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-475569.svg)](./LICENSE)
 
-<a href="https://glama.ai/mcp/servers/@desastreger/open-data-mcp-servers">
-  <img width="380" height="200" src="https://glama.ai/mcp/servers/@desastreger/open-data-mcp-servers/badge" alt="Open Data B2B & Compliance MCP Server" />
-</a>
+<br />
 
-**Works Instantly Without API Keys (3-Row Live Preview) — Unlock 5,000–10,000 Full Records/Mo Free via 1-Click Apify OAuth ($5/mo Included Credit).**
+<img src="assets/hero.svg" width="860" alt="Open Data B2B & Compliance Suite architecture connecting official US/EU registries to AI MCP clients and daily CSV feeds" />
 
-Twenty production-grade, **100% deterministic, zero-third-party-API-key** remote **Streamable HTTP Model Context Protocol (MCP)** servers (plus a zero-dependency **52-tool local STDIO MCP router** in [`src/index.mjs`](./src/index.mjs) with **Persona `--pack` bundles** and **Zero-Key 3-Row Live Preview**) backed exclusively by official US/EU public-domain registries and RFC network protocols.
+</div>
 
-- **Interactive Showcase, Pack Picker & Daily Live Data:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
-- **Daily Live Registry Snapshot:** [`samples/LATEST_SNAPSHOT.md`](./samples/LATEST_SNAPSHOT.md) *(refreshed daily at `07:15 UTC` via GitHub Actions)*
-- **1-Click Hero Stack OAuth MCP URL (Top 7 Flagship Servers, Zero API Key):** `https://mcp.apify.com/?tools=desastreger/us-kyb-compliance-dossier,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/fdic-bank-financial-health-screener,desastreger/sec-form-d-funding-leads,desastreger/sec-8k-material-events-cyber-ma-radar,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits`
-- **1-Click All-20-Servers OAuth MCP URL:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
+---
 
-> [!TIP]
-> **Two Frictionless Ways to Start for `$0` Out-of-Pocket:**
-> 1. **Zero-Key Instant Local Preview (`npx -y open-data-mcp-servers --pack=hero`):** Run immediately with **no `APIFY_TOKEN`** — every tool call returns up to **3 real live preview records** directly from official `.gov`/`.eu`/RFC APIs (`isError: false`).
-> 2. **1-Click Browser OAuth (`$5.00/mo` Free Apify Credit = 5,000–10,000 Full Records/Mo):** Connect via `https://mcp.apify.com/?tools=desastreger/<slug>` (or set `APIFY_TOKEN` from [Apify Integrations](https://console.apify.com/settings/integrations)) to unlock **500+ rows/call**, multi-registry cross-enrichment, historical backfills, and composite risk scoring using Apify's included **$5.00/mo free platform credit** ($0.50–$1.00 / 1k launch rates).
+## Quick Links & Instant Access
+
+| Surface | Access Link / Command | Notes |
+| :--- | :--- | :--- |
+| **Zero-Key Local STDIO Preview** | `npx -y open-data-mcp-servers --pack=hero` | Works immediately with **0 credentials** (returns up to 3 live rows/call from `.gov`/`.eu` APIs) |
+| **1-Click Hero Stack OAuth (7 Servers)** | [**Connect Hero Stack via Browser OAuth →**](https://mcp.apify.com/?tools=desastreger/us-kyb-compliance-dossier,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/fdic-bank-financial-health-screener,desastreger/sec-form-d-funding-leads,desastreger/sec-8k-material-events-cyber-ma-radar,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits) | Unlocks 500+ rows/call & cross-enrichment (**$5/mo free Apify credit** = 5k–10k records/mo) |
+| **1-Click Full Suite OAuth (All 20 Servers)** | [**Connect All 20 Servers via Browser OAuth →**](https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar) | Streamable HTTP MCP gateway across all 52 tools |
+| **Daily B2B CSV Feeds (No Code)** | [**Explore Daily CSV Briefings & Download Sample →**](https://desastreger.github.io/open-data-mcp-servers/feeds/) | Spreadsheet-ready SEC Form D startups, GovCon recompetes & 8-K triggers |
+| **Interactive Tool Showcase** | [**desastreger.github.io/open-data-mcp-servers**](https://desastreger.github.io/open-data-mcp-servers/) · [`LATEST_SNAPSHOT.md`](./samples/LATEST_SNAPSHOT.md) | Live registry samples refreshed daily at `07:15 UTC` |
 
 ---
 
