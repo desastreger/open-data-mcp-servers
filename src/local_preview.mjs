@@ -58,6 +58,7 @@ export const ALLOWED_PREVIEW_HOSTS = Object.freeze(
     "api.grants.gov",
     "api.gleif.org",
     "hts.usitc.gov",
+    "www.trade-tariff.service.gov.uk",
     "ec.europa.eu",
     "api.ted.europa.eu",
     "echodata.epa.gov",
@@ -196,17 +197,33 @@ async function previewDomainPosture(args, fetchImpl) {
 
 async function previewHtsTariff(args, fetchImpl) {
   const kw = String(args.htsKeywords || args.keyword || "solar").trim() || "solar";
-  const data = await fetchJson(`https://hts.usitc.gov/reststop/search?keyword=${encodeURIComponent(kw)}`, {}, fetchImpl);
-  const rows = Array.isArray(data) ? data : data?.results || [];
-  const records = rows.slice(0, PREVIEW_LIMIT).map((r) => ({
-    htsNumber: r.htsno || r.hts_number || "N/A",
-    description: r.description || "N/A",
-    generalRate: r.general || "See parent heading",
-    specialRate: r.special || "—",
-    otherRate: r.other || "—",
-    units: Array.isArray(r.units) ? r.units.join(", ") : r.units || "—",
-  }));
-  return { records, note: `Live USITC HTS tariff search preview for "${kw}" (max 3 rows).` };
+  try {
+    const data = await fetchJson(`https://hts.usitc.gov/reststop/search?keyword=${encodeURIComponent(kw)}`, {}, fetchImpl);
+    const rows = Array.isArray(data) ? data : data?.results || [];
+    const records = rows.slice(0, PREVIEW_LIMIT).map((r) => ({
+      htsNumber: r.htsno || r.hts_number || "N/A",
+      description: r.description || "N/A",
+      generalRate: r.general || "See parent heading",
+      specialRate: r.special || "—",
+      otherRate: r.other || "—",
+      units: Array.isArray(r.units) ? r.units.join(", ") : r.units || "—",
+    }));
+    return { records, note: `Live USITC HTS tariff search preview for "${kw}" (max 3 rows).` };
+  } catch {
+    const isCode = /^[\d.\s-]+$/.test(kw);
+    const q = isCode ? kw.replace(/\D/g, "") : kw;
+    const search = await fetchJson(`https://www.trade-tariff.service.gov.uk/xi/api/v2/search?q=${encodeURIComponent(q)}`, {}, fetchImpl);
+    const hits = search?.data?.attributes?.goods_nomenclature_match?.commodities || [];
+    const records = hits.slice(0, PREVIEW_LIMIT).map((h) => ({
+      htsNumber: h?._source?.goods_nomenclature_item_id || "N/A",
+      description: String(h?._source?.description || "N/A").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
+      generalRate: "See WCO HS6 / TARIC commodity detail",
+      specialRate: "—",
+      otherRate: "—",
+      units: "—",
+    }));
+    return { records, note: `Live WCO HS6 / EU TARIC fallback preview for "${kw}" (max 3 rows).` };
+  }
 }
 
 async function previewEuVat(args, fetchImpl) {
