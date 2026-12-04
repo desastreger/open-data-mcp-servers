@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-03T09:26:17Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-04T15:57:24Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -10,9 +10,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Woodies Corporate Bond, LLC | `0002168209` | `D` | `2026-12-02` | Charlotte, NC | `0002168209-26-000001` |
-| Madison Corporate Bond, LLC | `0002168190` | `D/A` | `2026-12-02` | Charlotte, NC | `0002168190-26-000002` |
-| Madison Corporate Bond, LLC | `0002168190` | `D` | `2026-12-02` | Charlotte, NC | `0002168190-26-000001` |
+| Smart Society Ventures Fund LLC - Series 7 | `0002168606` | `D` | `2026-12-04` | Dover, DE | `0002168606-26-000001` |
+| Mirova Infrastructure Parallel Fund S.L.P. | `0002168603` | `D` | `2026-12-04` | Paris | `0002168603-26-000001` |
+| Lumen Strategic Energy, LP LLC | `0002168509` | `D` | `2026-12-04` | Newark, DE | `0002168509-26-000001` |
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
@@ -42,17 +42,17 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | NCT ID | Study Title | Lead Sponsor | Phase | Central Contact | Email |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `NCT07883018` | 15-years Outcomes of Sleeve Gastrectomy on Weight Loss | Centre Hospitalier Universitaire, Amiens | `N/A` | Fabien WEREY, MD | `werey.fabien@chu-amiens.fr` |
-| `NCT07285018` | A Chronic Pain Master Protocol (CPMP): A Study of LY4065967 in Participants With Diabet... | Eli Lilly and Company | `PHASE2` | Trial questions or participation questions: 1-877-CTLILLY (1-877-285-4559) or | `LillyTrials@Lilly.com` |
-| `NCT03643718` | Web-based International Register of Emergency Surgery and Trauma | A.O. Ospedale Papa Giovanni XXIII | `N/A` | Federico Coccolini, MD | `federico.coccolini@gmail.com` |
+| `NCT06139861` | Better Sleep Study | Children's Hospital Los Angeles | `NA` | Lauren Asarnow, PhD | `lasarnow@chla.usc.edu` |
+| `NCT07194161` | Evaluation of the Impact of Pilonidal Cyst Recurrence on Quality of Life in Patients Pr... | GCS Ramsay Santé pour l'Enseignement et la Recherche | `N/A` | Site Contact | `See NCT record` |
+| `NCT07168161` | BDB-001 Phase III Trial in ANCA-Associated Vasculitis | Staidson (Beijing) Biopharmaceuticals Co., Ltd | `PHASE3` | Aiping Sun | `sunaiping@staidson.com` |
 
 ## 6. SEC EDGAR Form 4 Insider Transactions (`sec-form4-insider-cluster-signals`)
 
 | Issuer | Reporting Insider | Form | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- |
-| BITGO HOLDINGS, INC. | Hansen Lee Christian | `4` | `2026-12-02` | `0002167660-26-000003` |
-| BRIGHT HORIZONS FAMILY SOLUTIONS INC. | Siegel Seth L | `4` | `2026-12-02` | `0002166316-26-000003` |
-| Shutterstock, Inc. | Casari Steve | `4` | `2026-12-02` | `0002165362-26-000002` |
+| Aura Minerals Inc. | Sousa Mauad Bruno | `4` | `2026-12-04` | `0002117905-26-000058` |
+| EDGEWELL PERSONAL CARE Co | WEISSMAN FRANCESCA | `4` | `2026-12-04` | `0002043192-26-000008` |
+| Nayax Ltd. | Aharon Yaron | `4` | `2026-12-04` | `0001976408-26-001014` |
 
 ## 7. US FDA 510(k) Medical Device Clearances (`fda-medtech-510k-approval-tracker`)
 
@@ -74,17 +74,17 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-61500` | Rejetto | HTTP File Server (HFS) | `2026-11-30` | `2026-12-03` | `Unknown` | `6.45%` |
+| `CVE-2026-87887` | Acronis | Acronis Backup | `2026-12-03` | `2026-12-17` | `Unknown` | `1.84%` |
+| `CVE-2026-61500` | Rejetto | HTTP File Server (HFS) | `2026-11-30` | `2026-12-03` | `Unknown` | `55.32%` |
 | `CVE-2026-125160` | TYPO3 | TYPO3 CMS | `2026-11-30` | `2026-12-14` | `Unknown` | `0.86%` |
-| `CVE-2026-136716` | Drupal | Core | `2026-11-27` | `2026-11-30` | `Unknown` | `5.56%` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
 | Institutional Manager | CIK | Form | Period Ending | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Timbuktu Capital Management, LLC | `0002150168` | `13F-HR` | `2026-09-30` | `2026-12-02` | Boston, MA | `0002150168-26-000002` |
-| JOHNSON INVESTMENT COUNSEL INC | `0000821197` | `13F-HR` | `2026-09-30` | `2026-12-02` | Cincinnati, OH | `0002085853-26-001419` |
-| Premier Financial Group | `0001989061` | `13F-HR` | `2026-09-30` | `2026-12-02` | Eureka, CA | `0001989061-26-000004` |
+| Caspar Asset Management S.A. | `0002149972` | `13F-HR` | `2026-09-30` | `2026-12-04` | Poznan | `0002149972-26-000030` |
+| Caspar Asset Management S.A. | `0002149972` | `13F-HR` | `2026-06-30` | `2026-12-04` | Poznan | `0002149972-26-000029` |
+| Caspar Asset Management S.A. | `0002149972` | `13F-HR` | `2026-03-31` | `2026-12-04` | Poznan | `0002149972-26-000028` |
 
 ## 11. US Treasury OFAC SDN Sanctions List (`ofac-sanctions-aml-pep-screener-mcp`)
 
@@ -98,9 +98,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Doc # | Title | Type | Primary Agency | Published | Deadline / Effective | CFR |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-24500` | Thanksgiving Day, 2026 | `Presidential Document` | Executive Office of the President | `2026-12-02` | `—` | `—` |
-| `2026-24499` | Presidential Determination on Eligibility of the Syrian Arab Republic To Receive D... | `Presidential Document` | Executive Office of the President | `2026-12-02` | `—` | `—` |
-| `2026-24498` | Presidential Determination With Respect to the Efforts of Foreign Governments Rega... | `Presidential Document` | Executive Office of the President | `2026-12-02` | `—` | `—` |
+| `2026-24698` | AP1000 Design Certification Renewal; Withdrawal | `Rule` | Nuclear Regulatory Commission | `2026-12-04` | `Effective: 2026-12-04` | `10 CFR 52` |
+| `2026-24693` | New Source Performance Standards Review for Stationary Combustion Turbines and Sta... | `Rule` | Environmental Protection Agency | `2026-12-04` | `—` | `40 CFR 60` |
+| `2026-24692` | Air Plan Approval; District of Columbia; Enhanced Vehicle Emission Inspection and ... | `Proposed Rule` | Environmental Protection Agency | `2026-12-04` | `Comments: 2027-01-04` | `40 CFR 52` |
 
 ## 13. FDIC Bank Financial Health & Call Reports (`fdic-bank-financial-health-screener`)
 
@@ -114,12 +114,14 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Recall # | Date | Title | Firm | Retailers | Hazard |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `N/A` | `N/A` | Error retrieving Recalls: The underlying provider failed on Open. | — | Nationwide | See CPSC notice |
+| `27116` | `2026-12-03` | Fantasia Trading Recalls AnkerWork Speakers Due to Risk of Serious Injury f... | Fantasia Trading LLC, of Ontario,... | Sold At: Online at Amazon.com, walmart.com, ebay.com, as well as through a limited number of smaller third-party distributors and retailers from December 2022 through August 2024 for about $220. | The recalled speakers’ lithium-ion battery can overheat, ... |
+| `27112` | `2026-12-03` | Harppa Expands Recall of Convertible High Chairs Due to Risk of Serious Inj... | Shanghaiyizhenwenhuayishuyouxiang... | Sold Online At: Amazon.com from November 2023 through March 2025 for between $67 and $110. | The high chairs pose a risk of serious injury or death to... |
+| `27117` | `2026-12-03` | Hunt Arsenal Recalls Climbing Stick Aiders Due to Risk of Serious Injury or... | Hunt Arsenal, LLC, of Frankenmuth... | Sold At: Scheels, Bass Pro Shops and sporting goods stores nationwide and online at huntarsenal.com and MidwayUSA.com, June 2026 through October 2026 for between $59 and $69. | The recalled climbing stick aiders’ support rope can pull... |
 
 ## 15. SEC EDGAR Form 8-K Material Corporate Events (`sec-8k-material-events-cyber-ma-radar`)
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| LUDWIG ENTERPRISES, INC. | `0001960262` | `8-K` | `5.02, 9.01` | `2026-12-02` | `0001960262-26-000015` |
-| Blaize Holdings, Inc.  (BZAI, BZAIW) | `0001871638` | `8-K` | `3.01, 7.01, 9.01` | `2026-12-02` | `0001871638-26-000095` |
-| NEONC TECHNOLOGIES HOLDINGS, INC.  (NTHI) | `0001979414` | `8-K` | `5.02` | `2026-12-02` | `0001829126-26-013046` |
+| Angel Oak Financial Strategies Income Term Trust  (FINS) | `0001745059` | `8-K` | `5.03, 9.01` | `2026-12-04` | `0001999371-26-026973` |
+| Morgan Stanley Bank of America Merrill Lynch Trust 2016-C31 | `0001687031` | `8-K` | `6.04` | `2026-12-04` | `0001888524-26-022407` |
+| Copper Property CTL Pass Through Trust  (CPPTL) | `0001837671` | `8-K` | `7.01, 9.01` | `2026-12-04` | `0001837671-26-000097` |
