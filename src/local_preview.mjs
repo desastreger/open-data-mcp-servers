@@ -62,6 +62,7 @@ export const ALLOWED_PREVIEW_HOSTS = Object.freeze(
     "ec.europa.eu",
     "api.ted.europa.eu",
     "echodata.epa.gov",
+    "data.epa.gov",
     "projects.propublica.org",
     "dns.google",
     "data.cityofchicago.org",
@@ -290,28 +291,46 @@ async function previewEpaEcho(args, fetchImpl) {
   const facName = args.facilityName ? `&p_fn=${encodeURIComponent(args.facilityName)}` : "";
   const regId = args.registryId ? `&p_id=${encodeURIComponent(args.registryId)}` : "";
   const snc = args.violationsOnly ? "&p_snc=Y" : "";
-  const step1 = await fetchJson(
-    `https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_st=${encodeURIComponent(st)}&p_act=Y${snc}${facName}${regId}&responseset=3`,
-    {},
-    fetchImpl
-  );
-  const qid = step1?.Results?.QueryID;
-  if (!qid) return { records: [], note: "EPA ECHO returned 0 matching facilities for preview filters." };
-  const step2 = await fetchJson(
-    `https://echodata.epa.gov/echo/echo_rest_services.get_qid?output=JSON&qid=${encodeURIComponent(qid)}&pageno=1&responseset=3`,
-    {},
-    fetchImpl
-  );
-  const records = (step2?.Results?.Facilities || []).slice(0, PREVIEW_LIMIT).map((f) => ({
-    registryId: f.RegistryID || "N/A",
-    facilityName: f.FacName || "N/A",
-    city: f.FacCity || "N/A",
-    state: f.FacState || st,
-    sncFlag: f.FacSNCFlg || "N",
-    quartersNonCompliance: Number(f.FacQtrsWithNC || 0),
-    sicCodes: f.FacSICCodes || "—",
-  }));
-  return { records, note: `Live US EPA ECHO facility compliance preview (${st}, max 3 facilities).` };
+  try {
+    const step1 = await fetchJson(
+      `https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_st=${encodeURIComponent(st)}&p_act=Y${snc}${facName}${regId}&responseset=3`,
+      {},
+      fetchImpl
+    );
+    const qid = step1?.Results?.QueryID;
+    if (!qid) return { records: [], note: "EPA ECHO returned 0 matching facilities for preview filters." };
+    const step2 = await fetchJson(
+      `https://echodata.epa.gov/echo/echo_rest_services.get_qid?output=JSON&qid=${encodeURIComponent(qid)}&pageno=1&responseset=3`,
+      {},
+      fetchImpl
+    );
+    const records = (step2?.Results?.Facilities || []).slice(0, PREVIEW_LIMIT).map((f) => ({
+      registryId: f.RegistryID || "N/A",
+      facilityName: f.FacName || "N/A",
+      city: f.FacCity || "N/A",
+      state: f.FacState || st,
+      sncFlag: f.FacSNCFlg || "N",
+      quartersNonCompliance: Number(f.FacQtrsWithNC || 0),
+      sicCodes: f.FacSICCodes || "—",
+    }));
+    return { records, note: `Live US EPA ECHO facility compliance preview (${st}, max 3 facilities).` };
+  } catch {
+    const frs = await fetchJson(
+      `https://data.epa.gov/efservice/FRS_PROGRAM_FACILITY/PGM_SYS_ACRNM/NPDES/STATE_CODE/${encodeURIComponent(st)}/rows/0:2/JSON`,
+      {},
+      fetchImpl
+    );
+    const records = (Array.isArray(frs) ? frs : []).slice(0, PREVIEW_LIMIT).map((r) => ({
+      registryId: r.registry_id || "N/A",
+      facilityName: r.primary_name || "N/A",
+      city: r.city_name || "N/A",
+      state: r.state_code || st,
+      sncFlag: "ECHO_WEEKEND_MAINTENANCE_FRS_PERMIT",
+      quartersNonCompliance: 0,
+      sicCodes: r.pgm_sys_id || "—",
+    }));
+    return { records, note: `Live US EPA Envirofacts FRS fallback preview (${st}, max 3 facilities).` };
+  }
 }
 
 async function previewGovConRecompetes(args, fetchImpl) {
