@@ -1,6 +1,6 @@
 {
-  "editionDate": "2026-12-05",
-  "generatedAt": "2026-12-05T16:23:09.692Z",
+  "editionDate": "2026-12-06",
+  "generatedAt": "2026-12-06T16:23:41.994Z",
   "feeds": {
     "venture_radar": {
       "title": "VentureRadar — Newly Funded US Operating Startups (SEC Form D)",
@@ -555,7 +555,7 @@
       "rows": [
         {
           "End Date": "2027-04-30",
-          "Days Until Expiration": 146,
+          "Days Until Expiration": 145,
           "Priority Tier": "MEDIUM",
           "Priority Score": 78,
           "Contract Value ($)": 44203520945,
@@ -573,7 +573,7 @@
         },
         {
           "End Date": "2027-02-28",
-          "Days Until Expiration": 85,
+          "Days Until Expiration": 84,
           "Priority Tier": "HIGH",
           "Priority Score": 92,
           "Contract Value ($)": 20646113720,
@@ -591,7 +591,7 @@
         },
         {
           "End Date": "2027-08-01",
-          "Days Until Expiration": 239,
+          "Days Until Expiration": 238,
           "Priority Tier": "MEDIUM",
           "Priority Score": 78,
           "Contract Value ($)": 20401312894,
@@ -609,7 +609,7 @@
         },
         {
           "End Date": "2027-04-30",
-          "Days Until Expiration": 146,
+          "Days Until Expiration": 145,
           "Priority Tier": "MEDIUM",
           "Priority Score": 78,
           "Contract Value ($)": 18111511070,
@@ -627,7 +627,7 @@
         },
         {
           "End Date": "2027-04-11",
-          "Days Until Expiration": 127,
+          "Days Until Expiration": 126,
           "Priority Tier": "MEDIUM",
           "Priority Score": 78,
           "Contract Value ($)": 17956041439,
@@ -645,7 +645,7 @@
         },
         {
           "End Date": "2027-04-15",
-          "Days Until Expiration": 131,
+          "Days Until Expiration": 130,
           "Priority Tier": "MEDIUM",
           "Priority Score": 78,
           "Contract Value ($)": 15578682243,
