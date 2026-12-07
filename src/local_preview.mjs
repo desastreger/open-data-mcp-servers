@@ -541,29 +541,78 @@ async function previewPermits(toolName, args, fetchImpl) {
       note: "Supported US metro building permit portals (5 metros total in full cloud mode: LA, Chicago, Austin, SF, Seattle).",
     };
   }
-  const metro = Array.isArray(args.metros) && args.metros[0] ? String(args.metros[0]).toLowerCase() : "chicago";
-  if (metro === "austin") {
-    const data = await fetchJson(`https://data.austintexas.gov/resource/3syk-w9eu.json?$limit=${PREVIEW_LIMIT}&$order=issue_date%20DESC`, {}, fetchImpl);
-    const records = (Array.isArray(data) ? data : []).slice(0, PREVIEW_LIMIT).map((r) => ({
-      metro: "austin",
-      permitNumber: r.permit_number || r.permittype || "N/A",
-      workClass: r.work_class || r.permit_class || "N/A",
-      description: String(r.description || "").slice(0, 120) || "N/A",
-      address: r.original_address1 || "Austin, TX",
-      issueDate: r.issue_date || "N/A",
-    }));
-    return { records, note: "Live Austin Socrata building permits preview (max 3 permits)." };
+
+  const metroFetchers = {
+    chicago: async () => {
+      const data = await fetchJson(
+        `https://data.cityofchicago.org/resource/ydr8-5enu.json?$limit=${PREVIEW_LIMIT}&$order=issue_date%20DESC`,
+        {},
+        fetchImpl
+      );
+      return (Array.isArray(data) ? data : []).slice(0, PREVIEW_LIMIT).map((r) => ({
+        metro: "chicago",
+        permitNumber: r.permit_ || "N/A",
+        permitType: r.permit_type || "N/A",
+        workDescription: String(r.work_description || "").slice(0, 120) || "N/A",
+        reportedCostUsd: Number(r.reported_cost || 0),
+        issueDate: r.issue_date || "N/A",
+      }));
+    },
+    austin: async () => {
+      const data = await fetchJson(
+        `https://data.austintexas.gov/resource/3syk-w9eu.json?$limit=${PREVIEW_LIMIT}&$order=issue_date%20DESC`,
+        {},
+        fetchImpl
+      );
+      return (Array.isArray(data) ? data : []).slice(0, PREVIEW_LIMIT).map((r) => ({
+        metro: "austin",
+        permitNumber: r.permit_number || r.permittype || "N/A",
+        workClass: r.work_class || r.permit_class || "N/A",
+        description: String(r.description || "").slice(0, 120) || "N/A",
+        address: r.original_address1 || r.permit_location || "Austin, TX",
+        issueDate: r.issue_date || "N/A",
+      }));
+    },
+    seattle: async () => {
+      const data = await fetchJson(
+        `https://data.seattle.gov/resource/76t5-zqzr.json?$limit=${PREVIEW_LIMIT}`,
+        {},
+        fetchImpl
+      );
+      return (Array.isArray(data) ? data : []).slice(0, PREVIEW_LIMIT).map((r) => ({
+        metro: "seattle",
+        permitNumber: r.permitnum || "N/A",
+        permitType: r.permittypedesc || r.permittypemapped || "N/A",
+        description: String(r.description || "").slice(0, 120) || "N/A",
+        address: r.originaladdress1 || "Seattle, WA",
+        issueDate: r.issueddate || "N/A",
+      }));
+    },
+  };
+
+  const requested = Array.isArray(args.metros) && args.metros.length
+    ? args.metros.map((m) => String(m).toLowerCase()).filter((m) => metroFetchers[m])
+    : [];
+  const primary = requested[0] || "chicago";
+  const candidateOrder = [
+    ...new Set([...requested, primary, "austin", "seattle", "chicago"].filter((m) => metroFetchers[m])),
+  ];
+
+  let lastErr = null;
+  for (const metroKey of candidateOrder) {
+    try {
+      const records = await metroFetchers[metroKey]();
+      const failoverSuffix =
+        metroKey !== primary ? ` (failed over from ${primary} during upstream Socrata maintenance)` : "";
+      return {
+        records,
+        note: `Live ${metroKey} Socrata building permits preview (max 3 permits)${failoverSuffix}.`,
+      };
+    } catch (err) {
+      lastErr = err;
+    }
   }
-  const data = await fetchJson(`https://data.cityofchicago.org/resource/ydr8-5enu.json?$limit=${PREVIEW_LIMIT}&$order=issue_date%20DESC`, {}, fetchImpl);
-  const records = (Array.isArray(data) ? data : []).slice(0, PREVIEW_LIMIT).map((r) => ({
-    metro: "chicago",
-    permitNumber: r.permit_ || "N/A",
-    permitType: r.permit_type || "N/A",
-    workDescription: String(r.work_description || "").slice(0, 120) || "N/A",
-    reportedCostUsd: Number(r.reported_cost || 0),
-    issueDate: r.issue_date || "N/A",
-  }));
-  return { records, note: "Live Chicago Socrata building permits preview (max 3 permits)." };
+  throw lastErr || new Error("All municipal permit preview portals unavailable");
 }
 
 async function previewCodeViolations(toolName, args, fetchImpl) {

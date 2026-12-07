@@ -114,6 +114,38 @@ test("3. Freemium Local Preview without APIFY_TOKEN returns isError: false, <= 3
   assert.equal(secRes.isError, false);
   const secPayload = JSON.parse(secRes.content[0].text);
   assert.equal(secPayload.records.length, 3);
+
+  const permitFailoverRes = await runLocalPreview(
+    "search_metro_building_permits",
+    { metros: ["chicago"] },
+    async (url) => {
+      const host = new URL(url).hostname;
+      if (host === "data.cityofchicago.org") {
+        return new Response('{"message":"Service unavailable","errorCode":"service-unavailable"}', { status: 503 });
+      }
+      if (host === "data.austintexas.gov") {
+        return new Response(
+          JSON.stringify([
+            {
+              permit_number: "2026-999111 BP",
+              work_class: "Solar",
+              description: "Install 10kW rooftop PV array",
+              permit_location: "100 CONGRESS AVE",
+              issue_date: "2026-12-06T00:00:00.000",
+            },
+          ]),
+          { status: 200 }
+        );
+      }
+      throw new Error(`Unexpected host: ${host}`);
+    }
+  );
+  assert.equal(permitFailoverRes.isError, false);
+  const permitFailoverPayload = JSON.parse(permitFailoverRes.content[0].text);
+  assert.equal(permitFailoverPayload.upstreamStatus, "ok");
+  assert.equal(permitFailoverPayload.records.length, 1);
+  assert.equal(permitFailoverPayload.records[0].metro, "austin");
+  assert.match(permitFailoverPayload.previewNote, /failed over from chicago/);
 });
 
 test("4. Local preview enforces strict HTTPS allowlist and degrades gracefully (isError: false) on upstream timeout", async () => {
