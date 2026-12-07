@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-06T16:23:11Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-07T20:47:02Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -10,9 +10,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| BigRiver Systems, Inc. | `0002168683` | `D` | `2026-12-04` | Van Nuys, CA | `0002168683-26-000001` |
-| Plexera Networks, Inc | `0002168634` | `D` | `2026-12-04` | Frisco, TX | `0002168634-26-000001` |
-| Smart Society Ventures Fund LLC - Series 7 | `0002168606` | `D` | `2026-12-04` | Dover, DE | `0002168606-26-000001` |
+| Ethan Jackson Investments Fund I, LP | `0002168829` | `D` | `2026-12-07` | Cairo, GA | `0002168829-26-000001` |
+| Frontier Pharma, Inc. | `0002168827` | `D` | `2026-12-07` | Lake Forest, IL | `0002168827-26-000001` |
+| MBW Technologies, LLC | `0002168800` | `D` | `2026-12-07` | Barrington, IL | `0002168800-26-000001` |
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
@@ -42,17 +42,17 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | NCT ID | Study Title | Lead Sponsor | Phase | Central Contact | Email |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `NCT06139861` | Better Sleep Study | Children's Hospital Los Angeles | `NA` | Lauren Asarnow, PhD | `lasarnow@chla.usc.edu` |
-| `NCT07194161` | Evaluation of the Impact of Pilonidal Cyst Recurrence on Quality of Life in Patients Pr... | GCS Ramsay Santé pour l'Enseignement et la Recherche | `N/A` | Site Contact | `See NCT record` |
-| `NCT07168161` | BDB-001 Phase III Trial in ANCA-Associated Vasculitis | Staidson (Beijing) Biopharmaceuticals Co., Ltd | `PHASE3` | Aiping Sun | `sunaiping@staidson.com` |
+| `NCT06265246` | Impact of Milk and Yogurt Supplementation on Bone Health, Body Composition, and Gut Mic... | University of Saskatchewan | `NA` | Hassan Vatanparast, MD, PhD | `vatan.h@usask.ca` |
+| `NCT07017842` | PREDICT-H Study: Prospective Research on Essential Determinants Influencing Complicatio... | Sidra Medicine | `N/A` | Maraeh Angela Mancha | `MMancha@sidra.org` |
+| `NCT06963086` | Implementing an Eating Disorder Prevention Program for Youth in Nova Scotia | Susan Gamberg | `NA` | Susan Gamberg, PhD | `susan.gamberg@nshealth.ca` |
 
 ## 6. SEC EDGAR Form 4 Insider Transactions (`sec-form4-insider-cluster-signals`)
 
 | Issuer | Reporting Insider | Form | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- |
-| SI-BONE, Inc. | Baker Ray Merville Jr | `4` | `2026-12-04` | `0002164705-26-000003` |
-| Teads Holding Co. | Coyle Michael Charles | `4` | `2026-12-04` | `0002164062-26-000006` |
-| Third Lake Partners Alternative Yield Strategy Fund | Sheldon Nathan Patrick | `4` | `2026-12-04` | `0002152042-26-000002` |
+| DONALDSON Co INC  (DCI) | Stierman Jeffrey A. | `4` | `2026-12-07` | `0002162891-26-000002` |
+| Biohaven Ltd.  (BHVN) | Yetimoglu John | `4` | `2026-12-07` | `0002150506-26-000005` |
+| TEAM INC  (TISI) | Roeder Clinton William | `4` | `2026-12-07` | `0002141866-26-000008` |
 
 ## 7. US FDA 510(k) Medical Device Clearances (`fda-medtech-510k-approval-tracker`)
 
@@ -74,17 +74,17 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-80326` | Ping Identity | PingIDM | `2026-12-04` | `2026-12-07` | `Unknown` | `0.60%` |
-| `CVE-2026-80325` | Ping Identity | PingIDM | `2026-12-04` | `2026-12-07` | `Unknown` | `0.70%` |
-| `CVE-2026-139934` | Microsoft | Azure API Management (APIM) | `2026-12-04` | `2026-12-07` | `Unknown` | `1.50%` |
+| `CVE-2026-145693` | Microsoft | Exchange Server | `2026-12-07` | `2026-12-10` | `Unknown` | `—` |
+| `CVE-2026-80326` | Ping Identity | PingIDM | `2026-12-04` | `2026-12-07` | `Unknown` | `2.53%` |
+| `CVE-2026-80325` | Ping Identity | PingIDM | `2026-12-04` | `2026-12-07` | `Unknown` | `3.06%` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
 | Institutional Manager | CIK | Form | Period Ending | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| ALPHA SOLUTIONS INVESTMENT ADVISORS LLC | `0002167672` | `13F-HR` | `2024-03-31` | `2026-12-04` | South San Francisco, CA | `0002167672-26-000005` |
-| Caspar Asset Management S.A. | `0002149972` | `13F-HR` | `2026-09-30` | `2026-12-04` | Poznan | `0002149972-26-000030` |
-| Caspar Asset Management S.A. | `0002149972` | `13F-HR` | `2026-06-30` | `2026-12-04` | Poznan | `0002149972-26-000029` |
+| Bastion Fiduciary LLC | `0002163691` | `13F-HR` | `2026-09-30` | `2026-12-07` | Islamorada, FL | `0002163691-26-000004` |
+| Bastion Fiduciary LLC | `0002163691` | `13F-HR` | `2026-06-30` | `2026-12-07` | Islamorada, FL | `0002163691-26-000003` |
+| Bastion Fiduciary LLC | `0002163691` | `13F-HR` | `2026-03-31` | `2026-12-07` | Islamorada, FL | `0002163691-26-000002` |
 
 ## 11. US Treasury OFAC SDN Sanctions List (`ofac-sanctions-aml-pep-screener-mcp`)
 
@@ -122,6 +122,6 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| X-Energy, Inc.  (XE) | `0002088896` | `8-K` | `5.02, 5.03, 9.01` | `2026-12-04` | `0002088896-26-000010` |
-| Franklin BSP Real Estate Debt, Inc. | `0002035428` | `8-K` | `3.02` | `2026-12-04` | `0002035428-26-000076` |
-| TWFG, Inc.  (TWFG) | `0002007596` | `8-K` | `5.02, 7.01, 9.01` | `2026-12-04` | `0002007596-26-000019` |
+| ESPEY MFG & ELECTRONICS CORP  (ESP) | `0000033533` | `8-K` | `5.07, 8.01, 9.01` | `2026-12-07` | `0002077096-26-000373` |
+| Invesco Commercial Real Estate Finance Trust, Inc. | `0001976927` | `8-K` | `3.02` | `2026-12-07` | `0001976927-26-000096` |
+| Atmus Filtration Technologies Inc.  (ATMU) | `0001921963` | `8-K` | `5.02` | `2026-12-07` | `0001921963-26-000091` |
