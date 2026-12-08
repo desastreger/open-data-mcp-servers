@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-07T20:47:02Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-08T19:31:08Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -10,9 +10,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Ethan Jackson Investments Fund I, LP | `0002168829` | `D` | `2026-12-07` | Cairo, GA | `0002168829-26-000001` |
-| Frontier Pharma, Inc. | `0002168827` | `D` | `2026-12-07` | Lake Forest, IL | `0002168827-26-000001` |
-| MBW Technologies, LLC | `0002168800` | `D` | `2026-12-07` | Barrington, IL | `0002168800-26-000001` |
+| MV Partners, LLC | `0002169108` | `D` | `2026-12-08` | Vancouver, WA | `0002169108-26-000001` |
+| Lautenschlager Strategic Capital, LLC | `0002169104` | `D` | `2026-12-08` | Great Falls, MT | `0002169104-26-000001` |
+| SemGrav Inc. | `0002169048` | `D` | `2026-12-08` | Austin, TX | `0002169048-26-000002` |
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
@@ -42,25 +42,25 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | NCT ID | Study Title | Lead Sponsor | Phase | Central Contact | Email |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `NCT06265246` | Impact of Milk and Yogurt Supplementation on Bone Health, Body Composition, and Gut Mic... | University of Saskatchewan | `NA` | Hassan Vatanparast, MD, PhD | `vatan.h@usask.ca` |
-| `NCT07017842` | PREDICT-H Study: Prospective Research on Essential Determinants Influencing Complicatio... | Sidra Medicine | `N/A` | Maraeh Angela Mancha | `MMancha@sidra.org` |
-| `NCT06963086` | Implementing an Eating Disorder Prevention Program for Youth in Nova Scotia | Susan Gamberg | `NA` | Susan Gamberg, PhD | `susan.gamberg@nshealth.ca` |
+| `NCT06949007` | Yoga for Persistent Post-Surgical Pain (PPSP) | Brigham and Women's Hospital | `NA` | Dennis Munoz-Vergara, DVM, MS, MPH | `dmunozvergara@bwh.harvard.edu` |
+| `NCT07159711` | Evaluation of Seismocardiography(SCG) for Assessing Fitness and Predicting Outcomes in ... | Guy's and St Thomas' NHS Foundation Trust | `N/A` | Kesav Aditya Vijayagopal, DMS | `kesav.vijayagopal1@nhs.net` |
+| `NCT07483411` | Skin Adhesive Plus Intra-cuticular Suture Versus Suture Alone for Cesarean Skin Closure | Doron Kabiri | `NA` | Efrat Shekel, MD | `efratsh14@gmail.com` |
 
 ## 6. SEC EDGAR Form 4 Insider Transactions (`sec-form4-insider-cluster-signals`)
 
 | Issuer | Reporting Insider | Form | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- |
-| DONALDSON Co INC  (DCI) | Stierman Jeffrey A. | `4` | `2026-12-07` | `0002162891-26-000002` |
-| Biohaven Ltd.  (BHVN) | Yetimoglu John | `4` | `2026-12-07` | `0002150506-26-000005` |
-| TEAM INC  (TISI) | Roeder Clinton William | `4` | `2026-12-07` | `0002141866-26-000008` |
+| Biohaven Ltd.  (BHVN) | Yetimoglu John | `4` | `2026-12-08` | `0002150506-26-000007` |
+| Aura Minerals Inc.  (AUGO) | Sousa Mauad Bruno | `4` | `2026-12-08` | `0002117905-26-000060` |
+| Aura Minerals Inc.  (AUGO) | Sousa Mauad Bruno | `4` | `2026-12-08` | `0002117905-26-000059` |
 
 ## 7. US FDA 510(k) Medical Device Clearances (`fda-medtech-510k-approval-tracker`)
 
 | 510(k) ID | Device Name | Applicant | Specialty | Product Code | Decision Date |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `K263868` | Heel Incision Safety Lancet (SteriHeel, SteriHeel Plus, Heel Plus) | SteriLance Medical (Suzhou), Inc. | General, Plastic Surgery | `FMK` | `2026-11-22` |
-| `K260793` | Powder-Free Nitrile Examination Gloves Dual Colored White, Blue Tested for Use with Chemotherapy Drugs, Fentanyl Citrate, Gastric Acid, Xylazine, Diazepam and with Low Dermatitis Potential | Ansell Healthcare Products, LLC | General Hospital | `LZA` | `2026-11-21` |
-| `K261557` | IMPROSAFE® EzGuard Multi-Sample Needle, IMPROSAFE® EzGuard Multi-Sample Needle (with Pre-attached Holder) | Guangzhou Improve Medical Instruments Co., Ltd. | Clinical Chemistry | `JKA` | `2026-11-20` |
+| `K263887` | CORIOGRAPH Pre-Op Planning and Modeling Services | Blue Belt Technologies, Inc. | Orthopedic | `PBF` | `2026-11-29` |
+| `K262177` | TiRobot Elite Orthopedic Surgical Hip System | Microport Orthopedics, Inc. | Neurology | `OLO` | `2026-11-29` |
+| `K263850` | REAL INTELLIGENCE CORI XT | Blue Belt Technologies, Inc. | Neurology | `OLO` | `2026-11-28` |
 
 ## 8. IRS Form 990 Nonprofits & Foundations (`irs-990-nonprofit-grantmaker-leads`)
 
@@ -74,33 +74,33 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-145693` | Microsoft | Exchange Server | `2026-12-07` | `2026-12-10` | `Unknown` | `—` |
+| `CVE-2026-145693` | Microsoft | Exchange Server | `2026-12-07` | `2026-12-10` | `Unknown` | `3.06%` |
 | `CVE-2026-80326` | Ping Identity | PingIDM | `2026-12-04` | `2026-12-07` | `Unknown` | `2.53%` |
-| `CVE-2026-80325` | Ping Identity | PingIDM | `2026-12-04` | `2026-12-07` | `Unknown` | `3.06%` |
+| `CVE-2026-80325` | Ping Identity | PingIDM | `2026-12-04` | `2026-12-07` | `Unknown` | `32.44%` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
 | Institutional Manager | CIK | Form | Period Ending | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Bastion Fiduciary LLC | `0002163691` | `13F-HR` | `2026-09-30` | `2026-12-07` | Islamorada, FL | `0002163691-26-000004` |
-| Bastion Fiduciary LLC | `0002163691` | `13F-HR` | `2026-06-30` | `2026-12-07` | Islamorada, FL | `0002163691-26-000003` |
-| Bastion Fiduciary LLC | `0002163691` | `13F-HR` | `2026-03-31` | `2026-12-07` | Islamorada, FL | `0002163691-26-000002` |
+| Brookwood Investment Group LLC | `0002066812` | `13F-HR` | `2026-09-30` | `2026-12-08` | Phoenix, AZ | `0002066812-26-000004` |
+| Rule One Partners, LLC | `0002040263` | `13F-HR` | `2026-09-30` | `2026-12-08` | Moreland, GA | `0002040263-26-000007` |
+| ALPHA SOLUTIONS INVESTMENT ADVISORS LLC | `0002167672` | `13F-HR` | `2024-09-30` | `2026-12-07` | South San Francisco, CA | `0002167672-26-000008` |
 
 ## 11. US Treasury OFAC SDN Sanctions List (`ofac-sanctions-aml-pep-screener-mcp`)
 
 | Ent # | Primary Name | Type | OFAC Programs | Crypto Wallets | Remarks / Identifiers |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `59253` | SERVATI, Mohammadhossein | `individual` | `SDGT, IFSR` | 0 | DOB 06 Nov 1984; POB Tehran, Iran; nationality Iran; Additional Sanctions Informat... |
-| `59252` | TAJ, Majid | `individual` | `IRAN-EO13902` | 0 | DOB 22 Mar 1969; nationality Iran; Additional Sanctions Information - Subject to S... |
-| `59251` | BAVAND, Mohammad Javad | `individual` | `IRAN-EO13902` | 0 | DOB 08 May 1984; nationality Iran; Additional Sanctions Information - Subject to S... |
+| `59359` | LAKAN PRISON | `entity` | `CAATSA - IRAN` | 0 | Additional Sanctions Information - Subject to Secondary Sanctions. |
+| `59357` | BUREVESTMARIN LLC | `entity` | `SDGT` | 0 | Secondary sanctions risk: section 1(b) of Executive Order 13224, as amended by Exe... |
+| `59356` | SYNC SOLUTION, SRL | `entity` | `IRAN-EO13902` | 0 | Secondary sanctions risk: See Section 2 of E.O. 13902; Organization Established Da... |
 
 ## 12. US Federal Register Rules & Executive Orders (`federal-register-regulatory-rule-radar`)
 
 | Doc # | Title | Type | Primary Agency | Published | Deadline / Effective | CFR |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-24804` | Technical Amendment to List of User Fee Airports: Adding Waterbury-Oxford Airport ... | `Rule` | Homeland Security Department | `2026-12-07` | `Effective: 2026-12-07` | `19 CFR 122` |
-| `2026-24792` | Cost of Living Adjustment to Royalty Rates for Webcaster Statutory License | `Rule` | Library of Congress | `2026-12-07` | `Effective: 2026-12-07` | `37 CFR 380` |
-| `2026-24780` | Restricted Area: Fort McNair | `Proposed Rule` | Defense Department | `2026-12-07` | `Comments: 2027-01-06` | `33 CFR 334` |
+| `C1-2026-23530` | Automatic Enrollment Requirements Under Section 414A | `Rule` | Treasury Department | `2026-12-08` | `—` | `26 CFR 1, 26 CFR 602` |
+| `2026-24997` | Granting Pardon to Joe Louis | `Presidential Document` | Executive Office of the President | `2026-12-08` | `—` | `—` |
+| `2026-24970` | Presidential Determination Pursuant to Section 907 of the FREEDOM Support Act | `Presidential Document` | Executive Office of the President | `2026-12-08` | `—` | `—` |
 
 ## 13. FDIC Bank Financial Health & Call Reports (`fdic-bank-financial-health-screener`)
 
@@ -122,6 +122,6 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| ESPEY MFG & ELECTRONICS CORP  (ESP) | `0000033533` | `8-K` | `5.07, 8.01, 9.01` | `2026-12-07` | `0002077096-26-000373` |
-| Invesco Commercial Real Estate Finance Trust, Inc. | `0001976927` | `8-K` | `3.02` | `2026-12-07` | `0001976927-26-000096` |
-| Atmus Filtration Technologies Inc.  (ATMU) | `0001921963` | `8-K` | `5.02` | `2026-12-07` | `0001921963-26-000091` |
+| Ionic Digital Inc.  (IOND) | `0002007691` | `8-K` | `8.01` | `2026-12-08` | `0002007691-26-000030` |
+| D-Wave Quantum Inc.  (QBTS) | `0001907982` | `8-K` | `7.01, 8.01, 9.01` | `2026-12-08` | `0001907982-26-000194` |
+| C2 Blockchain, Inc. | `0001882781` | `8-K` | `4.01, 9.01` | `2026-12-08` | `0001882781-26-000049` |
