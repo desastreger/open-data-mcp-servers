@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-08T19:31:08Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-09T22:27:52Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -10,9 +10,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| MV Partners, LLC | `0002169108` | `D` | `2026-12-08` | Vancouver, WA | `0002169108-26-000001` |
-| Lautenschlager Strategic Capital, LLC | `0002169104` | `D` | `2026-12-08` | Great Falls, MT | `0002169104-26-000001` |
-| SemGrav Inc. | `0002169048` | `D` | `2026-12-08` | Austin, TX | `0002169048-26-000002` |
+| San Diego Angel Conference Fund VIII, LLC | `0002169588` | `D` | `2026-12-09` | San Diego, CA | `0002169588-26-000001` |
+| Observity, Inc. | `0002169526` | `D` | `2026-12-09` | Brambleton, VA | `0002169526-26-000001` |
+| Targa Quantitative Fund LP | `0002169505` | `D` | `2026-12-09` | Palm Beach Gardens, FL | `0002169505-26-000001` |
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
@@ -32,27 +32,23 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 ## 4. US EPA ECHO Industrial Facility Compliance (`epa-echo-industrial-facility-compliance`)
 
-| Registry ID | Facility Name | Location | SNC Flag | Quarters Non-Compliance | SIC |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `110071320510` | SOUTH CENTRAL WATER COMPANY | JUSTIN, TX | `N` | 1 | `4952` |
-| `110072155318` | $1 PLUS LATINO | HOUSTON, TX | `N` | 0 | `—` |
-| `110001874669` | $1.25 CLEANERS | HOUSTON, TX | `N` | 0 | `7216` |
+_Upstream fetch note: fetch failed_
 
 ## 5. NIH ClinicalTrials.gov Recruiting Studies (`openalex-pubmed-expert-finder-mcp`)
 
 | NCT ID | Study Title | Lead Sponsor | Phase | Central Contact | Email |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `NCT06949007` | Yoga for Persistent Post-Surgical Pain (PPSP) | Brigham and Women's Hospital | `NA` | Dennis Munoz-Vergara, DVM, MS, MPH | `dmunozvergara@bwh.harvard.edu` |
-| `NCT07159711` | Evaluation of Seismocardiography(SCG) for Assessing Fitness and Predicting Outcomes in ... | Guy's and St Thomas' NHS Foundation Trust | `N/A` | Kesav Aditya Vijayagopal, DMS | `kesav.vijayagopal1@nhs.net` |
-| `NCT07483411` | Skin Adhesive Plus Intra-cuticular Suture Versus Suture Alone for Cesarean Skin Closure | Doron Kabiri | `NA` | Efrat Shekel, MD | `efratsh14@gmail.com` |
+| `NCT04686877` | Safety and Efficacy of Stereotactic Aspiration Plus Urokinase in Deep Intracerebral Hem... | First Affiliated Hospital of Fujian Medical University | `NA` | Lin Fuxin, PHD,MD | `lfxstuy@126.com` |
+| `NCT05821075` | Efficacy of Prednisolone Versus Cerebrolysin in the Treatment of Bell's Palsy | October 6 University | `PHASE1, PHASE2` | Engy Wahsh | `engywahsh@o6u.edu.eg` |
+| `NCT07564739` | Study of Tolerance to the Application of Cold Plasma in the Treatment of Chronic Wounds | Centre Hospitalier Régional d'Orléans | `NA` | Thierry PRAZUCK, PH | `thierry.prazuck@chu-orleans.fr` |
 
 ## 6. SEC EDGAR Form 4 Insider Transactions (`sec-form4-insider-cluster-signals`)
 
 | Issuer | Reporting Insider | Form | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- |
-| Biohaven Ltd.  (BHVN) | Yetimoglu John | `4` | `2026-12-08` | `0002150506-26-000007` |
-| Aura Minerals Inc.  (AUGO) | Sousa Mauad Bruno | `4` | `2026-12-08` | `0002117905-26-000060` |
-| Aura Minerals Inc.  (AUGO) | Sousa Mauad Bruno | `4` | `2026-12-08` | `0002117905-26-000059` |
+| NEIGHBORHOOD INTELLIGENCE, INC.  (NXH) | Windrum Jill | `4` | `2026-12-09` | `0002153313-26-000009` |
+| Biohaven Ltd.  (BHVN) | Yetimoglu John | `4` | `2026-12-09` | `0002150506-26-000009` |
+| Oklo Inc.  (OKLO) | Narayanadas Vivek | `4` | `2026-12-09` | `0002146790-26-000037` |
 
 ## 7. US FDA 510(k) Medical Device Clearances (`fda-medtech-510k-approval-tracker`)
 
@@ -74,17 +70,17 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-145693` | Microsoft | Exchange Server | `2026-12-07` | `2026-12-10` | `Unknown` | `3.06%` |
-| `CVE-2026-80326` | Ping Identity | PingIDM | `2026-12-04` | `2026-12-07` | `Unknown` | `2.53%` |
-| `CVE-2026-80325` | Ping Identity | PingIDM | `2026-12-04` | `2026-12-07` | `Unknown` | `32.44%` |
+| `CVE-2026-52910` | Linux | Kernel | `2026-12-09` | `2026-12-12` | `Unknown` | `0.16%` |
+| `CVE-2026-23871` | Meta Platforms | WhatsApp | `2026-12-09` | `2026-12-23` | `Unknown` | `0.48%` |
+| `CVE-2026-145717` | F5 | BIG-IP APM | `2026-12-09` | `2026-12-12` | `Unknown` | `—` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
 | Institutional Manager | CIK | Form | Period Ending | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Brookwood Investment Group LLC | `0002066812` | `13F-HR` | `2026-09-30` | `2026-12-08` | Phoenix, AZ | `0002066812-26-000004` |
-| Rule One Partners, LLC | `0002040263` | `13F-HR` | `2026-09-30` | `2026-12-08` | Moreland, GA | `0002040263-26-000007` |
-| ALPHA SOLUTIONS INVESTMENT ADVISORS LLC | `0002167672` | `13F-HR` | `2024-09-30` | `2026-12-07` | South San Francisco, CA | `0002167672-26-000008` |
+| ALPHA SOLUTIONS INVESTMENT ADVISORS LLC | `0002167672` | `13F-HR` | `2025-09-30` | `2026-12-09` | South San Francisco, CA | `0002167672-26-000012` |
+| ALPHA SOLUTIONS INVESTMENT ADVISORS LLC | `0002167672` | `13F-HR` | `2025-06-30` | `2026-12-09` | South San Francisco, CA | `0002167672-26-000011` |
+| Hamrick Investment Counsel, llc | `0002126147` | `13F-HR` | `2026-09-30` | `2026-12-09` | Seattle, WA | `0002126147-26-000004` |
 
 ## 11. US Treasury OFAC SDN Sanctions List (`ofac-sanctions-aml-pep-screener-mcp`)
 
@@ -98,9 +94,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Doc # | Title | Type | Primary Agency | Published | Deadline / Effective | CFR |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `C1-2026-23530` | Automatic Enrollment Requirements Under Section 414A | `Rule` | Treasury Department | `2026-12-08` | `—` | `26 CFR 1, 26 CFR 602` |
-| `2026-24997` | Granting Pardon to Joe Louis | `Presidential Document` | Executive Office of the President | `2026-12-08` | `—` | `—` |
-| `2026-24970` | Presidential Determination Pursuant to Section 907 of the FREEDOM Support Act | `Presidential Document` | Executive Office of the President | `2026-12-08` | `—` | `—` |
+| `2026-25042` | Renaming Geographic Features in the State of California To Preserve the Legacy of ... | `Presidential Document` | Executive Office of the President | `2026-12-09` | `—` | `—` |
+| `2026-25041` | National Pearl Harbor Remembrance Day, 2026 | `Presidential Document` | Executive Office of the President | `2026-12-09` | `—` | `—` |
+| `2026-25000` | Prediction Markets; Public Interest Determinations | `Rule` | Commodity Futures Trading Commission | `2026-12-09` | `Effective: 2027-02-08` | `17 CFR 40` |
 
 ## 13. FDIC Bank Financial Health & Call Reports (`fdic-bank-financial-health-screener`)
 
@@ -120,8 +116,4 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 ## 15. SEC EDGAR Form 8-K Material Corporate Events (`sec-8k-material-events-cyber-ma-radar`)
 
-| Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Ionic Digital Inc.  (IOND) | `0002007691` | `8-K` | `8.01` | `2026-12-08` | `0002007691-26-000030` |
-| D-Wave Quantum Inc.  (QBTS) | `0001907982` | `8-K` | `7.01, 8.01, 9.01` | `2026-12-08` | `0001907982-26-000194` |
-| C2 Blockchain, Inc. | `0001882781` | `8-K` | `4.01, 9.01` | `2026-12-08` | `0001882781-26-000049` |
+_Upstream fetch note: fetch failed_
