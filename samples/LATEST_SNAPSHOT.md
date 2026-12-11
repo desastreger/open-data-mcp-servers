@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-09T22:27:52Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-11T00:10:44Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -10,9 +10,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| San Diego Angel Conference Fund VIII, LLC | `0002169588` | `D` | `2026-12-09` | San Diego, CA | `0002169588-26-000001` |
-| Observity, Inc. | `0002169526` | `D` | `2026-12-09` | Brambleton, VA | `0002169526-26-000001` |
-| Targa Quantitative Fund LP | `0002169505` | `D` | `2026-12-09` | Palm Beach Gardens, FL | `0002169505-26-000001` |
+| ICA Investco, LLC | `0002169827` | `D` | `2026-12-10` | Westport, CT | `0002169827-26-000001` |
+| Polen Credit Opportunities Fund LLC | `0002169803` | `D` | `2026-12-10` | Waltham, MA | `0002169803-26-000001` |
+| INTELLIGENCE FUND a Series of FOG Ventures Fund III LLC | `0002169796` | `D` | `2026-12-10` | Lewes, DE | `0002169796-26-000001` |
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
@@ -32,23 +32,27 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 ## 4. US EPA ECHO Industrial Facility Compliance (`epa-echo-industrial-facility-compliance`)
 
-_Upstream fetch note: fetch failed_
+| Registry ID | Facility Name | Location | SNC Flag | Quarters Non-Compliance | SIC |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `110071320510` | SOUTH CENTRAL WATER COMPANY | JUSTIN, TX | `N` | 1 | `4952` |
+| `110072155318` | $1 PLUS LATINO | HOUSTON, TX | `N` | 0 | `—` |
+| `110001874669` | $1.25 CLEANERS | HOUSTON, TX | `N` | 0 | `7216` |
 
 ## 5. NIH ClinicalTrials.gov Recruiting Studies (`openalex-pubmed-expert-finder-mcp`)
 
 | NCT ID | Study Title | Lead Sponsor | Phase | Central Contact | Email |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `NCT04686877` | Safety and Efficacy of Stereotactic Aspiration Plus Urokinase in Deep Intracerebral Hem... | First Affiliated Hospital of Fujian Medical University | `NA` | Lin Fuxin, PHD,MD | `lfxstuy@126.com` |
-| `NCT05821075` | Efficacy of Prednisolone Versus Cerebrolysin in the Treatment of Bell's Palsy | October 6 University | `PHASE1, PHASE2` | Engy Wahsh | `engywahsh@o6u.edu.eg` |
-| `NCT07564739` | Study of Tolerance to the Application of Cold Plasma in the Treatment of Chronic Wounds | Centre Hospitalier Régional d'Orléans | `NA` | Thierry PRAZUCK, PH | `thierry.prazuck@chu-orleans.fr` |
+| `NCT07181525` | Construction and Validation of a Predictive Model for the Efficacy of Different Biologi... | Peking University First Hospital | `N/A` | Raphael Hong | `doctoraphael@126.com` |
+| `NCT07870525` | Chest Radiography Versus Ultra-Low-Dose Chest Computed Tomography in Adults in the Emer... | University of Southern Denmark | `N/A` | Site Contact | `See NCT record` |
+| `NCT07095725` | Effect of Primary Dysmenorrhea on Muscle Activity in Young Adult Females | Cairo University | `N/A` | Mahenour Esmail Shendy, Bachelor of Physical Therapy | `mahenour.esmail@must.edu.eg` |
 
 ## 6. SEC EDGAR Form 4 Insider Transactions (`sec-form4-insider-cluster-signals`)
 
 | Issuer | Reporting Insider | Form | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- |
-| NEIGHBORHOOD INTELLIGENCE, INC.  (NXH) | Windrum Jill | `4` | `2026-12-09` | `0002153313-26-000009` |
-| Biohaven Ltd.  (BHVN) | Yetimoglu John | `4` | `2026-12-09` | `0002150506-26-000009` |
-| Oklo Inc.  (OKLO) | Narayanadas Vivek | `4` | `2026-12-09` | `0002146790-26-000037` |
+| Snowflake Inc.  (SNOW) | Floering Bradley Robert | `4` | `2026-12-10` | `0002166707-26-000001` |
+| AUTOLIV INC  (ALV) | Rosenberg Joachim | `4` | `2026-12-10` | `0002165369-26-000006` |
+| Electra Therapeutics, Inc.  (ETRA) | Clark Christopher William | `4` | `2026-12-10` | `0002153768-26-000005` |
 
 ## 7. US FDA 510(k) Medical Device Clearances (`fda-medtech-510k-approval-tracker`)
 
@@ -70,33 +74,33 @@ _Upstream fetch note: fetch failed_
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-52910` | Linux | Kernel | `2026-12-09` | `2026-12-12` | `Unknown` | `0.16%` |
-| `CVE-2026-23871` | Meta Platforms | WhatsApp | `2026-12-09` | `2026-12-23` | `Unknown` | `0.48%` |
-| `CVE-2026-145717` | F5 | BIG-IP APM | `2026-12-09` | `2026-12-12` | `Unknown` | `—` |
+| `CVE-2026-147577` | Fortinet | FortiAnalyzer and FortiManager | `2026-12-10` | `2026-12-13` | `Unknown` | `0.99%` |
+| `CVE-2026-136858` | JetBrains | TeamCity | `2026-12-10` | `2026-12-13` | `Unknown` | `1.66%` |
+| `CVE-2026-105519` | Microsoft | Windows | `2026-12-10` | `2026-12-13` | `Unknown` | `—` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
 | Institutional Manager | CIK | Form | Period Ending | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| ALPHA SOLUTIONS INVESTMENT ADVISORS LLC | `0002167672` | `13F-HR` | `2025-09-30` | `2026-12-09` | South San Francisco, CA | `0002167672-26-000012` |
-| ALPHA SOLUTIONS INVESTMENT ADVISORS LLC | `0002167672` | `13F-HR` | `2025-06-30` | `2026-12-09` | South San Francisco, CA | `0002167672-26-000011` |
-| Hamrick Investment Counsel, llc | `0002126147` | `13F-HR` | `2026-09-30` | `2026-12-09` | Seattle, WA | `0002126147-26-000004` |
+| Schulmerich & Associates Asset Management, LLC. | `0002169712` | `13F-HR` | `2026-09-30` | `2026-12-10` | Longboat Key, FL | `0002169712-26-000001` |
+| ALPHA SOLUTIONS INVESTMENT ADVISORS LLC | `0002167672` | `13F-HR` | `2026-03-31` | `2026-12-10` | South San Francisco, CA | `0002167672-26-000014` |
+| ALPHA SOLUTIONS INVESTMENT ADVISORS LLC | `0002167672` | `13F-HR` | `2025-12-31` | `2026-12-10` | South San Francisco, CA | `0002167672-26-000013` |
 
 ## 11. US Treasury OFAC SDN Sanctions List (`ofac-sanctions-aml-pep-screener-mcp`)
 
 | Ent # | Primary Name | Type | OFAC Programs | Crypto Wallets | Remarks / Identifiers |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `59361` | AL-QOSI, Ibrahim Ahmed Mahmoud | `individual` | `SDGT` | 0 | DOB 03 Jul 1960; POB Atbara, Sudan; nationality Sudan; citizen Sudan; Gender Male;... |
+| `59360` | AL-AWLAKI, Sa'ad bin Atef | `individual` | `SDGT` | 0 | DOB 01 Feb 1979; POB al-Shu'bah, Wadi Yasbam, Shabwa Governorate, Yemen; nationali... |
 | `59359` | LAKAN PRISON | `entity` | `CAATSA - IRAN` | 0 | Additional Sanctions Information - Subject to Secondary Sanctions. |
-| `59357` | BUREVESTMARIN LLC | `entity` | `SDGT` | 0 | Secondary sanctions risk: section 1(b) of Executive Order 13224, as amended by Exe... |
-| `59356` | SYNC SOLUTION, SRL | `entity` | `IRAN-EO13902` | 0 | Secondary sanctions risk: See Section 2 of E.O. 13902; Organization Established Da... |
 
 ## 12. US Federal Register Rules & Executive Orders (`federal-register-regulatory-rule-radar`)
 
 | Doc # | Title | Type | Primary Agency | Published | Deadline / Effective | CFR |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-25042` | Renaming Geographic Features in the State of California To Preserve the Legacy of ... | `Presidential Document` | Executive Office of the President | `2026-12-09` | `—` | `—` |
-| `2026-25041` | National Pearl Harbor Remembrance Day, 2026 | `Presidential Document` | Executive Office of the President | `2026-12-09` | `—` | `—` |
-| `2026-25000` | Prediction Markets; Public Interest Determinations | `Rule` | Commodity Futures Trading Commission | `2026-12-09` | `Effective: 2027-02-08` | `17 CFR 40` |
+| `2026-25165` | Truth in Lending (Regulation Z) Annual Threshold Adjustments (Credit Cards, HOEPA,... | `Rule` | Consumer Financial Protection Bureau | `2026-12-10` | `Effective: 2027-01-01` | `12 CFR 1026` |
+| `2026-25161` | Fair Credit Reporting Act Disclosures | `Rule` | Consumer Financial Protection Bureau | `2026-12-10` | `Effective: 2027-01-01` | `12 CFR 1022` |
+| `2026-25158` | Airworthiness Directives; Airbus Helicopters | `Rule` | Transportation Department | `2026-12-10` | `Effective: 2027-01-15` | `14 CFR 39` |
 
 ## 13. FDIC Bank Financial Health & Call Reports (`fdic-bank-financial-health-screener`)
 
@@ -116,4 +120,8 @@ _Upstream fetch note: fetch failed_
 
 ## 15. SEC EDGAR Form 8-K Material Corporate Events (`sec-8k-material-events-cyber-ma-radar`)
 
-_Upstream fetch note: fetch failed_
+| Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Aspen Neuroscience, Inc.  (ASPE) | `0002124080` | `8-K` | `2.02, 7.01, 9.01` | `2026-12-10` | `0002124080-26-000003` |
+| CASEYS GENERAL STORES INC  (CASY) | `0000726958` | `8-K` | `5.04, 9.01` | `2026-12-10` | `0001999371-26-027429` |
+| LiveWire Group, Inc.  (LVWR, LVWRW) | `0001898795` | `8-K` | `1.01, 1.03, 2.04, 7.01` | `2026-12-10` | `0001898795-26-000141` |
