@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-11T00:10:44Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-12T00:30:45Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -10,9 +10,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| ICA Investco, LLC | `0002169827` | `D` | `2026-12-10` | Westport, CT | `0002169827-26-000001` |
-| Polen Credit Opportunities Fund LLC | `0002169803` | `D` | `2026-12-10` | Waltham, MA | `0002169803-26-000001` |
-| INTELLIGENCE FUND a Series of FOG Ventures Fund III LLC | `0002169796` | `D` | `2026-12-10` | Lewes, DE | `0002169796-26-000001` |
+| NP Grandshire Estates Investors LLC | `0002169969` | `D` | `2026-12-11` | Bloomfield Hills, MI | `0002169969-26-000001` |
+| Linchpin Dogwood LLC | `0002169968` | `D` | `2026-12-11` | Humble, TX | `0002169968-26-000001` |
+| Akademia Master Minds LLC | `0002169962` | `D` | `2026-12-11` | Bradenton, FL | `0002169962-26-000001` |
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
@@ -42,17 +42,17 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | NCT ID | Study Title | Lead Sponsor | Phase | Central Contact | Email |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `NCT07181525` | Construction and Validation of a Predictive Model for the Efficacy of Different Biologi... | Peking University First Hospital | `N/A` | Raphael Hong | `doctoraphael@126.com` |
-| `NCT07870525` | Chest Radiography Versus Ultra-Low-Dose Chest Computed Tomography in Adults in the Emer... | University of Southern Denmark | `N/A` | Site Contact | `See NCT record` |
-| `NCT07095725` | Effect of Primary Dysmenorrhea on Muscle Activity in Young Adult Females | Cairo University | `N/A` | Mahenour Esmail Shendy, Bachelor of Physical Therapy | `mahenour.esmail@must.edu.eg` |
+| `NCT06791447` | AI-Driven Prediction of Dialysis Outcome With EHR | The Eye Hospital of Wenzhou Medical University | `N/A` | Fei Liu, MD | `liufei_2359@163.com` |
+| `NCT06487247` | HEME Home Transfusion Program | Dana-Farber Cancer Institute | `NA` | Oreofe Odejide, MD, MPH | `Oreofe_Odejide@dfci.harvard.edu` |
+| `NCT06272149` | An Exploratory Clinical Trial of VGN-R08b in Patients With Type II Gaucher Disease | Xinhua Hospital, Shanghai Jiao Tong University School of Medicine | `EARLY_PHASE1` | Zhang Huiwen, Dr. | `zhanghuiwen@xinhuamed.com.cn` |
 
 ## 6. SEC EDGAR Form 4 Insider Transactions (`sec-form4-insider-cluster-signals`)
 
 | Issuer | Reporting Insider | Form | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- |
-| Snowflake Inc.  (SNOW) | Floering Bradley Robert | `4` | `2026-12-10` | `0002166707-26-000001` |
-| AUTOLIV INC  (ALV) | Rosenberg Joachim | `4` | `2026-12-10` | `0002165369-26-000006` |
-| Electra Therapeutics, Inc.  (ETRA) | Clark Christopher William | `4` | `2026-12-10` | `0002153768-26-000005` |
+| Sprout Social, Inc.  (SPT) | Graupmann Erin Elizabeth | `4` | `2026-12-11` | `0002169554-26-000004` |
+| NVIDIA CORP  (NVDA) | Parker Nicholas P. | `4` | `2026-12-11` | `0002152188-26-000012` |
+| Oklo Inc.  (OKLO) | Narayanadas Vivek | `4` | `2026-12-11` | `0002146790-26-000039` |
 
 ## 7. US FDA 510(k) Medical Device Clearances (`fda-medtech-510k-approval-tracker`)
 
@@ -74,17 +74,17 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-147577` | Fortinet | FortiAnalyzer and FortiManager | `2026-12-10` | `2026-12-13` | `Unknown` | `0.99%` |
-| `CVE-2026-136858` | JetBrains | TeamCity | `2026-12-10` | `2026-12-13` | `Unknown` | `1.66%` |
-| `CVE-2026-105519` | Microsoft | Windows | `2026-12-10` | `2026-12-13` | `Unknown` | `—` |
+| `CVE-2026-140097` | Vite | Vite | `2026-12-11` | `2026-12-14` | `Unknown` | `2.33%` |
+| `CVE-2026-147577` | Fortinet | FortiAnalyzer and FortiManager | `2026-12-10` | `2026-12-13` | `Unknown` | `4.00%` |
+| `CVE-2026-136858` | JetBrains | TeamCity | `2026-12-10` | `2026-12-13` | `Unknown` | `10.79%` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
 | Institutional Manager | CIK | Form | Period Ending | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Schulmerich & Associates Asset Management, LLC. | `0002169712` | `13F-HR` | `2026-09-30` | `2026-12-10` | Longboat Key, FL | `0002169712-26-000001` |
-| ALPHA SOLUTIONS INVESTMENT ADVISORS LLC | `0002167672` | `13F-HR` | `2026-03-31` | `2026-12-10` | South San Francisco, CA | `0002167672-26-000014` |
-| ALPHA SOLUTIONS INVESTMENT ADVISORS LLC | `0002167672` | `13F-HR` | `2025-12-31` | `2026-12-10` | South San Francisco, CA | `0002167672-26-000013` |
+| ALPHA SOLUTIONS INVESTMENT ADVISORS LLC | `0002167672` | `13F-HR` | `2026-09-30` | `2026-12-11` | South San Francisco, CA | `0002167672-26-000016` |
+| ALPHA SOLUTIONS INVESTMENT ADVISORS LLC | `0002167672` | `13F-HR` | `2026-06-30` | `2026-12-11` | South San Francisco, CA | `0002167672-26-000015` |
+| Permanent Capital Management, LP | `0002054108` | `13F-HR` | `2024-03-31` | `2026-12-11` | Chicago, IL | `0001951757-26-002006` |
 
 ## 11. US Treasury OFAC SDN Sanctions List (`ofac-sanctions-aml-pep-screener-mcp`)
 
@@ -98,9 +98,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Doc # | Title | Type | Primary Agency | Published | Deadline / Effective | CFR |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-25165` | Truth in Lending (Regulation Z) Annual Threshold Adjustments (Credit Cards, HOEPA,... | `Rule` | Consumer Financial Protection Bureau | `2026-12-10` | `Effective: 2027-01-01` | `12 CFR 1026` |
-| `2026-25161` | Fair Credit Reporting Act Disclosures | `Rule` | Consumer Financial Protection Bureau | `2026-12-10` | `Effective: 2027-01-01` | `12 CFR 1022` |
-| `2026-25158` | Airworthiness Directives; Airbus Helicopters | `Rule` | Transportation Department | `2026-12-10` | `Effective: 2027-01-15` | `14 CFR 39` |
+| `2026-25282` | Health Data, Technology, and Interoperability: ONC Deregulatory Actions To Unleash... | `Rule` | Health and Human Services Department | `2026-12-11` | `Effective: 2026-12-28` | `45 CFR 170` |
+| `2026-25281` | Eliminating Accessibility Barriers | `Proposed Rule` | Federal Communications Commission | `2026-12-11` | `Comments: 2027-01-11` | `47 CFR 6, 47 CFR 7` |
+| `2026-25273` | TRICARE; Removal of Temporary Regulation Change Resulting From Coronavirus Disease... | `Rule` | Defense Department | `2026-12-11` | `Effective: 2027-01-11` | `32 CFR 199` |
 
 ## 13. FDIC Bank Financial Health & Call Reports (`fdic-bank-financial-health-screener`)
 
@@ -114,14 +114,14 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Recall # | Date | Title | Firm | Retailers | Hazard |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `27116` | `2026-12-03` | Fantasia Trading Recalls AnkerWork Speakers Due to Risk of Serious Injury f... | Fantasia Trading LLC, of Ontario,... | Sold At: Online at Amazon.com, walmart.com, ebay.com, as well as through a limited number of smaller third-party distributors and retailers from December 2022 through August 2024 for about $220. | The recalled speakers’ lithium-ion battery can overheat, ... |
-| `27112` | `2026-12-03` | Harppa Expands Recall of Convertible High Chairs Due to Risk of Serious Inj... | Shanghaiyizhenwenhuayishuyouxiang... | Sold Online At: Amazon.com from November 2023 through March 2025 for between $67 and $110. | The high chairs pose a risk of serious injury or death to... |
-| `27117` | `2026-12-03` | Hunt Arsenal Recalls Climbing Stick Aiders Due to Risk of Serious Injury or... | Hunt Arsenal, LLC, of Frankenmuth... | Sold At: Scheels, Bass Pro Shops and sporting goods stores nationwide and online at huntarsenal.com and MidwayUSA.com, June 2026 through October 2026 for between $59 and $69. | The recalled climbing stick aiders’ support rope can pull... |
+| `27131` | `2026-12-10` | Alliance Sports Group Recalls HALO Power Banks Due to Risk of Serious Injur... | Alliance Sports Group, LP, of Roa... | Sold Online At: Halo.acgbrands.com, Amazon.com and QVC.com from October 2023 through May 2026 for between $30 and $50. | The power banks’ lithium-ion battery can overheat and ign... |
+| `27123` | `2026-12-10` | Bestway Recalls Certain Bestway and Coleman Above-Ground Pools with Compres... | Bestway (Hong Kong) International... | Sold At: Stores nationwide, including Big 5, BJ’s, Costco, Menards, Sam’s Club, Lowe’s, The Home Depot, Tractor Supply, and Wal-Mart, and online at Amazon.com, and bestwayusa.com from June 2024 through December 2026 for between $300 and $1,700, depending on the size and model of the pool and the additional accessories purchased. | The compression strap that runs on the inside of the vert... |
+| `27135` | `2026-12-10` | BRIGHTZ Recalls StreamerBrightz Lighted Tassels Due to Risk of Serious Inju... | BRIGHTZ, of Ottawa Lake, Michigan | Sold At: Academy Sports Outdoors, DICK’S Sporting Goods, Target and other stores nationwide and online at Amazon.com, Walmart.com, Target.com, Brightz.com and other various eCommerce sites from March 2024 through October 2026 for about $15. | The lighted tassels violate the mandatory safety standard... |
 
 ## 15. SEC EDGAR Form 8-K Material Corporate Events (`sec-8k-material-events-cyber-ma-radar`)
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Aspen Neuroscience, Inc.  (ASPE) | `0002124080` | `8-K` | `2.02, 7.01, 9.01` | `2026-12-10` | `0002124080-26-000003` |
-| CASEYS GENERAL STORES INC  (CASY) | `0000726958` | `8-K` | `5.04, 9.01` | `2026-12-10` | `0001999371-26-027429` |
-| LiveWire Group, Inc.  (LVWR, LVWRW) | `0001898795` | `8-K` | `1.01, 1.03, 2.04, 7.01` | `2026-12-10` | `0001898795-26-000141` |
+| PARKS AMERICA, INC  (PRKA) | `0001297937` | `8-K` | `2.02, 9.01` | `2026-12-11` | `0001493152-26-056399` |
+| NATIONAL BEVERAGE CORP  (FIZZ) | `0000069891` | `8-K` | `2.02, 9.01` | `2026-12-11` | `0001437749-26-039529` |
+| PhenixFIN Corp  (PFX, PFXNZ) | `0001490349` | `8-K` | `2.02, 9.01` | `2026-12-11` | `0001213900-26-128649` |
