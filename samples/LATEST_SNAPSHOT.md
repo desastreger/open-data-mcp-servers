@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-12T00:30:45Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-12T23:06:22Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -74,7 +74,7 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-140097` | Vite | Vite | `2026-12-11` | `2026-12-14` | `Unknown` | `2.33%` |
+| `CVE-2026-140097` | Vite | Vite | `2026-12-11` | `2026-12-14` | `Unknown` | `4.62%` |
 | `CVE-2026-147577` | Fortinet | FortiAnalyzer and FortiManager | `2026-12-10` | `2026-12-13` | `Unknown` | `4.00%` |
 | `CVE-2026-136858` | JetBrains | TeamCity | `2026-12-10` | `2026-12-13` | `Unknown` | `10.79%` |
 
@@ -98,9 +98,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Doc # | Title | Type | Primary Agency | Published | Deadline / Effective | CFR |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-25282` | Health Data, Technology, and Interoperability: ONC Deregulatory Actions To Unleash... | `Rule` | Health and Human Services Department | `2026-12-11` | `Effective: 2026-12-28` | `45 CFR 170` |
-| `2026-25281` | Eliminating Accessibility Barriers | `Proposed Rule` | Federal Communications Commission | `2026-12-11` | `Comments: 2027-01-11` | `47 CFR 6, 47 CFR 7` |
-| `2026-25273` | TRICARE; Removal of Temporary Regulation Change Resulting From Coronavirus Disease... | `Rule` | Defense Department | `2026-12-11` | `Effective: 2027-01-11` | `32 CFR 199` |
+| `2026-25444` | Providing an Order of Succession Within the Department of Justice | `Presidential Document` | Executive Office of the President | `2026-12-14` | `—` | `—` |
+| `2026-25395` | Off-Channel Communications Safe Harbor for Investment Advisers, Broker-Dealers, Se... | `Proposed Rule` | Securities and Exchange Commission | `2026-12-14` | `Comments: 2027-02-12` | `17 CFR 240, 17 CFR 275` |
+| `2026-25393` | Pickup on Demand Service-Documentation | `Proposed Rule` | Postal Service | `2026-12-14` | `Comments: 2027-01-13` | `39 CFR 111` |
 
 ## 13. FDIC Bank Financial Health & Call Reports (`fdic-bank-financial-health-screener`)
 
@@ -122,6 +122,6 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| PARKS AMERICA, INC  (PRKA) | `0001297937` | `8-K` | `2.02, 9.01` | `2026-12-11` | `0001493152-26-056399` |
-| NATIONAL BEVERAGE CORP  (FIZZ) | `0000069891` | `8-K` | `2.02, 9.01` | `2026-12-11` | `0001437749-26-039529` |
-| PhenixFIN Corp  (PFX, PFXNZ) | `0001490349` | `8-K` | `2.02, 9.01` | `2026-12-11` | `0001213900-26-128649` |
+| Liberty Capital Corp/NV  (GLIBA, GLIBB, GLIBK) | `0002057463` | `8-K` | `5.02, 9.01` | `2026-12-11` | `0002057463-26-000027` |
+| Everus Construction Group, Inc.  (ECG) | `0002015845` | `8-K` | `5.04, 9.01` | `2026-12-11` | `0002015845-26-000068` |
+| KKR Infrastructure Conglomerate LLC | `0001948056` | `8-K` | `5.02, 5.07, 8.01` | `2026-12-11` | `0001948056-26-000094` |

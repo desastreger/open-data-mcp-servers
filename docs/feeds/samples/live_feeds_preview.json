@@ -1,6 +1,6 @@
 {
   "editionDate": "2026-12-12",
-  "generatedAt": "2026-12-12T00:31:06.804Z",
+  "generatedAt": "2026-12-12T23:06:42.447Z",
   "feeds": {
     "venture_radar": {
       "title": "VentureRadar — Newly Funded US Operating Startups (SEC Form D)",
@@ -554,8 +554,8 @@
       "unlockedSampleRows": 10,
       "sampleCsvFilename": "recompete-radar-govcon-sample.csv",
       "stats": {
-        "rowCount": 6,
-        "totalExpiringValueUsd": 136897182311
+        "rowCount": 5,
+        "totalExpiringValueUsd": 118948396572
       },
       "columns": [
         "End Date",
@@ -649,29 +649,11 @@
           "USAspending URL": "https://www.usaspending.gov/award/CONT_AWD_N0001914C0067_9700_-NONE-_-NONE-"
         },
         {
-          "End Date": "2027-04-11",
-          "Days Until Expiration": 120,
-          "Priority Tier": "HIGH",
-          "Priority Score": 92,
-          "Contract Value ($)": 17956041439,
-          "Incumbent Vendor": "BECHTEL NATIONAL, INC.",
-          "Incumbent UEI": "HGF7H89MA3D9",
-          "Agency": "Department of Energy",
-          "Sub-Agency / Office": "Department of Energy",
-          "NAICS Code": "",
-          "NAICS Description": "",
-          "PSC Code": "",
-          "State": "WA",
-          "Award ID": "DEAC2701RV14136",
-          "Contract Description": "",
-          "USAspending URL": "https://www.usaspending.gov/award/CONT_AWD_DEAC2701RV14136_8900_-NONE-_-NONE-"
-        },
-        {
           "End Date": "2027-04-15",
           "Days Until Expiration": 124,
           "Priority Tier": "MEDIUM",
           "Priority Score": 78,
-          "Contract Value ($)": 15578682243,
+          "Contract Value ($)": 15585937943,
           "Incumbent Vendor": "LOCKHEED MARTIN CORP",
           "Incumbent UEI": "FYHNA5WC8XD7",
           "Agency": "National Aeronautics and Space Administration",
