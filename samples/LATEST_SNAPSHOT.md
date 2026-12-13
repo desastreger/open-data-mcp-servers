@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-12T23:06:22Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-13T22:51:40Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -20,7 +20,7 @@ Each table below contains **3 real live sample records** pulled directly from of
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `HT940216C0001` | HUMANA GOVERNMENT BUSINESS INC | **$51,269,205,263** | Department of Defense | `2025-12-31` | `—` |
 | `DEAC0494AL85000` | LOCKHEED MARTIN CORP | **$48,063,737,196** | Department of Energy | `2017-04-30` | `—` |
-| `DENA0003525` | NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC | **$44,203,520,945** | Department of Energy | `2027-04-30` | `—` |
+| `DENA0003525` | NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC | **$44,431,535,001** | Department of Energy | `2027-04-30` | `—` |
 
 ## 3. CMS NPPES NPI-2 Healthcare Practice Owners (`us-healthcare-practice-owners`)
 
@@ -32,11 +32,7 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 ## 4. US EPA ECHO Industrial Facility Compliance (`epa-echo-industrial-facility-compliance`)
 
-| Registry ID | Facility Name | Location | SNC Flag | Quarters Non-Compliance | SIC |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `110071320510` | SOUTH CENTRAL WATER COMPANY | JUSTIN, TX | `N` | 1 | `4952` |
-| `110072155318` | $1 PLUS LATINO | HOUSTON, TX | `N` | 0 | `—` |
-| `110001874669` | $1.25 CLEANERS | HOUSTON, TX | `N` | 0 | `7216` |
+_Upstream fetch note: HTTP 503 from https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_st=TX&p_snc=Y&p_act=Y&responseset=3_
 
 ## 5. NIH ClinicalTrials.gov Recruiting Studies (`openalex-pubmed-expert-finder-mcp`)
 
@@ -74,7 +70,7 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-140097` | Vite | Vite | `2026-12-11` | `2026-12-14` | `Unknown` | `4.62%` |
+| `CVE-2026-140097` | Vite | Vite | `2026-12-11` | `2026-12-14` | `Unknown` | `4.26%` |
 | `CVE-2026-147577` | Fortinet | FortiAnalyzer and FortiManager | `2026-12-10` | `2026-12-13` | `Unknown` | `4.00%` |
 | `CVE-2026-136858` | JetBrains | TeamCity | `2026-12-10` | `2026-12-13` | `Unknown` | `10.79%` |
 
@@ -122,6 +118,6 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Liberty Capital Corp/NV  (GLIBA, GLIBB, GLIBK) | `0002057463` | `8-K` | `5.02, 9.01` | `2026-12-11` | `0002057463-26-000027` |
-| Everus Construction Group, Inc.  (ECG) | `0002015845` | `8-K` | `5.04, 9.01` | `2026-12-11` | `0002015845-26-000068` |
-| KKR Infrastructure Conglomerate LLC | `0001948056` | `8-K` | `5.02, 5.07, 8.01` | `2026-12-11` | `0001948056-26-000094` |
+| PARKS AMERICA, INC  (PRKA) | `0001297937` | `8-K` | `2.02, 9.01` | `2026-12-11` | `0001493152-26-056399` |
+| NATIONAL BEVERAGE CORP  (FIZZ) | `0000069891` | `8-K` | `2.02, 9.01` | `2026-12-11` | `0001437749-26-039529` |
+| PhenixFIN Corp  (PFX, PFXNZ) | `0001490349` | `8-K` | `2.02, 9.01` | `2026-12-11` | `0001213900-26-128649` |
