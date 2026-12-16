@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-16T02:56:41Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-16T17:57:33Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -10,9 +10,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| VeraWest PreDev I LLC | `0002170443` | `D` | `2026-12-15` | Newark, DE | `0002170443-26-000001` |
-| SafeLife Inc. | `0002170404` | `D` | `2026-12-15` | Minneapolis, MN | `0002170404-26-000001` |
-| Ares European Fund Solutions SICAV - Ares Diversified Private Equity Fund | `0002170401` | `D` | `2026-12-15` | Luxembourg | `0002170401-26-000002` |
+| Vajram Capital LP | `0002170524` | `D` | `2026-12-16` | Livingston, NJ | `0002170524-26-000001` |
+| Ribbit Capital B, L.P. | `0002170478` | `D` | `2026-12-16` | Palo Alto, CA | `0002170478-26-000001` |
+| PPVP Ventures IV a Series of Pari Passu Master II LLC | `0002170452` | `D` | `2026-12-16` | Claymont, DE | `0002170452-26-000001` |
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
@@ -38,17 +38,17 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | NCT ID | Study Title | Lead Sponsor | Phase | Central Contact | Email |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `NCT06493864` | A Study of BL-B16D1 in Patients With Unresectable Locally Advanced or Metastatic Breast... | Sichuan Baili Pharmaceutical Co., Ltd. | `PHASE1` | Sa Xiao, PHD | `xiaosa@baili-pharm.com` |
-| `NCT07893964` | TRIal of PPF3 vs. PlaCEbo in the TReatment of Children and AdolescenTs With NeurOdevelo... | Holland Bloorview Kids Rehabilitation Hospital | `PHASE2` | Ches Souru, MD | `csouru@hollandbloorview.ca` |
-| `NCT06437509` | A Study of BL-B01D1+PD-1 Monoclonal Antibody in Patients With Extensive-stage Small Cel... | Sichuan Baili Pharmaceutical Co., Ltd. | `PHASE2` | Sa Xiao, PHD | `xiaosa@baili-pharm.com` |
+| `NCT07280481` | Weekly Dynamics of Psychopathological and Symptom Networks During Mindfulness-Based Int... | Peking University | `NA` | Mo Chen | `514100919@qq.com` |
+| `NCT06033300` | Characterization and Quantification of Platelet/Leukocyte Aggregates in Patients With S... | Centre Hospitalier Universitaire, Amiens | `NA` | LE GUYADER MAILYS, MD | `leguyader.mailys@chu-amiens.fr` |
+| `NCT06099600` | Anterior Cruciate Ligament Reconstruction | GCS Ramsay Santé pour l'Enseignement et la Recherche | `NA` | David DEJOUR, MD | `dejour.secretariat@lyon-ortho-clinic.com` |
 
 ## 6. SEC EDGAR Form 4 Insider Transactions (`sec-form4-insider-cluster-signals`)
 
 | Issuer | Reporting Insider | Form | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- |
-| Erasca, Inc.  (ERAS) | Lo John Hsing-Chien | `4` | `2026-12-15` | `0002170123-26-000009` |
-| Latigo Biotherapeutics, Inc.  (LTGO) | Ulrich Christian | `4` | `2026-12-15` | `0002167276-26-000004` |
-| Frontier Group Holdings, Inc.  (ULCC) | Delehant Michael J. | `4` | `2026-12-15` | `0002167265-26-000002` |
+| CAPRICOR THERAPEUTICS, INC.  (CAPR) | Elliott Kristi | `4` | `2026-12-16` | `0002170321-26-000004` |
+| EuroDry Ltd.  (EDRY) | Pittas Aristeidis P | `4` | `2026-12-16` | `0002127484-26-000028` |
+| Aura Minerals Inc.  (AUGO) | Sousa Mauad Bruno | `4` | `2026-12-16` | `0002117905-26-000065` |
 
 ## 7. US FDA 510(k) Medical Device Clearances (`fda-medtech-510k-approval-tracker`)
 
@@ -78,9 +78,9 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | Institutional Manager | CIK | Form | Period Ending | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Cygnus Capital Advisors, LLC | `0002114319` | `13F-HR` | `2026-09-30` | `2026-12-15` | Atlanta, GA | `0002114319-26-000008` |
-| Morrissey Wealth Management, LLC | `0001867057` | `13F-HR` | `2026-09-30` | `2026-12-15` | North Haven, CT | `0001867057-26-000004` |
-| Integral Health Asset Management, LLC | `0001773206` | `13F-HR/A` | `2026-09-30` | `2026-12-15` | New York, NY | `0001172661-26-005491` |
+| Cassady Wealth & Retirement Planning, LLC | `0002121075` | `13F-HR` | `2026-09-30` | `2026-12-16` | Henderson, NV | `0002121075-26-000004` |
+| Cresset Asset Management, LLC | `0001761013` | `13F-HR/A` | `2026-09-30` | `2026-12-16` | Chicago, IL | `0001172661-26-005497` |
+| Morningstar Investment Management LLC | `0001673385` | `13F-HR/A` | `2025-06-30` | `2026-12-16` | Chicago, IL | `0001104659-26-137779` |
 
 ## 11. US Treasury OFAC SDN Sanctions List (`ofac-sanctions-aml-pep-screener-mcp`)
 
@@ -94,9 +94,9 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | Doc # | Title | Type | Primary Agency | Published | Deadline / Effective | CFR |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-25588` | Protecting Americans From Foreign Extremism | `Presidential Document` | Executive Office of the President | `2026-12-15` | `—` | `—` |
-| `2026-25538` | Manifest for USPS Returns Service Labels | `Proposed Rule` | Postal Service | `2026-12-15` | `Comments: 2027-01-14` | `39 CFR 111` |
-| `2026-25535` | Implementation of the Executive Order Entitled “Zero-Based Regulatory Budgeting to... | `Rule` | Energy Department | `2026-12-15` | `Effective: 2027-01-29` | `18 CFR 2` |
+| `2026-25681` | Authorizing the General Services Administration To Construct, Maintain, and Operat... | `Presidential Document` | Executive Office of the President | `2026-12-16` | `—` | `—` |
+| `2026-25680` | Establishing the National Compact To Defeat Violent Crime | `Presidential Document` | Executive Office of the President | `2026-12-16` | `—` | `—` |
+| `2026-25640` | Airworthiness Directives; Airbus Helicopters | `Proposed Rule` | Transportation Department | `2026-12-16` | `Comments: 2027-02-01` | `14 CFR 39` |
 
 ## 13. FDIC Bank Financial Health & Call Reports (`fdic-bank-financial-health-screener`)
 
@@ -118,6 +118,6 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| X-Energy, Inc.  (XE) | `0002088896` | `8-K` | `5.02, 7.01, 9.01` | `2026-12-15` | `0002088896-26-000015` |
-| CASEYS GENERAL STORES INC  (CASY) | `0000726958` | `8-K` | `5.04, 9.01` | `2026-12-15` | `0001999371-26-027677` |
-| Western New England Bancorp, Inc.  (WNEB) | `0001157647` | `8-K` | `5.04, 9.01` | `2026-12-15` | `0001999371-26-027669` |
+| JABIL INC  (JBL) | `0000898293` | `8-K` | `2.02, 9.01` | `2026-12-16` | `0001628280-26-079456` |
+| SideChannel, Inc.  (SDCH) | `0001022505` | `8-K` | `2.02, 7.01, 9.01` | `2026-12-16` | `0001493152-26-056957` |
+| ABM INDUSTRIES INC /DE/  (ABM) | `0000771497` | `8-K` | `2.02, 8.01, 9.01` | `2026-12-16` | `0001193125-26-498453` |
