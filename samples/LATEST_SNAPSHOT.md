@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-15T03:37:37Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-16T02:56:41Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -10,9 +10,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| NP Grandshire Estates Investors LLC | `0002169969` | `D` | `2026-12-11` | Bloomfield Hills, MI | `0002169969-26-000001` |
-| Linchpin Dogwood LLC | `0002169968` | `D` | `2026-12-11` | Humble, TX | `0002169968-26-000001` |
-| Akademia Master Minds LLC | `0002169962` | `D` | `2026-12-11` | Bradenton, FL | `0002169962-26-000001` |
+| VeraWest PreDev I LLC | `0002170443` | `D` | `2026-12-15` | Newark, DE | `0002170443-26-000001` |
+| SafeLife Inc. | `0002170404` | `D` | `2026-12-15` | Minneapolis, MN | `0002170404-26-000001` |
+| Ares European Fund Solutions SICAV - Ares Diversified Private Equity Fund | `0002170401` | `D` | `2026-12-15` | Luxembourg | `0002170401-26-000002` |
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
@@ -32,27 +32,23 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 ## 4. US EPA ECHO Industrial Facility Compliance (`epa-echo-industrial-facility-compliance`)
 
-| Registry ID | Facility Name | Location | SNC Flag | Quarters Non-Compliance | SIC |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `110071320510` | SOUTH CENTRAL WATER COMPANY | JUSTIN, TX | `N` | 1 | `4952` |
-| `110072155318` | $1 PLUS LATINO | HOUSTON, TX | `N` | 0 | `—` |
-| `110001874669` | $1.25 CLEANERS | HOUSTON, TX | `N` | 0 | `7216` |
+_Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_st=TX&p_snc=Y&p_act=Y&responseset=3_
 
 ## 5. NIH ClinicalTrials.gov Recruiting Studies (`openalex-pubmed-expert-finder-mcp`)
 
 | NCT ID | Study Title | Lead Sponsor | Phase | Central Contact | Email |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `NCT02743845` | Gene Discovery Core, The Manton Center | Boston Children's Hospital | `N/A` | Katie Anderson, MS, CGC | `gdc@childrens.harvard.edu` |
-| `NCT07127172` | GB-PRIME: An Early Feasibility Study of a Precise Robotically Implanted Brain-Computer ... | Neuralink Corp | `NA` | Neuralink Clinical Team | `clinical-team-ct@neuralink.com` |
-| `NCT05513872` | Overcoming Nicotine Dependence to Enable Quitting | Rush University Medical Center | `PHASE1, PHASE2` | Maritza Esqueda-Medina | `on-deq@rush.edu` |
+| `NCT06493864` | A Study of BL-B16D1 in Patients With Unresectable Locally Advanced or Metastatic Breast... | Sichuan Baili Pharmaceutical Co., Ltd. | `PHASE1` | Sa Xiao, PHD | `xiaosa@baili-pharm.com` |
+| `NCT07893964` | TRIal of PPF3 vs. PlaCEbo in the TReatment of Children and AdolescenTs With NeurOdevelo... | Holland Bloorview Kids Rehabilitation Hospital | `PHASE2` | Ches Souru, MD | `csouru@hollandbloorview.ca` |
+| `NCT06437509` | A Study of BL-B01D1+PD-1 Monoclonal Antibody in Patients With Extensive-stage Small Cel... | Sichuan Baili Pharmaceutical Co., Ltd. | `PHASE2` | Sa Xiao, PHD | `xiaosa@baili-pharm.com` |
 
 ## 6. SEC EDGAR Form 4 Insider Transactions (`sec-form4-insider-cluster-signals`)
 
 | Issuer | Reporting Insider | Form | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- |
-| Stride, Inc.  (LRN) | Guttentag Steven | `4` | `2026-12-14` | `0002169350-26-000004` |
-| COMPASS MINERALS INTERNATIONAL INC  (CMP) | Teuscher Brett Thomas | `4` | `2026-12-14` | `0002169292-26-000002` |
-| CID Holdco, Inc.  (DAIC, DAICW) | LHT I, LLC | `4` | `2026-12-14` | `0002156811-26-000003` |
+| Erasca, Inc.  (ERAS) | Lo John Hsing-Chien | `4` | `2026-12-15` | `0002170123-26-000009` |
+| Latigo Biotherapeutics, Inc.  (LTGO) | Ulrich Christian | `4` | `2026-12-15` | `0002167276-26-000004` |
+| Frontier Group Holdings, Inc.  (ULCC) | Delehant Michael J. | `4` | `2026-12-15` | `0002167265-26-000002` |
 
 ## 7. US FDA 510(k) Medical Device Clearances (`fda-medtech-510k-approval-tracker`)
 
@@ -74,33 +70,33 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-140097` | Vite | Vite | `2026-12-11` | `2026-12-14` | `Unknown` | `4.26%` |
-| `CVE-2026-147577` | Fortinet | FortiAnalyzer and FortiManager | `2026-12-10` | `2026-12-13` | `Unknown` | `4.00%` |
-| `CVE-2026-136858` | JetBrains | TeamCity | `2026-12-10` | `2026-12-13` | `Unknown` | `10.79%` |
+| `CVE-2026-142119` | ONLYOFFICE | Workspace | `2026-12-15` | `2026-12-18` | `Unknown` | `5.86%` |
+| `CVE-2026-123903` | Broadcom | VMware vCenter Server | `2026-12-15` | `2026-12-18` | `Unknown` | `20.71%` |
+| `CVE-2026-140097` | Vite | Vite | `2026-12-11` | `2026-12-14` | `Unknown` | `4.78%` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
 | Institutional Manager | CIK | Form | Period Ending | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| KENFARB & CO. | `0001908904` | `13F-HR` | `2026-06-30` | `2026-12-14` | Ashland, KY | `0001908904-26-000018` |
-| KENFARB & CO. | `0001908904` | `13F-HR` | `2026-03-31` | `2026-12-14` | Ashland, KY | `0001908904-26-000017` |
-| KENFARB & CO. | `0001908904` | `13F-HR` | `2025-12-31` | `2026-12-14` | Ashland, KY | `0001908904-26-000016` |
+| Cygnus Capital Advisors, LLC | `0002114319` | `13F-HR` | `2026-09-30` | `2026-12-15` | Atlanta, GA | `0002114319-26-000008` |
+| Morrissey Wealth Management, LLC | `0001867057` | `13F-HR` | `2026-09-30` | `2026-12-15` | North Haven, CT | `0001867057-26-000004` |
+| Integral Health Asset Management, LLC | `0001773206` | `13F-HR/A` | `2026-09-30` | `2026-12-15` | New York, NY | `0001172661-26-005491` |
 
 ## 11. US Treasury OFAC SDN Sanctions List (`ofac-sanctions-aml-pep-screener-mcp`)
 
 | Ent # | Primary Name | Type | OFAC Programs | Crypto Wallets | Remarks / Identifiers |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `59361` | AL-QOSI, Ibrahim Ahmed Mahmoud | `individual` | `SDGT` | 0 | DOB 03 Jul 1960; POB Atbara, Sudan; nationality Sudan; citizen Sudan; Gender Male;... |
-| `59360` | AL-AWLAKI, Sa'ad bin Atef | `individual` | `SDGT` | 0 | DOB 01 Feb 1979; POB al-Shu'bah, Wadi Yasbam, Shabwa Governorate, Yemen; nationali... |
-| `59359` | LAKAN PRISON | `entity` | `CAATSA - IRAN` | 0 | Additional Sanctions Information - Subject to Secondary Sanctions. |
+| `59396` | LAOS MOBILE COMMUNICATIONS SOLE CO LTD | `entity` | `CYBER4` | 0 | Organization Established Date 29 Jul 2022; Tax ID No. 347121065000 (Laos); Company... |
+| `59363` | DARA SECURITY SERVICE CO., LTD. | `entity` | `CYBER4` | 0 | Organization Established Date 28 Jun 2019; Tax ID No. B116-901905899 (Cambodia); C... |
+| `59362` | ZD SECURITY CO., LTD. | `entity` | `CYBER4` | 0 | Organization Established Date 21 Jan 2019; Tax ID No. K002-901904152 (Cambodia); C... |
 
 ## 12. US Federal Register Rules & Executive Orders (`federal-register-regulatory-rule-radar`)
 
 | Doc # | Title | Type | Primary Agency | Published | Deadline / Effective | CFR |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-25444` | Providing an Order of Succession Within the Department of Justice | `Presidential Document` | Executive Office of the President | `2026-12-14` | `—` | `—` |
-| `2026-25395` | Off-Channel Communications Safe Harbor for Investment Advisers, Broker-Dealers, Se... | `Proposed Rule` | Securities and Exchange Commission | `2026-12-14` | `Comments: 2027-02-12` | `17 CFR 240, 17 CFR 275` |
-| `2026-25393` | Pickup on Demand Service-Documentation | `Proposed Rule` | Postal Service | `2026-12-14` | `Comments: 2027-01-13` | `39 CFR 111` |
+| `2026-25588` | Protecting Americans From Foreign Extremism | `Presidential Document` | Executive Office of the President | `2026-12-15` | `—` | `—` |
+| `2026-25538` | Manifest for USPS Returns Service Labels | `Proposed Rule` | Postal Service | `2026-12-15` | `Comments: 2027-01-14` | `39 CFR 111` |
+| `2026-25535` | Implementation of the Executive Order Entitled “Zero-Based Regulatory Budgeting to... | `Rule` | Energy Department | `2026-12-15` | `Effective: 2027-01-29` | `18 CFR 2` |
 
 ## 13. FDIC Bank Financial Health & Call Reports (`fdic-bank-financial-health-screener`)
 
@@ -122,6 +118,6 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| North Haven Net REIT | `0001999784` | `8-K` | `1.01, 3.02, 5.03, 8.01` | `2026-12-14` | `0001999784-26-000092` |
-| Arhaus, Inc.  (ARHS) | `0001875444` | `8-K` | `7.01, 9.01` | `2026-12-14` | `0001875444-26-000040` |
-| AleAnna, Inc.  (ANNA, ANNAW) | `0001845123` | `8-K` | `7.01, 9.01` | `2026-12-14` | `0001845123-26-000007` |
+| X-Energy, Inc.  (XE) | `0002088896` | `8-K` | `5.02, 7.01, 9.01` | `2026-12-15` | `0002088896-26-000015` |
+| CASEYS GENERAL STORES INC  (CASY) | `0000726958` | `8-K` | `5.04, 9.01` | `2026-12-15` | `0001999371-26-027677` |
+| Western New England Bancorp, Inc.  (WNEB) | `0001157647` | `8-K` | `5.04, 9.01` | `2026-12-15` | `0001999371-26-027669` |
