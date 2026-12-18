@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-17T14:22:19Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-18T13:52:38Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -10,15 +10,15 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Anyo Robotics Inc. | `0002170372` | `D` | `2026-12-16` | Dover, DE | `0002170372-26-000001` |
-| ByteBrite International Holdings Ltd. | `0002170142` | `D` | `2026-12-16` | Denver, CO | `0002170142-26-000002` |
-| 7001 Sewells Point Rd, LLC | `0002169991` | `D` | `2026-12-16` | Norfolk, VA | `0002169991-26-000001` |
+| Maine Hospitality Collective LLC | `0002171113` | `D` | `2026-12-18` | Salem, NH | `0002171113-26-000001` |
+| nudaLabs, LLC | `0002171093` | `D` | `2026-12-18` | Bentonville, AR | `0002171093-26-000001` |
+| PulsePoint Gulf ASC, LLC | `0002171081` | `D` | `2026-12-18` | Tampa, FL | `0002171081-26-000001` |
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
 | Award ID | Incumbent Recipient | Obligated Amount | Awarding Agency | End Date | NAICS |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `HT940216C0001` | HUMANA GOVERNMENT BUSINESS INC | **$51,269,205,263** | Department of Defense | `2025-12-31` | `—` |
+| `HT940216C0001` | HUMANA GOVERNMENT BUSINESS INC | **$51,274,764,117** | Department of Defense | `2025-12-31` | `—` |
 | `DEAC0494AL85000` | LOCKHEED MARTIN CORP | **$48,063,737,196** | Department of Energy | `2017-04-30` | `—` |
 | `DENA0003525` | NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC | **$44,431,535,001** | Department of Energy | `2027-04-30` | `—` |
 
@@ -38,17 +38,17 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | NCT ID | Study Title | Lead Sponsor | Phase | Central Contact | Email |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `NCT06479811` | [212Pb]VMT-Alpha-NET in Metastatic or Inoperable Somatostatin-Receptor Positive Gastroi... | National Cancer Institute (NCI) | `PHASE1` | Jessica K Turner | `jessica.turner@nih.gov` |
-| `NCT06816771` | Evaluation of the Efficacy and Safety of Pazopanib in Combination with TGI/CIV for Recu... | Shandong Cancer Hospital and Institute | `PHASE2` | Shuai Man, Doctor | `shuai2328@163.com` |
-| `NCT07531771` | Comparative Effect of Pursed Lip Breathing Alone and Combined With Alternate Nostril Br... | Foundation University Islamabad | `NA` | Haleema Sadia Sultan, MSPT-CPT | `sadiaawan798@gmail.com` |
+| `NCT07578584` | A Research Study Investigating the Effect of NNC0497-0040 in Healthy Participants, Part... | Novo Nordisk A/S | `PHASE1` | Novo Nordisk | `clinicaltrials@novonordisk.com` |
+| `NCT06758284` | Effect of Laughter Yoga on Surgical Fear and Anxiety in Patients Applied Before Uretero... | Kocaeli University | `NA` | Hatice Merve Alptekin research assistant | `merve.alptekin@kocaeli.edu.tr` |
+| `NCT06437184` | Increased Tuberculosis Case Detection - DiOpTB | Aarhus University Hospital | `NA` | Frauke Rudolf | `frauke.rudolf@au.dk` |
 
 ## 6. SEC EDGAR Form 4 Insider Transactions (`sec-form4-insider-cluster-signals`)
 
 | Issuer | Reporting Insider | Form | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- |
-| USA Rare Earth, Inc.  (USAR) | Steele William Robert Jr | `4` | `2026-12-17` | `0002060188-26-000011` |
-| Allot Ltd.  (ALLT) | Makov Efrat | `4` | `2026-12-17` | `0001976408-26-001058` |
-| MAIA Biotechnology, Inc.  (MAIA) | Guerrero Ramiro | `4` | `2026-12-17` | `0001878313-26-000109` |
+| Burford Capital Ltd  (BUR) | Halmy Christopher A | `4` | `2026-12-18` | `0001714174-26-000123` |
+| PENSKE AUTOMOTIVE GROUP, INC.  (PAG) | Pierce Sandra E. | `4` | `2026-12-18` | `0001628280-26-080236` |
+| PENSKE AUTOMOTIVE GROUP, INC.  (PAG) | EISENSON MICHAEL R | `4` | `2026-12-18` | `0001628280-26-080233` |
 
 ## 7. US FDA 510(k) Medical Device Clearances (`fda-medtech-510k-approval-tracker`)
 
@@ -70,17 +70,17 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-86934` | Claris | FileMaker Server | `2026-12-16` | `2026-12-19` | `Unknown` | `0.32%` |
-| `CVE-2026-58073` | Veeam | Service Provider Console | `2026-12-16` | `2026-12-19` | `Unknown` | `0.32%` |
-| `CVE-2026-58072` | Veeam | Service Provider Console | `2026-12-16` | `2026-12-19` | `Unknown` | `0.47%` |
+| `CVE-2026-154269` | Drupal | Core | `2026-12-17` | `2026-12-20` | `Unknown` | `—` |
+| `CVE-2026-151754` | Barracuda Networks | Email Security Gateway (ESG) | `2026-12-17` | `2026-12-20` | `Unknown` | `1.15%` |
+| `CVE-2026-133146` | Ping Identity | PingAM | `2026-12-17` | `2026-12-20` | `Unknown` | `—` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
 | Institutional Manager | CIK | Form | Period Ending | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Cassady Wealth & Retirement Planning, LLC | `0002121075` | `13F-HR` | `2026-09-30` | `2026-12-16` | Henderson, NV | `0002121075-26-000004` |
-| Cygnus Capital Advisors, LLC | `0002114319` | `13F-HR` | `2026-09-30` | `2026-12-15` | Atlanta, GA | `0002114319-26-000008` |
-| Morrissey Wealth Management, LLC | `0001867057` | `13F-HR` | `2026-09-30` | `2026-12-15` | North Haven, CT | `0001867057-26-000004` |
+| MGUW GmbH | `0002170193` | `13F-HR` | `2025-12-31` | `2026-12-18` | Wolfurt | `0002170193-26-000001` |
+| PZENA INVESTMENT MANAGEMENT LLC | `0001027796` | `13F-HR/A` | `2026-09-30` | `2026-12-18` | New York, NY | `0001027796-26-000067` |
+| PZENA INVESTMENT MANAGEMENT LLC | `0001027796` | `13F-HR/A` | `2026-06-30` | `2026-12-18` | New York, NY | `0001027796-26-000066` |
 
 ## 11. US Treasury OFAC SDN Sanctions List (`ofac-sanctions-aml-pep-screener-mcp`)
 
@@ -94,9 +94,9 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | Doc # | Title | Type | Primary Agency | Published | Deadline / Effective | CFR |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `C1-2026-23555` | Executive Compensation Disclosure Reform | `Proposed Rule` | Securities and Exchange Commission | `2026-12-17` | `—` | `17 CFR 229, 17 CFR 232` |
-| `2026-25792` | Providing for the Closing of Executive Departments and Agencies of the Federal Gov... | `Presidential Document` | Executive Office of the President | `2026-12-17` | `—` | `—` |
-| `2026-25760` | Safety Zone; Bodega Bay Bar Closure, Bodega Bay, CA | `Rule` | Homeland Security Department | `2026-12-17` | `Effective: 2026-12-17` | `33 CFR 165` |
+| `2026-25927` | Trump Accounts | `Proposed Rule` | Treasury Department | `2026-12-18` | `—` | `26 CFR 1` |
+| `2026-25926` | Trump Accounts; Correction | `Rule` | Treasury Department | `2026-12-18` | `Effective: 2026-12-18` | `26 CFR 1` |
+| `2026-25864` | Management of Federal Agency Disbursements | `Rule` | Treasury Department | `2026-12-18` | `Effective: 2027-01-19` | `31 CFR 208` |
 
 ## 13. FDIC Bank Financial Health & Call Reports (`fdic-bank-financial-health-screener`)
 
@@ -110,14 +110,14 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | Recall # | Date | Title | Firm | Retailers | Hazard |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `27131` | `2026-12-10` | Alliance Sports Group Recalls HALO Power Banks Due to Risk of Serious Injur... | Alliance Sports Group, LP, of Roa... | Sold Online At: Halo.acgbrands.com, Amazon.com and QVC.com from October 2023 through May 2026 for between $30 and $50. | The power banks’ lithium-ion battery can overheat and ign... |
-| `27123` | `2026-12-10` | Bestway Recalls Certain Bestway and Coleman Above-Ground Pools with Compres... | Bestway (Hong Kong) International... | Sold At: Stores nationwide, including Big 5, BJ’s, Costco, Menards, Sam’s Club, Lowe’s, The Home Depot, Tractor Supply, and Wal-Mart, and online at Amazon.com, and bestwayusa.com from June 2024 through December 2026 for between $300 and $1,700, depending on the size and model of the pool and the additional accessories purchased. | The compression strap that runs on the inside of the vert... |
-| `27135` | `2026-12-10` | BRIGHTZ Recalls StreamerBrightz Lighted Tassels Due to Risk of Serious Inju... | BRIGHTZ, of Ottawa Lake, Michigan | Sold At: Academy Sports Outdoors, DICK’S Sporting Goods, Target and other stores nationwide and online at Amazon.com, Walmart.com, Target.com, Brightz.com and other various eCommerce sites from March 2024 through October 2026 for about $15. | The lighted tassels violate the mandatory safety standard... |
+| `27137` | `2026-12-17` | American Play Recalls Vuly Play Children’s Playground Equipment Due to Risk... | — | Sold Online At: Vulyplay.com from October 2025 through September 2026 for between $30 and $59 for the individual swing and for between $1,050 and $4,000 for the playground equipment., Vuly Play Group, dba American Play LLC, of Los Angeles, California | The swing’s seats in the playground equipment can detach,... |
+| `27138` | `2026-12-17` | Arbor Scientific Recalls Digital Timers and Calipers Due to Risk of Serious... | ASI Associate, Inc., dba Arbor Sc... | Sold Online At: Arborsci.com from March 2024 through July 2026 for about $9 for the timers and about $35 for the calipers. | The recalled products violate the mandatory safety standa... |
+| `27140` | `2026-12-17` | Bashert Recalls Greaton, Treaton and Nutan Mattresses Due to Risk of Seriou... | Bashert of the USA Inc., dba Bash... | Sold Online At: Amazon.com from July 2025 through May 2026 for between $94 and $192. | The mattresses violate the mandatory flammability standar... |
 
 ## 15. SEC EDGAR Form 8-K Material Corporate Events (`sec-8k-material-events-cyber-ma-radar`)
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Future Vision II Acquisition Corp.  (FVN, FVNNR, FVNNU) | `0002010653` | `8-K` | `3.01, 9.01` | `2026-12-17` | `0001829126-26-013531` |
-| JBS N.V.  (JBS) | `0001791942` | `8-K` | `7.01, 8.01, 9.01` | `2026-12-17` | `0001791942-26-000014` |
-| CLEARONE INC  (CLRO) | `0000840715` | `8-K` | `7.01, 9.01` | `2026-12-17` | `0001753926-26-002442` |
+| Enviri Corp  (NVRI) | `0002104052` | `8-K` | `1.01, 9.01` | `2026-12-18` | `0002104052-26-000151` |
+| Serina Therapeutics, Inc.  (SER) | `0001708599` | `8-K` | `8.01` | `2026-12-18` | `0001708599-26-000075` |
+| Claros Mortgage Trust, Inc.  (CMTG) | `0001666291` | `8-K` | `2.01, 9.01` | `2026-12-18` | `0001666291-26-000003` |
