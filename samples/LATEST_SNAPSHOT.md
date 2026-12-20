@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-19T13:14:37Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-20T13:19:21Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -8,11 +8,7 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 ## 1. SEC EDGAR Form D Filings (`sec-form-d-funding-leads`)
 
-| Company Name | CIK | Form | Filing Date | Location | Accession Number |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Averion Analytics Inc. | `0002171245` | `D` | `2026-12-18` | Chicago, IL | `0002171245-26-000001` |
-| CANAM SOUTHEAST EB-5 LENDER, LP I | `0002171240` | `D` | `2026-12-18` | New York, NY | `0002171240-26-000001` |
-| Paragility, Inc. | `0002171203` | `D` | `2026-12-18` | Chicago, IL | `0002171203-26-000001` |
+_Upstream fetch note: No records returned_
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
@@ -32,7 +28,7 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 ## 4. US EPA ECHO Industrial Facility Compliance (`epa-echo-industrial-facility-compliance`)
 
-_Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_st=TX&p_snc=Y&p_act=Y&responseset=3_
+_Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_services.get_qid?output=JSON&qid=557&pageno=1&responseset=3_
 
 ## 5. NIH ClinicalTrials.gov Recruiting Studies (`openalex-pubmed-expert-finder-mcp`)
 
@@ -70,9 +66,9 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-155117` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `—` |
-| `CVE-2026-155112` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `—` |
-| `CVE-2026-155111` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `—` |
+| `CVE-2026-155117` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `0.60%` |
+| `CVE-2026-155112` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `3.21%` |
+| `CVE-2026-155111` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `1.64%` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
