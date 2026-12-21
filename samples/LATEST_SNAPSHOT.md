@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-20T13:19:21Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-21T16:51:53Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -8,7 +8,11 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 ## 1. SEC EDGAR Form D Filings (`sec-form-d-funding-leads`)
 
-_Upstream fetch note: No records returned_
+| Company Name | CIK | Form | Filing Date | Location | Accession Number |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Plutos Savings, Inc. | `0002171290` | `D` | `2026-12-21` | Coronado, CA | `0002171290-26-000001` |
+| SPV ANT LLC | `0002171272` | `D` | `2026-12-21` | Dover, DE | `0002171272-26-000001` |
+| Spinnaker 263 LLC | `0002171265` | `D` | `2026-12-21` | Dover, DE | `0002171265-26-000001` |
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
@@ -28,7 +32,7 @@ _Upstream fetch note: No records returned_
 
 ## 4. US EPA ECHO Industrial Facility Compliance (`epa-echo-industrial-facility-compliance`)
 
-_Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_services.get_qid?output=JSON&qid=557&pageno=1&responseset=3_
+_Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_st=TX&p_snc=Y&p_act=Y&responseset=3_
 
 ## 5. NIH ClinicalTrials.gov Recruiting Studies (`openalex-pubmed-expert-finder-mcp`)
 
@@ -42,9 +46,9 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | Issuer | Reporting Insider | Form | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- |
-| COTY INC.  (COTY) | Benchikh Soraya Zoueihed | `4` | `2026-12-18` | `0002168633-26-000007` |
-| Clean Energy Fuels Corp.  (CLNE) | Armstrong Jason J. | `4` | `2026-12-18` | `0002156859-26-000006` |
-| RESOURCES CONNECTION, INC.  (RGP) | Jenks Trisha Esakoff | `4` | `2026-12-18` | `0002156034-26-000009` |
+| KROGER CO  (KR) | Ibbotson Mark R. | `4` | `2026-12-21` | `0002154844-26-000006` |
+| KROGER CO  (KR) | Faust Nathan T. | `4` | `2026-12-21` | `0002151717-26-000004` |
+| TFS Financial CORP  (TFSL) | LaRocca James E | `4` | `2026-12-21` | `0002140078-26-000006` |
 
 ## 7. US FDA 510(k) Medical Device Clearances (`fda-medtech-510k-approval-tracker`)
 
@@ -66,17 +70,17 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-155117` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `0.60%` |
-| `CVE-2026-155112` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `3.21%` |
-| `CVE-2026-155111` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `1.64%` |
+| `CVE-2026-155117` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `0.64%` |
+| `CVE-2026-155112` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `3.29%` |
+| `CVE-2026-155111` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `1.77%` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
 | Institutional Manager | CIK | Form | Period Ending | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Invst, LLC | `0001867587` | `13F-HR` | `2026-09-30` | `2026-12-21` | Indianapolis, IN | `0001867587-26-000006` |
 | MGUW GmbH | `0002170193` | `13F-HR` | `2026-09-30` | `2026-12-18` | Wolfurt | `0002170193-26-000004` |
 | MGUW GmbH | `0002170193` | `13F-HR` | `2026-06-30` | `2026-12-18` | Wolfurt | `0002170193-26-000003` |
-| MGUW GmbH | `0002170193` | `13F-HR` | `2026-03-31` | `2026-12-18` | Wolfurt | `0002170193-26-000002` |
 
 ## 11. US Treasury OFAC SDN Sanctions List (`ofac-sanctions-aml-pep-screener-mcp`)
 
@@ -114,6 +118,6 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Enviri Corp  (NVRI) | `0002104052` | `8-K` | `1.01, 9.01` | `2026-12-18` | `0002104052-26-000151` |
-| Stonepeak-Plus Infrastructure Fund LP | `0002045458` | `8-K` | `3.02, 8.01` | `2026-12-18` | `0002045458-26-000062` |
-| Franklin BSP Real Estate Debt, Inc. | `0002035428` | `8-K` | `1.01` | `2026-12-18` | `0002035428-26-000080` |
+| CAPITAL CITY BANK GROUP INC  (CCBG) | `0000726601` | `8-K` | `5.02` | `2026-12-21` | `0002071876-26-000278` |
+| Liberty Capital Corp/NV  (GLIBA, GLIBB, GLIBK) | `0002057463` | `8-K/A` | `9.01` | `2026-12-21` | `0002057463-26-000029` |
+| MERRILL LYNCH DEPOSITOR INC INDEXPLUS TRUST SERIES 2003-1  (IPB) | `0001267332` | `8-K` | `8.01, 9.01` | `2026-12-21` | `0001999371-26-028070` |
