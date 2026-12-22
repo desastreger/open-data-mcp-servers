@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-21T16:51:53Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-22T14:59:33Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -10,9 +10,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Plutos Savings, Inc. | `0002171290` | `D` | `2026-12-21` | Coronado, CA | `0002171290-26-000001` |
-| SPV ANT LLC | `0002171272` | `D` | `2026-12-21` | Dover, DE | `0002171272-26-000001` |
-| Spinnaker 263 LLC | `0002171265` | `D` | `2026-12-21` | Dover, DE | `0002171265-26-000001` |
+| Transition Scale V LP | `0002171478` | `D` | `2026-12-22` | London | `0002171478-26-000001` |
+| Ares Secondaries Co-Investment Rutab Fund LP | `0002171470` | `D` | `2026-12-22` | West Hartford, CT | `0002171470-26-000001` |
+| Ares Secondaries Co-Investment Rutab Master B LP | `0002171469` | `D` | `2026-12-22` | West Hartford, CT | `0002171469-26-000001` |
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
@@ -32,31 +32,31 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 ## 4. US EPA ECHO Industrial Facility Compliance (`epa-echo-industrial-facility-compliance`)
 
-_Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_st=TX&p_snc=Y&p_act=Y&responseset=3_
+_Upstream fetch note: HTTP 503 from https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_st=TX&p_snc=Y&p_act=Y&responseset=3_
 
 ## 5. NIH ClinicalTrials.gov Recruiting Studies (`openalex-pubmed-expert-finder-mcp`)
 
 | NCT ID | Study Title | Lead Sponsor | Phase | Central Contact | Email |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `NCT07578584` | A Research Study Investigating the Effect of NNC0497-0040 in Healthy Participants, Part... | Novo Nordisk A/S | `PHASE1` | Novo Nordisk | `clinicaltrials@novonordisk.com` |
-| `NCT06758284` | Effect of Laughter Yoga on Surgical Fear and Anxiety in Patients Applied Before Uretero... | Kocaeli University | `NA` | Hatice Merve Alptekin research assistant | `merve.alptekin@kocaeli.edu.tr` |
-| `NCT06437184` | Increased Tuberculosis Case Detection - DiOpTB | Aarhus University Hospital | `NA` | Frauke Rudolf | `frauke.rudolf@au.dk` |
+| `NCT07246421` | Glucagon Resistance in Patients With MASLD and T2DM | University of Aarhus | `NA` | Kia E. Fonfara, Medical Doctor | `kia.eistrup@clin.au.dk` |
+| `NCT06787014` | Resection of the Primary Tumor vs. Systemic Treatment Alone for Patients With Small Int... | Insel Gruppe AG, University Hospital Bern | `N/A` | Eliane Dohner | `eliane.dohner@insel.ch` |
+| `NCT07590804` | A Dietary Study for People With Clonal Hematopoiesis | Memorial Sloan Kettering Cancer Center | `NA` | Urvi Shah, MD | `ShahNutrivention@mskcc.org` |
 
 ## 6. SEC EDGAR Form 4 Insider Transactions (`sec-form4-insider-cluster-signals`)
 
 | Issuer | Reporting Insider | Form | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- |
-| KROGER CO  (KR) | Ibbotson Mark R. | `4` | `2026-12-21` | `0002154844-26-000006` |
-| KROGER CO  (KR) | Faust Nathan T. | `4` | `2026-12-21` | `0002151717-26-000004` |
-| TFS Financial CORP  (TFSL) | LaRocca James E | `4` | `2026-12-21` | `0002140078-26-000006` |
+| CIENA CORP  (CIEN) | Hoffman Grant | `4` | `2026-12-22` | `0002141720-26-000006` |
+| Bending Spoons S.p.A.  (BSP) | Pereira Ignacio Jose | `4` | `2026-12-22` | `0002141057-26-000004` |
+| BrasilAgro - Brazilian Agricultural Real Estate Co  (LND) | Elsztain Alejandro Gustavo | `4` | `2026-12-22` | `0002119764-26-000067` |
 
 ## 7. US FDA 510(k) Medical Device Clearances (`fda-medtech-510k-approval-tracker`)
 
 | 510(k) ID | Device Name | Applicant | Specialty | Product Code | Decision Date |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `K260821` | IGNIS Coagulation Forceps | Anrei Medical (Hangzhou) Co., Ltd. | Gastroenterology, Urology | `KGE` | `2026-12-05` |
-| `K262615` | Corsano CardioWatch 287-2 System | Corsano Health B.V. | Cardiovascular | `MSX` | `2026-12-04` |
-| `K263096` | CaseBio® Culture w/PPF (CBPF);CaseBio® Handling w/PPF (WHPF) | Casebioscience, Inc. | Obstetrics/Gynecology | `MQL` | `2026-12-04` |
+| `K262796` | NeuroStar Advanced Therapy System (All previously cleared models) | Neuronetics, Inc. | Neurology | `OBP` | `2026-12-13` |
+| `K263066` | Single use ureteral access sheath | Shenzhen Besdata Technology Co., Ltd. | Gastroenterology, Urology | `FED` | `2026-12-12` |
+| `K263581` | LiteSpot red/blue light acne device (AP24, AP24B) | ONE BEAUTY Technology Co., Ltd. | General, Plastic Surgery | `OLP` | `2026-12-12` |
 
 ## 8. IRS Form 990 Nonprofits & Foundations (`irs-990-nonprofit-grantmaker-leads`)
 
@@ -70,9 +70,9 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-155117` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `0.64%` |
-| `CVE-2026-155112` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `3.29%` |
-| `CVE-2026-155111` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `1.77%` |
+| `CVE-2026-155117` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `0.57%` |
+| `CVE-2026-155112` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `3.13%` |
+| `CVE-2026-155111` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `1.74%` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
@@ -94,9 +94,9 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | Doc # | Title | Type | Primary Agency | Published | Deadline / Effective | CFR |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-26064` | Removal of Needs-Based Refugee Act Assistance From the List of Public Income-Maint... | `Proposed Rule` | Social Security Administration | `2026-12-21` | `Comments: 2027-02-19` | `20 CFR 416` |
-| `2026-25976` | 1675 MHz and 2020 MHz Auction (1675-1695 MHz and 2020-2025 MHz) | `Proposed Rule` | Federal Communications Commission | `2026-12-21` | `Comments: 2027-02-19` | `47 CFR 1, 47 CFR 2` |
-| `2026-25973` | Unleashing Licensed Spectrum for Direct-to-Device; Single Network Future: Suppleme... | `Proposed Rule` | Federal Communications Commission | `2026-12-21` | `Comments: 2027-03-22` | `47 CFR 1, 47 CFR 2` |
+| `2026-26100` | Removal of Regulations Relating to the Irish Peace Process Cultural Exchange and T... | `Rule` | Homeland Security Department | `2026-12-22` | `Effective: 2026-12-22` | `8 CFR 214` |
+| `2026-26085` | Home Mortgage Disclosure (Regulation C) Adjustment to Asset-Size Exemption Threshold | `Rule` | Consumer Financial Protection Bureau | `2026-12-22` | `Effective: 2027-01-01` | `12 CFR 1003` |
+| `2026-26084` | Safety Management Safety Data, Designating Certain Safety Management System (SMS) ... | `Proposed Rule` | Transportation Department | `2026-12-22` | `Comments: 2027-01-29` | `14 CFR 193` |
 
 ## 13. FDIC Bank Financial Health & Call Reports (`fdic-bank-financial-health-screener`)
 
@@ -118,6 +118,6 @@ _Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| CAPITAL CITY BANK GROUP INC  (CCBG) | `0000726601` | `8-K` | `5.02` | `2026-12-21` | `0002071876-26-000278` |
-| Liberty Capital Corp/NV  (GLIBA, GLIBB, GLIBK) | `0002057463` | `8-K/A` | `9.01` | `2026-12-21` | `0002057463-26-000029` |
-| MERRILL LYNCH DEPOSITOR INC INDEXPLUS TRUST SERIES 2003-1  (IPB) | `0001267332` | `8-K` | `8.01, 9.01` | `2026-12-21` | `0001999371-26-028070` |
+| Versant Media Group, Inc.  (VSNT) | `0002067876` | `8-K` | `7.01` | `2026-12-22` | `0002067876-26-000057` |
+| Circle Internet Group, Inc.  (CRCL) | `0001876042` | `8-K` | `3.02, 7.01, 8.01, 9.01` | `2026-12-22` | `0001876042-26-000331` |
+| Sable Offshore Corp.  (SOC) | `0001831481` | `8-K` | `3.01, 7.01, 9.01` | `2026-12-22` | `0001831481-26-000127` |
