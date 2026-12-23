@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-22T14:59:33Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-23T14:53:51Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -32,7 +32,11 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 ## 4. US EPA ECHO Industrial Facility Compliance (`epa-echo-industrial-facility-compliance`)
 
-_Upstream fetch note: HTTP 503 from https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_st=TX&p_snc=Y&p_act=Y&responseset=3_
+| Registry ID | Facility Name | Location | SNC Flag | Quarters Non-Compliance | SIC |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `110071320510` | SOUTH CENTRAL WATER COMPANY | JUSTIN, TX | `N` | 2 | `4952` |
+| `110072155318` | $1 PLUS LATINO | HOUSTON, TX | `N` | 0 | `—` |
+| `110001874669` | $1.25 CLEANERS | HOUSTON, TX | `N` | 0 | `7216` |
 
 ## 5. NIH ClinicalTrials.gov Recruiting Studies (`openalex-pubmed-expert-finder-mcp`)
 
@@ -46,9 +50,9 @@ _Upstream fetch note: HTTP 503 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | Issuer | Reporting Insider | Form | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- |
-| CIENA CORP  (CIEN) | Hoffman Grant | `4` | `2026-12-22` | `0002141720-26-000006` |
-| Bending Spoons S.p.A.  (BSP) | Pereira Ignacio Jose | `4` | `2026-12-22` | `0002141057-26-000004` |
-| BrasilAgro - Brazilian Agricultural Real Estate Co  (LND) | Elsztain Alejandro Gustavo | `4` | `2026-12-22` | `0002119764-26-000067` |
+| Aura Minerals Inc.  (AUGO) | Sousa Mauad Bruno | `4` | `2026-12-23` | `0002117905-26-000067` |
+| OBOOK HOLDINGS INC.  (OWLS) | WANG HSIANG CHIH | `4` | `2026-12-23` | `0002114118-26-000002` |
+| Greenland Energy Co  (GLND, GLNDW) | Wollney Scott D | `4` | `2026-12-23` | `0001829126-26-013755` |
 
 ## 7. US FDA 510(k) Medical Device Clearances (`fda-medtech-510k-approval-tracker`)
 
@@ -70,17 +74,17 @@ _Upstream fetch note: HTTP 503 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `CVE-2026-145459` | Apple | iOS and iPadOS | `2026-12-22` | `2026-12-25` | `Unknown` | `0.36%` |
+| `CVE-2026-138442` | ServiceNow | ServiceNow AI Platform | `2026-12-22` | `2026-12-25` | `Unknown` | `1.58%` |
 | `CVE-2026-155117` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `0.57%` |
-| `CVE-2026-155112` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `3.13%` |
-| `CVE-2026-155111` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `1.74%` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
 | Institutional Manager | CIK | Form | Period Ending | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Invst, LLC | `0001867587` | `13F-HR` | `2026-09-30` | `2026-12-21` | Indianapolis, IN | `0001867587-26-000006` |
-| MGUW GmbH | `0002170193` | `13F-HR` | `2026-09-30` | `2026-12-18` | Wolfurt | `0002170193-26-000004` |
-| MGUW GmbH | `0002170193` | `13F-HR` | `2026-06-30` | `2026-12-18` | Wolfurt | `0002170193-26-000003` |
+| IronOak Wealth LLC. | `0002037081` | `13F-HR/A` | `2026-09-30` | `2026-12-23` | Cedar Park, TX | `0002037081-26-000017` |
+| IronOak Wealth LLC. | `0002037081` | `13F-HR/A` | `2025-12-31` | `2026-12-23` | Cedar Park, TX | `0002037081-26-000016` |
+| MTC Wealth Management LLC | `0001821455` | `13F-HR` | `2026-09-30` | `2026-12-22` | Tampa, FL | `0001821455-26-000008` |
 
 ## 11. US Treasury OFAC SDN Sanctions List (`ofac-sanctions-aml-pep-screener-mcp`)
 
@@ -118,6 +122,6 @@ _Upstream fetch note: HTTP 503 from https://echodata.epa.gov/echo/echo_rest_serv
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Versant Media Group, Inc.  (VSNT) | `0002067876` | `8-K` | `7.01` | `2026-12-22` | `0002067876-26-000057` |
-| Circle Internet Group, Inc.  (CRCL) | `0001876042` | `8-K` | `3.02, 7.01, 8.01, 9.01` | `2026-12-22` | `0001876042-26-000331` |
-| Sable Offshore Corp.  (SOC) | `0001831481` | `8-K` | `3.01, 7.01, 9.01` | `2026-12-22` | `0001831481-26-000127` |
+| TPG Private Equity Opportunities, L.P. | `0002050260` | `8-K` | `3.02, 8.01` | `2026-12-23` | `0002050260-26-000069` |
+| Sable Offshore Corp.  (SOC) | `0001831481` | `8-K` | `1.01, 9.01` | `2026-12-23` | `0001831481-26-000132` |
+| ADVENT TECHNOLOGIES HOLDINGS, INC. | `0001744494` | `8-K` | `5.02, 9.01` | `2026-12-23` | `0001829126-26-013757` |
