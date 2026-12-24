@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-23T14:53:51Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-24T14:51:08Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -10,9 +10,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Transition Scale V LP | `0002171478` | `D` | `2026-12-22` | London | `0002171478-26-000001` |
-| Ares Secondaries Co-Investment Rutab Fund LP | `0002171470` | `D` | `2026-12-22` | West Hartford, CT | `0002171470-26-000001` |
-| Ares Secondaries Co-Investment Rutab Master B LP | `0002171469` | `D` | `2026-12-22` | West Hartford, CT | `0002171469-26-000001` |
+| CFPE Mosaic SPV, L.P. | `0002172076` | `D` | `2026-12-23` | Norwalk, CT | `0002172076-26-000001` |
+| Henosis Technologies LLC | `0002172039` | `D` | `2026-12-23` | Grand Prairie, TX | `0002172039-26-000001` |
+| Go Vitalize Inc. | `0002171993` | `D` | `2026-12-23` | Wilmington, DE | `0002171993-26-000001` |
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
@@ -50,9 +50,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Issuer | Reporting Insider | Form | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- |
-| Aura Minerals Inc.  (AUGO) | Sousa Mauad Bruno | `4` | `2026-12-23` | `0002117905-26-000067` |
-| OBOOK HOLDINGS INC.  (OWLS) | WANG HSIANG CHIH | `4` | `2026-12-23` | `0002114118-26-000002` |
-| Greenland Energy Co  (GLND, GLNDW) | Wollney Scott D | `4` | `2026-12-23` | `0001829126-26-013755` |
+| ALUMIS INC.  (ALMS) | Winn Denise Andrea | `4` | `2026-12-23` | `0002169876-26-000004` |
+| ANALOG DEVICES INC  (ADI) | Oshana Robert | `4` | `2026-12-23` | `0002169531-26-000002` |
+| PORTLAND GENERAL ELECTRIC CO /OR/  (POR) | Powell Deborah Williams | `4` | `2026-12-23` | `0002169442-26-000004` |
 
 ## 7. US FDA 510(k) Medical Device Clearances (`fda-medtech-510k-approval-tracker`)
 
@@ -74,9 +74,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-145459` | Apple | iOS and iPadOS | `2026-12-22` | `2026-12-25` | `Unknown` | `0.36%` |
-| `CVE-2026-138442` | ServiceNow | ServiceNow AI Platform | `2026-12-22` | `2026-12-25` | `Unknown` | `1.58%` |
-| `CVE-2026-155117` | Mitel | MiCollab | `2026-12-18` | `2026-12-21` | `Unknown` | `0.57%` |
+| `CVE-2026-156442` | Quantum | CatDV | `2026-12-23` | `2026-12-26` | `Unknown` | `0.87%` |
+| `CVE-2026-156441` | Quantum | CatDV | `2026-12-23` | `2026-12-26` | `Unknown` | `1.40%` |
+| `CVE-2026-144980` | Six Apart | Movable Type | `2026-12-23` | `2026-12-26` | `Unknown` | `1.17%` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
@@ -84,7 +84,7 @@ Each table below contains **3 real live sample records** pulled directly from of
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | IronOak Wealth LLC. | `0002037081` | `13F-HR/A` | `2026-09-30` | `2026-12-23` | Cedar Park, TX | `0002037081-26-000017` |
 | IronOak Wealth LLC. | `0002037081` | `13F-HR/A` | `2025-12-31` | `2026-12-23` | Cedar Park, TX | `0002037081-26-000016` |
-| MTC Wealth Management LLC | `0001821455` | `13F-HR` | `2026-09-30` | `2026-12-22` | Tampa, FL | `0001821455-26-000008` |
+| Cohen Adam Isaac | `0002168143` | `13F-HR` | `2026-09-30` | `2026-12-23` | US | `0001214659-26-015752` |
 
 ## 11. US Treasury OFAC SDN Sanctions List (`ofac-sanctions-aml-pep-screener-mcp`)
 
@@ -98,9 +98,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Doc # | Title | Type | Primary Agency | Published | Deadline / Effective | CFR |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-26100` | Removal of Regulations Relating to the Irish Peace Process Cultural Exchange and T... | `Rule` | Homeland Security Department | `2026-12-22` | `Effective: 2026-12-22` | `8 CFR 214` |
-| `2026-26085` | Home Mortgage Disclosure (Regulation C) Adjustment to Asset-Size Exemption Threshold | `Rule` | Consumer Financial Protection Bureau | `2026-12-22` | `Effective: 2027-01-01` | `12 CFR 1003` |
-| `2026-26084` | Safety Management Safety Data, Designating Certain Safety Management System (SMS) ... | `Proposed Rule` | Transportation Department | `2026-12-22` | `Comments: 2027-01-29` | `14 CFR 193` |
+| `2026-26231` | Airworthiness Directives; ATR-GIE Avions de Transport Régional Airplanes | `Rule` | Transportation Department | `2026-12-23` | `Effective: 2027-01-27` | `14 CFR 39` |
+| `2026-26230` | Airworthiness Directives; Bombardier, Inc. Airplanes | `Rule` | Transportation Department | `2026-12-23` | `Effective: 2027-01-27` | `14 CFR 39` |
+| `2026-26227` | Reconsideration of Reclassification of Areas in Illinois, Indiana, Michigan, and W... | `Proposed Rule` | Environmental Protection Agency | `2026-12-23` | `Comments: 2027-01-22` | `40 CFR 81` |
 
 ## 13. FDIC Bank Financial Health & Call Reports (`fdic-bank-financial-health-screener`)
 
@@ -122,6 +122,6 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| TPG Private Equity Opportunities, L.P. | `0002050260` | `8-K` | `3.02, 8.01` | `2026-12-23` | `0002050260-26-000069` |
-| Sable Offshore Corp.  (SOC) | `0001831481` | `8-K` | `1.01, 9.01` | `2026-12-23` | `0001831481-26-000132` |
-| ADVENT TECHNOLOGIES HOLDINGS, INC. | `0001744494` | `8-K` | `5.02, 9.01` | `2026-12-23` | `0001829126-26-013757` |
+| Golub Capital Private Income Fund I | `0002082559` | `8-K` | `3.02, 7.01, 8.01` | `2026-12-23` | `0002082559-26-000110` |
+| Golub Capital Private Income Fund S | `0002082557` | `8-K` | `3.02, 7.01, 8.01` | `2026-12-23` | `0002082557-26-000085` |
+| Carlyle Private Equity Partners Fund, L.P. | `0002065337` | `8-K` | `3.02, 8.01` | `2026-12-23` | `0002065337-26-000065` |
