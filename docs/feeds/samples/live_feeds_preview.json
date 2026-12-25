@@ -1,6 +1,6 @@
 {
-  "editionDate": "2026-12-24",
-  "generatedAt": "2026-12-24T14:51:30.560Z",
+  "editionDate": "2026-12-25",
+  "generatedAt": "2026-12-25T14:47:17.274Z",
   "feeds": {
     "venture_radar": {
       "title": "VentureRadar — Newly Funded US Operating Startups (SEC Form D)",
@@ -532,7 +532,7 @@
       "sampleCsvFilename": "recompete-radar-govcon-sample.csv",
       "stats": {
         "rowCount": 5,
-        "totalExpiringValueUsd": 119170898972
+        "totalExpiringValueUsd": 119223615617
       },
       "columns": [
         "End Date",
@@ -555,10 +555,10 @@
       "rows": [
         {
           "End Date": "2027-04-30",
-          "Days Until Expiration": 127,
+          "Days Until Expiration": 126,
           "Priority Tier": "MEDIUM",
           "Priority Score": 78,
-          "Contract Value ($)": 44431535001,
+          "Contract Value ($)": 44484251646,
           "Incumbent Vendor": "NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC",
           "Incumbent UEI": "LUJEPCRRT377",
           "Agency": "Department of Energy",
@@ -573,7 +573,7 @@
         },
         {
           "End Date": "2027-02-28",
-          "Days Until Expiration": 66,
+          "Days Until Expiration": 65,
           "Priority Tier": "HIGH",
           "Priority Score": 92,
           "Contract Value ($)": 20646113720,
@@ -591,7 +591,7 @@
         },
         {
           "End Date": "2027-08-01",
-          "Days Until Expiration": 220,
+          "Days Until Expiration": 219,
           "Priority Tier": "MEDIUM",
           "Priority Score": 78,
           "Contract Value ($)": 20401736059,
@@ -609,7 +609,7 @@
         },
         {
           "End Date": "2027-04-30",
-          "Days Until Expiration": 127,
+          "Days Until Expiration": 126,
           "Priority Tier": "MEDIUM",
           "Priority Score": 78,
           "Contract Value ($)": 18105576249,
@@ -627,7 +627,7 @@
         },
         {
           "End Date": "2027-04-15",
-          "Days Until Expiration": 112,
+          "Days Until Expiration": 111,
           "Priority Tier": "HIGH",
           "Priority Score": 92,
           "Contract Value ($)": 15585937943,

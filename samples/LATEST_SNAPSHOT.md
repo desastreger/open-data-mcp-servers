@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-24T14:51:08Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-25T14:46:55Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -10,9 +10,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| CFPE Mosaic SPV, L.P. | `0002172076` | `D` | `2026-12-23` | Norwalk, CT | `0002172076-26-000001` |
-| Henosis Technologies LLC | `0002172039` | `D` | `2026-12-23` | Grand Prairie, TX | `0002172039-26-000001` |
-| Go Vitalize Inc. | `0002171993` | `D` | `2026-12-23` | Wilmington, DE | `0002171993-26-000001` |
+| Plutos Savings, Inc. | `0002171290` | `D` | `2026-12-21` | Coronado, CA | `0002171290-26-000001` |
+| SPV ANT LLC | `0002171272` | `D` | `2026-12-21` | Dover, DE | `0002171272-26-000001` |
+| Spinnaker 263 LLC | `0002171265` | `D` | `2026-12-21` | Dover, DE | `0002171265-26-000001` |
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
@@ -20,7 +20,7 @@ Each table below contains **3 real live sample records** pulled directly from of
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `HT940216C0001` | HUMANA GOVERNMENT BUSINESS INC | **$51,274,764,117** | Department of Defense | `2025-12-31` | `—` |
 | `DEAC0494AL85000` | LOCKHEED MARTIN CORP | **$48,063,737,196** | Department of Energy | `2017-04-30` | `—` |
-| `DENA0003525` | NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC | **$44,431,535,001** | Department of Energy | `2027-04-30` | `—` |
+| `DENA0003525` | NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC | **$44,484,251,646** | Department of Energy | `2027-04-30` | `—` |
 
 ## 3. CMS NPPES NPI-2 Healthcare Practice Owners (`us-healthcare-practice-owners`)
 
@@ -74,9 +74,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-156442` | Quantum | CatDV | `2026-12-23` | `2026-12-26` | `Unknown` | `0.87%` |
-| `CVE-2026-156441` | Quantum | CatDV | `2026-12-23` | `2026-12-26` | `Unknown` | `1.40%` |
-| `CVE-2026-144980` | Six Apart | Movable Type | `2026-12-23` | `2026-12-26` | `Unknown` | `1.17%` |
+| `CVE-2026-156442` | Quantum | CatDV | `2026-12-23` | `2026-12-26` | `Unknown` | `1.14%` |
+| `CVE-2026-156441` | Quantum | CatDV | `2026-12-23` | `2026-12-26` | `Unknown` | `1.62%` |
+| `CVE-2026-144980` | Six Apart | Movable Type | `2026-12-23` | `2026-12-26` | `Unknown` | `1.30%` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
@@ -98,9 +98,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Doc # | Title | Type | Primary Agency | Published | Deadline / Effective | CFR |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-26231` | Airworthiness Directives; ATR-GIE Avions de Transport Régional Airplanes | `Rule` | Transportation Department | `2026-12-23` | `Effective: 2027-01-27` | `14 CFR 39` |
-| `2026-26230` | Airworthiness Directives; Bombardier, Inc. Airplanes | `Rule` | Transportation Department | `2026-12-23` | `Effective: 2027-01-27` | `14 CFR 39` |
-| `2026-26227` | Reconsideration of Reclassification of Areas in Illinois, Indiana, Michigan, and W... | `Proposed Rule` | Environmental Protection Agency | `2026-12-23` | `Comments: 2027-01-22` | `40 CFR 81` |
+| `2026-26380` | Promoting Technological Solutions To Combat Contraband Wireless Device Use in Corr... | `Proposed Rule` | Federal Communications Commission | `2026-12-28` | `Comments: 2027-03-29` | `47 CFR 2, 47 CFR 15` |
+| `2026-26365` | Standardizing Requesting and Scheduling Hearings Before an Administrative Law Judge | `Proposed Rule` | Social Security Administration | `2026-12-28` | `Comments: 2027-02-26` | `20 CFR 404, 20 CFR 416` |
+| `2026-26357` | 1675 MHz and 2020 MHz Auction (1675-1695 MHz and 2020-2025 MHz) FNPRM; Correction | `Proposed Rule` | Federal Communications Commission | `2026-12-28` | `Effective: 2026-12-28` | `47 CFR 1, 47 CFR 2` |
 
 ## 13. FDIC Bank Financial Health & Call Reports (`fdic-bank-financial-health-screener`)
 
@@ -122,6 +122,6 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Golub Capital Private Income Fund I | `0002082559` | `8-K` | `3.02, 7.01, 8.01` | `2026-12-23` | `0002082559-26-000110` |
-| Golub Capital Private Income Fund S | `0002082557` | `8-K` | `3.02, 7.01, 8.01` | `2026-12-23` | `0002082557-26-000085` |
-| Carlyle Private Equity Partners Fund, L.P. | `0002065337` | `8-K` | `3.02, 8.01` | `2026-12-23` | `0002065337-26-000065` |
+| Goosehead Insurance, Inc.  (GSHD) | `0001726978` | `8-K` | `2.02, 9.01` | `2026-12-23` | `0001726978-26-000103` |
+| SRX Global Inc.  (SRXH) | `0001471727` | `8-K` | `2.02, 9.01` | `2026-12-23` | `0001493152-26-058209` |
+| DAILY JOURNAL CORP  (DJCO) | `0000783412` | `8-K` | `2.02, 9.01` | `2026-12-23` | `0001437749-26-040702` |
