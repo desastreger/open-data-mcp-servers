@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-26T14:11:17Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-27T14:34:58Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -122,6 +122,6 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Goosehead Insurance, Inc.  (GSHD) | `0001726978` | `8-K` | `2.02, 9.01` | `2026-12-23` | `0001726978-26-000103` |
-| SRX Global Inc.  (SRXH) | `0001471727` | `8-K` | `2.02, 9.01` | `2026-12-23` | `0001493152-26-058209` |
-| DAILY JOURNAL CORP  (DJCO) | `0000783412` | `8-K` | `2.02, 9.01` | `2026-12-23` | `0001437749-26-040702` |
+| Golub Capital Private Income Fund I | `0002082559` | `8-K` | `3.02, 7.01, 8.01` | `2026-12-23` | `0002082559-26-000110` |
+| Golub Capital Private Income Fund S | `0002082557` | `8-K` | `3.02, 7.01, 8.01` | `2026-12-23` | `0002082557-26-000085` |
+| Carlyle Private Equity Partners Fund, L.P. | `0002065337` | `8-K` | `3.02, 8.01` | `2026-12-23` | `0002065337-26-000065` |
