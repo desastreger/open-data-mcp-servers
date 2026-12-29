@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-28T17:49:13Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-29T15:47:05Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -10,15 +10,15 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| PC HWY 20-26 LLC | `0002172171` | `D` | `2026-12-28` | Boise, ID | `0002172171-26-000001` |
-| NV Fund 1 LLC | `0002172154` | `D` | `2026-12-28` | Las Vegas, NV | `0002172154-26-000001` |
-| Teague #4 Joint Venture | `0002172143` | `D` | `2026-12-28` | Shreveport, LA | `0002172143-26-000001` |
+| Contrary XXII, LP | `0002172292` | `D` | `2026-12-29` | San Francisco, CA | `0002172292-26-000002` |
+| Doghouse Labs inc | `0002172204` | `D` | `2026-12-29` | Lewes, DE | `0002172204-26-000001` |
+| HC Select LP | `0002172191` | `D` | `2026-12-29` | New York, NY | `0002172191-26-000001` |
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
 | Award ID | Incumbent Recipient | Obligated Amount | Awarding Agency | End Date | NAICS |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `HT940216C0001` | HUMANA GOVERNMENT BUSINESS INC | **$51,274,764,117** | Department of Defense | `2025-12-31` | `—` |
+| `HT940216C0001` | HUMANA GOVERNMENT BUSINESS INC | **$51,274,827,023** | Department of Defense | `2025-12-31` | `—` |
 | `DEAC0494AL85000` | LOCKHEED MARTIN CORP | **$48,063,737,196** | Department of Energy | `2017-04-30` | `—` |
 | `DENA0003525` | NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC | **$44,484,251,646** | Department of Energy | `2027-04-30` | `—` |
 
@@ -42,17 +42,17 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | NCT ID | Study Title | Lead Sponsor | Phase | Central Contact | Email |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `NCT07769606` | Urine Research Biobank | Coloplast A/S | `N/A` | Mette Krogh | `dkmekr@coloplast.com` |
-| `NCT07372352` | Zeprumetostat, Azacitidine Combined With Lipo-MIT in R/R PTCL | The First Affiliated Hospital of Soochow University | `PHASE2` | Ting Xu, Doctor | `21132075@qq.com` |
-| `NCT06431347` | Prospective Observational Cohort Study of Transplant and Cell Therapy Candidates and Re... | M.D. Anderson Cancer Center | `N/A` | Warren Fingrut, MD | `wbfingrut@mdanderson.org` |
+| `NCT07752017` | Validity and Reliability of the 2-Minute Step Test in Patients With Lipedema | Istanbul Physical Medicine Rehabilitation Training and Research Hospital | `N/A` | Merve Aydın, MD | `merveay9702@gmail.com` |
+| `NCT05658640` | HEM iSMART-D: Trametinib + Dexamethasone + Chemotherapy in Children With Relapsed or Re... | Princess Maxima Center for Pediatric Oncology | `PHASE1, PHASE2` | Anne Elsinghorst | `hem-ismart@prinsesmaximacentrum.nl` |
+| `NCT07361640` | DiaMester Pilot RCT: E-health Lifestyle Program for Type 2 Diabetes | Oslo University Hospital | `NA` | Anne-Marie Aas, PhD | `a.m.aas@medisin.uio.no` |
 
 ## 6. SEC EDGAR Form 4 Insider Transactions (`sec-form4-insider-cluster-signals`)
 
 | Issuer | Reporting Insider | Form | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- |
-| UFP INDUSTRIES INC  (UFPI) | Ellerbrook Michael M | `4` | `2026-12-28` | `0002144594-26-000008` |
-| Aura Minerals Inc.  (AUGO) | Sousa Mauad Bruno | `4` | `2026-12-28` | `0002117905-26-000068` |
-| OBOOK HOLDINGS INC.  (OWLS) | YU CHIH CHANG | `4` | `2026-12-28` | `0002116299-26-000002` |
+| OBOOK HOLDINGS INC.  (OWLS) | WANG CHUN KAI | `4` | `2026-12-29` | `0002109337-26-000027` |
+| SCOTTS MIRACLE-GRO CO  (SMG) | Scheiwer Mark J | `4` | `2026-12-29` | `0001830165-26-000054` |
+| QNB CORP.  (QNBC) | Bimes Randy S. | `4` | `2026-12-29` | `0001814053-26-000004` |
 
 ## 7. US FDA 510(k) Medical Device Clearances (`fda-medtech-510k-approval-tracker`)
 
@@ -74,9 +74,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-156442` | Quantum | CatDV | `2026-12-23` | `2026-12-26` | `Unknown` | `2.17%` |
-| `CVE-2026-156441` | Quantum | CatDV | `2026-12-23` | `2026-12-26` | `Unknown` | `3.03%` |
-| `CVE-2026-144980` | Six Apart | Movable Type | `2026-12-23` | `2026-12-26` | `Unknown` | `1.30%` |
+| `CVE-2026-155261` | Rocket Software | Rocket Terminal Emulator | `2026-12-28` | `2026-12-31` | `Unknown` | `1.40%` |
+| `CVE-2026-152654` | SonicWall | SMA1000 Appliances | `2026-12-28` | `2026-12-31` | `Unknown` | `2.67%` |
+| `CVE-2026-139968` | Six Apart | Movable Type | `2026-12-28` | `2026-12-31` | `Unknown` | `8.81%` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
@@ -122,6 +122,6 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Fidelity Private Credit Fund | `0001920453` | `8-K` | `2.02, 7.01, 8.01, 9.01` | `2026-12-28` | `0001193125-26-509687` |
-| Goosehead Insurance, Inc.  (GSHD) | `0001726978` | `8-K` | `2.02, 9.01` | `2026-12-23` | `0001726978-26-000103` |
-| SRX Global Inc.  (SRXH) | `0001471727` | `8-K` | `2.02, 9.01` | `2026-12-23` | `0001493152-26-058209` |
+| Teucrium Commodity Trust  (BTCK, CANE, CORN, SOYB, TAGS, WEAT) | `0001471824` | `8-K` | `1.01, 3.01, 5.02, 7.01` | `2026-12-29` | `0001999371-26-028663` |
+| Cohen & Steers Income Opportunities REIT, Inc. | `0001939433` | `8-K` | `7.01` | `2026-12-29` | `0001939433-26-000206` |
+| Airsculpt Technologies, Inc.  (AIRS) | `0001870940` | `8-K` | `5.02, 9.01` | `2026-12-29` | `0001870940-26-000068` |
