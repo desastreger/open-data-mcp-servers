@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-29T15:47:05Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2026-12-30T15:10:50Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -10,9 +10,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Contrary XXII, LP | `0002172292` | `D` | `2026-12-29` | San Francisco, CA | `0002172292-26-000002` |
-| Doghouse Labs inc | `0002172204` | `D` | `2026-12-29` | Lewes, DE | `0002172204-26-000001` |
-| HC Select LP | `0002172191` | `D` | `2026-12-29` | New York, NY | `0002172191-26-000001` |
+| LIP Riverbirch Greyridge Apartments, LLC | `0002172533` | `D` | `2026-12-30` | Raleigh, NC | `0002172533-26-000001` |
+| Mochi Love, Inc. | `0002172479` | `D` | `2026-12-30` | San Francisco, CA | `0002172479-26-000001` |
+| CI Compute 52, a Series of CIM Funds, LLC | `0002172471` | `D` | `2026-12-30` | New York, NY | `0002172471-26-000001` |
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
@@ -32,11 +32,7 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 ## 4. US EPA ECHO Industrial Facility Compliance (`epa-echo-industrial-facility-compliance`)
 
-| Registry ID | Facility Name | Location | SNC Flag | Quarters Non-Compliance | SIC |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `110071320510` | SOUTH CENTRAL WATER COMPANY | JUSTIN, TX | `N` | 2 | `4952` |
-| `110072155318` | $1 PLUS LATINO | HOUSTON, TX | `N` | 0 | `—` |
-| `110001874669` | $1.25 CLEANERS | HOUSTON, TX | `N` | 0 | `7216` |
+_Upstream fetch note: HTTP 429 from https://echodata.epa.gov/echo/echo_rest_services.get_facilities?output=JSON&p_st=TX&p_snc=Y&p_act=Y&responseset=3_
 
 ## 5. NIH ClinicalTrials.gov Recruiting Studies (`openalex-pubmed-expert-finder-mcp`)
 
@@ -50,9 +46,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Issuer | Reporting Insider | Form | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- |
-| OBOOK HOLDINGS INC.  (OWLS) | WANG CHUN KAI | `4` | `2026-12-29` | `0002109337-26-000027` |
-| SCOTTS MIRACLE-GRO CO  (SMG) | Scheiwer Mark J | `4` | `2026-12-29` | `0001830165-26-000054` |
-| QNB CORP.  (QNBC) | Bimes Randy S. | `4` | `2026-12-29` | `0001814053-26-000004` |
+| 51Talk Online Education Group  (COE) | Huang Jack Jiajia | `4` | `2026-12-30` | `0002029760-26-000012` |
+| LEE ENTERPRISES, Inc  (LEE) | Quint Digital Ltd | `4` | `2026-12-30` | `0002011620-26-000008` |
+| Cognyte Software Ltd.  (CGNT) | Chouli Sharon | `4` | `2026-12-30` | `0001972190-26-000004` |
 
 ## 7. US FDA 510(k) Medical Device Clearances (`fda-medtech-510k-approval-tracker`)
 
@@ -74,9 +70,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `CVE-2026-155261` | Rocket Software | Rocket Terminal Emulator | `2026-12-28` | `2026-12-31` | `Unknown` | `1.40%` |
-| `CVE-2026-152654` | SonicWall | SMA1000 Appliances | `2026-12-28` | `2026-12-31` | `Unknown` | `2.67%` |
-| `CVE-2026-139968` | Six Apart | Movable Type | `2026-12-28` | `2026-12-31` | `Unknown` | `8.81%` |
+| `CVE-2026-52728` | pluginsGLPI | GenericObject | `2026-12-29` | `2027-01-01` | `Unknown` | `2.11%` |
+| `CVE-2026-161211` | Validator | Nu.Validator | `2026-12-29` | `2027-01-01` | `Unknown` | `6.26%` |
+| `CVE-2026-149358` | CAREL | boss Supervisors | `2026-12-29` | `2027-01-01` | `Unknown` | `—` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
@@ -96,11 +92,7 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 ## 12. US Federal Register Rules & Executive Orders (`federal-register-regulatory-rule-radar`)
 
-| Doc # | Title | Type | Primary Agency | Published | Deadline / Effective | CFR |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-26380` | Promoting Technological Solutions To Combat Contraband Wireless Device Use in Corr... | `Proposed Rule` | Federal Communications Commission | `2026-12-28` | `Comments: 2027-03-29` | `47 CFR 2, 47 CFR 15` |
-| `2026-26365` | Standardizing Requesting and Scheduling Hearings Before an Administrative Law Judge | `Proposed Rule` | Social Security Administration | `2026-12-28` | `Comments: 2027-02-26` | `20 CFR 404, 20 CFR 416` |
-| `2026-26357` | 1675 MHz and 2020 MHz Auction (1675-1695 MHz and 2020-2025 MHz) FNPRM; Correction | `Proposed Rule` | Federal Communications Commission | `2026-12-28` | `Effective: 2026-12-28` | `47 CFR 1, 47 CFR 2` |
+_Upstream fetch note: HTTP 403 from https://www.federalregister.gov/api/v1/documents.json?per_page=3&order=newest&conditions%5Btype%5D%5B%5D=RULE&conditions%5Btype%5D%5B%5D=PRORULE&conditions%5Btype%5D%5B%5D=PRESDOCU&fields%5B%5D=document_number&fields%5B%5D=title&fields%5B%5D=type&fields%5B%5D=publication_date&fields%5B%5D=agencies&fields%5B%5D=cfr_references&fields%5B%5D=comments_close_on&fields%5B%5D=effective_on&fields%5B%5D=significant_
 
 ## 13. FDIC Bank Financial Health & Call Reports (`fdic-bank-financial-health-screener`)
 
@@ -122,6 +114,6 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Teucrium Commodity Trust  (BTCK, CANE, CORN, SOYB, TAGS, WEAT) | `0001471824` | `8-K` | `1.01, 3.01, 5.02, 7.01` | `2026-12-29` | `0001999371-26-028663` |
-| Cohen & Steers Income Opportunities REIT, Inc. | `0001939433` | `8-K` | `7.01` | `2026-12-29` | `0001939433-26-000206` |
-| Airsculpt Technologies, Inc.  (AIRS) | `0001870940` | `8-K` | `5.02, 9.01` | `2026-12-29` | `0001870940-26-000068` |
+| NEONC TECHNOLOGIES HOLDINGS, INC.  (NTHI) | `0001979414` | `8-K` | `5.02, 9.01` | `2026-12-30` | `0001829126-26-013928` |
+| CLEARONE INC  (CLRO) | `0000840715` | `8-K` | `8.01, 9.01` | `2026-12-30` | `0001753926-26-002533` |
+| Vivani Medical, Inc.  (VANI) | `0001266806` | `8-K` | `8.01, 9.01` | `2026-12-30` | `0001753926-26-002532` |
