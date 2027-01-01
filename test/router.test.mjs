@@ -146,6 +146,38 @@ test("3. Freemium Local Preview without APIFY_TOKEN returns isError: false, <= 3
   assert.equal(permitFailoverPayload.records.length, 1);
   assert.equal(permitFailoverPayload.records[0].metro, "austin");
   assert.match(permitFailoverPayload.previewNote, /failed over from chicago/);
+
+  const violationFailoverRes = await runLocalPreview(
+    "search_code_violation_leads",
+    { metros: ["austin"] },
+    async (url) => {
+      const host = new URL(url).hostname;
+      if (host === "data.austintexas.gov") {
+        return new Response('{"message":"Internal error","errorCode":"internal-error"}', { status: 500 });
+      }
+      if (host === "data.seattle.gov") {
+        return new Response(
+          JSON.stringify([
+            {
+              recordnum: "009912-27CP",
+              statuscurrent: "Open",
+              description: "Vacant structure",
+              originaladdress1: "901 PIKE ST",
+              opendate: "2027-01-01",
+            },
+          ]),
+          { status: 200 }
+        );
+      }
+      throw new Error(`Unexpected host: ${host}`);
+    }
+  );
+  assert.equal(violationFailoverRes.isError, false);
+  const violationFailoverPayload = JSON.parse(violationFailoverRes.content[0].text);
+  assert.equal(violationFailoverPayload.upstreamStatus, "ok");
+  assert.equal(violationFailoverPayload.records.length, 1);
+  assert.equal(violationFailoverPayload.records[0].metro, "seattle");
+  assert.match(violationFailoverPayload.previewNote, /failed over from austin/);
 });
 
 test("4. Local preview enforces strict HTTPS allowlist and degrades gracefully (isError: false) on upstream timeout", async () => {

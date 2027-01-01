@@ -70,6 +70,7 @@ export const ALLOWED_PREVIEW_HOSTS = Object.freeze(
     "data.seattle.gov",
     "data.lacity.org",
     "data.sfgov.org",
+    "data.sf.gov",
     "data.buffalony.gov",
     "data.montgomerycountymd.gov",
     "data.cincinnati-oh.gov",
@@ -626,16 +627,78 @@ async function previewCodeViolations(toolName, args, fetchImpl) {
       note: "Supported municipal code violation portals (6 metros in full cloud mode).",
     };
   }
-  const data = await fetchJson(`https://data.austintexas.gov/resource/6wtj-zbtb.json?$limit=${PREVIEW_LIMIT}`, {}, fetchImpl);
-  const records = (Array.isArray(data) ? data : []).slice(0, PREVIEW_LIMIT).map((r) => ({
-    metro: "austin",
-    caseId: r.case_id || r.folderrsn || "N/A",
-    status: r.status || r.case_status || "OPEN",
-    description: String(r.description || r.foldername || "").slice(0, 120) || "Code Compliance Case",
-    address: r.address || r.street_address || "Austin, TX",
-    openedDate: r.opened_date || r.indate || "N/A",
-  }));
-  return { records, note: "Live Austin municipal code violation preview (max 3 cases)." };
+
+  const metroFetchers = {
+    austin: async () => {
+      const data = await fetchJson(
+        `https://data.austintexas.gov/resource/6wtj-zbtb.json?$limit=${PREVIEW_LIMIT}`,
+        {},
+        fetchImpl
+      );
+      return (Array.isArray(data) ? data : []).slice(0, PREVIEW_LIMIT).map((r) => ({
+        metro: "austin",
+        caseId: r.case_id || r.folderrsn || "N/A",
+        status: r.status || r.case_status || "OPEN",
+        description: String(r.description || r.foldername || "").slice(0, 120) || "Code Compliance Case",
+        address: r.address || r.street_address || "Austin, TX",
+        openedDate: r.opened_date || r.indate || "N/A",
+      }));
+    },
+    seattle: async () => {
+      const data = await fetchJson(
+        `https://data.seattle.gov/resource/ez4a-iug7.json?$limit=${PREVIEW_LIMIT}`,
+        {},
+        fetchImpl
+      );
+      return (Array.isArray(data) ? data : []).slice(0, PREVIEW_LIMIT).map((r) => ({
+        metro: "seattle",
+        caseId: r.recordnum || "N/A",
+        status: r.statuscurrent || "OPEN",
+        description: String(r.description || r.recordtypedesc || "").slice(0, 120) || "Code Violation",
+        address: r.originaladdress1 || "Seattle, WA",
+        openedDate: r.opendate || "N/A",
+      }));
+    },
+    san_francisco: async () => {
+      const data = await fetchJson(
+        `https://data.sfgov.org/resource/gm2e-bten.json?$limit=${PREVIEW_LIMIT}`,
+        {},
+        fetchImpl
+      );
+      return (Array.isArray(data) ? data : []).slice(0, PREVIEW_LIMIT).map((r) => ({
+        metro: "san_francisco",
+        caseId: r.complaint_number || "N/A",
+        status: r.status || "OPEN",
+        description: String(r.complaint_description || "").slice(0, 120) || "DBI Complaint",
+        address: [r.street_number, r.street_name, r.street_suffix].filter(Boolean).join(" ") || "San Francisco, CA",
+        openedDate: r.date_filed || "N/A",
+      }));
+    },
+  };
+
+  const requested = Array.isArray(args.metros) && args.metros.length
+    ? args.metros.map((m) => String(m).toLowerCase()).filter((m) => metroFetchers[m])
+    : [];
+  const primary = requested[0] || "austin";
+  const candidateOrder = [
+    ...new Set([...requested, primary, "seattle", "san_francisco", "austin"].filter((m) => metroFetchers[m])),
+  ];
+
+  let lastErr = null;
+  for (const metroKey of candidateOrder) {
+    try {
+      const records = await metroFetchers[metroKey]();
+      const failoverSuffix =
+        metroKey !== primary ? ` (failed over from ${primary} during upstream Socrata maintenance)` : "";
+      return {
+        records,
+        note: `Live ${metroKey} municipal code violation preview (max 3 cases)${failoverSuffix}.`,
+      };
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("All municipal code violation preview portals unavailable");
 }
 
 async function previewFda510k(args, fetchImpl) {
