@@ -1,6 +1,6 @@
 # Live US/EU Open-Data Registry Snapshot
 
-> **Auto-generated:** `2026-12-31T15:17:48Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
+> **Auto-generated:** `2027-01-01T15:49:51Z` (0 LLM tokens · pure Node.js `fetch` against live government APIs)
 > **Interactive Web Showcase:** [https://desastreger.github.io/open-data-mcp-servers/](https://desastreger.github.io/open-data-mcp-servers/)
 > **1-Click All-in-One OAuth MCP:** `https://mcp.apify.com/?tools=desastreger/sec-form-d-funding-leads,desastreger/us-kyb-compliance-dossier,desastreger/federal-govcon-recompete-radar,desastreger/us-metro-building-trade-permits,desastreger/cross-border-tariff-eu-trade-mcp,desastreger/us-healthcare-practice-owners,desastreger/b2b-domain-mail-security-posture,desastreger/us-municipal-code-violation-distressed-leads,desastreger/epa-echo-industrial-facility-compliance,desastreger/openalex-pubmed-expert-finder-mcp,desastreger/sec-form4-insider-cluster-signals,desastreger/fda-medtech-510k-approval-tracker,desastreger/irs-990-nonprofit-grantmaker-leads,desastreger/cisa-kev-nvd-exploit-prioritizer-mcp,desastreger/sec-13f-institutional-whale-holdings,desastreger/ofac-sanctions-aml-pep-screener-mcp,desastreger/federal-register-regulatory-rule-radar,desastreger/fdic-bank-financial-health-screener,desastreger/cpsc-consumer-product-recall-monitor,desastreger/sec-8k-material-events-cyber-ma-radar`
 
@@ -10,9 +10,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Company Name | CIK | Form | Filing Date | Location | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1600 Ennis Investors, LP | `0002172606` | `D` | `2026-12-31` | Midlothian, TX | `0002172606-26-000001` |
-| POST SABAL EVERGREEN HEIGHTS CI, LLC | `0002172466` | `D` | `2026-12-31` | Los Angeles, CA | `0002172466-26-000001` |
-| All Purpose AI Holdings, PBC | `0002172464` | `D` | `2026-12-31` | Menlo Park, CA | `0002172464-26-000001` |
+| weaive, Inc. | `0002172942` | `D` | `2026-12-31` | San Francisco, CA | `0002172942-26-000001` |
+| Oaken Investment Vehicle LLC | `0002172921` | `D` | `2026-12-31` | Indianapolis, IN | `0002172921-26-000001` |
+| PETRA 30TH ST INDUSTRIAL, LLC | `0002172909` | `D` | `2026-12-31` | Wichita, KS | `0002172909-26-000001` |
 
 ## 2. USASpending.gov Federal Prime Contracts (`federal-govcon-recompete-radar`)
 
@@ -50,9 +50,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Issuer | Reporting Insider | Form | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- |
+| CapsoVision, Inc  (CV) | Shields David Stanley | `4` | `2026-12-31` | `0002140339-26-000006` |
+| Newton Golf Company, Inc.  (NWTG) | Hemphill Gregg | `4` | `2026-12-31` | `0002135300-26-000008` |
 | OBOOK HOLDINGS INC.  (OWLS) | HSIEH CHUNG HAN | `4` | `2026-12-31` | `0002114106-26-000004` |
-| CITIZENS, INC.  (CIA) | Guerrero Paula L | `4` | `2026-12-31` | `0002051485-26-000010` |
-| PRICE T ROWE GROUP INC  (TROW) | Smith Cynthia F | `4` | `2026-12-31` | `0001988737-26-000006` |
 
 ## 7. US FDA 510(k) Medical Device Clearances (`fda-medtech-510k-approval-tracker`)
 
@@ -74,9 +74,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | CVE ID | Vendor | Product | Date Added | BOD Due Date | Ransomware | EPSS 30d |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `CVE-2026-160777` | Halo Service Solutions | HaloPSA | `2026-12-31` | `2027-01-03` | `Unknown` | `8.55%` |
 | `CVE-2026-94182` | PaperCut | PaperCut NG/MF | `2026-12-30` | `2027-01-02` | `Unknown` | `1.69%` |
 | `CVE-2026-160619` | PaperCut | MF | `2026-12-30` | `2027-01-02` | `Unknown` | `3.89%` |
-| `CVE-2026-160618` | PaperCut | NG/MF | `2026-12-30` | `2027-01-13` | `Unknown` | `1.02%` |
 
 ## 10. SEC EDGAR Form 13F-HR Institutional Filings (`sec-13f-institutional-whale-holdings`)
 
@@ -84,7 +84,7 @@ Each table below contains **3 real live sample records** pulled directly from of
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | SkyView Investment Advisors, LLC | `0001848237` | `13F-HR` | `2026-09-30` | `2026-12-31` | Shrewsbury, NJ | `0001848237-26-000014` |
 | SPRUCEGROVE INVESTMENT MANAGEMENT LTD | `0001234074` | `13F-HR` | `2026-12-31` | `2026-12-31` | Toronto, A6 | `0001193125-26-515837` |
-| P.A.W. CAPITAL CORP | `0000949853` | `13F-HR/A` | `2025-06-30` | `2026-12-31` | Greenwich, CT | `0000949853-26-000021` |
+| P.A.W. CAPITAL CORP | `0000949853` | `13F-HR/A` | `2025-06-30` | `2026-12-31` | Greenwich, CT | `0000949853-26-000022` |
 
 ## 11. US Treasury OFAC SDN Sanctions List (`ofac-sanctions-aml-pep-screener-mcp`)
 
@@ -98,9 +98,9 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Doc # | Title | Type | Primary Agency | Published | Deadline / Effective | CFR |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `2026-26659` | Fisheries of the Exclusive Economic Zone Off Alaska; Pacific Cod by Catcher/Proces... | `Rule` | Commerce Department | `2026-12-31` | `Effective: 2026-12-30` | `50 CFR 679` |
-| `2026-26656` | Updating and Streamlining the Regulations Governing the Award of Attorneys' Fees a... | `Rule` | Commerce Department | `2026-12-31` | `Effective: 2026-12-31` | `15 CFR 18` |
-| `2026-26641` | Safety Zone; Providence Fireworks, Providence, RI | `Rule` | Homeland Security Department | `2026-12-31` | `—` | `33 CFR 165` |
+| `2026-26711` | Airworthiness Directives; The Boeing Company Airplanes | `Proposed Rule` | Transportation Department | `2027-01-04` | `Comments: 2027-02-18` | `14 CFR 39` |
+| `2026-26710` | Airworthiness Directives; Leonardo S.p.A. Helicopters | `Rule` | Transportation Department | `2027-01-04` | `Effective: 2027-01-19` | `14 CFR 39` |
+| `2026-26709` | Airworthiness Directives; Bell Textron Canada Limited Helicopters | `Rule` | Transportation Department | `2027-01-04` | `Effective: 2027-02-08` | `14 CFR 39` |
 
 ## 13. FDIC Bank Financial Health & Call Reports (`fdic-bank-financial-health-screener`)
 
@@ -114,14 +114,14 @@ Each table below contains **3 real live sample records** pulled directly from of
 
 | Recall # | Date | Title | Firm | Retailers | Hazard |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `27137` | `2026-12-17` | American Play Recalls Vuly Play Children’s Playground Equipment Due to Risk... | — | Sold Online At: Vulyplay.com from October 2025 through September 2026 for between $30 and $59 for the individual swing and for between $1,050 and $4,000 for the playground equipment., Vuly Play Group, dba American Play LLC, of Los Angeles, California | The swing’s seats in the playground equipment can detach,... |
-| `27138` | `2026-12-17` | Arbor Scientific Recalls Digital Timers and Calipers Due to Risk of Serious... | ASI Associate, Inc., dba Arbor Sc... | Sold Online At: Arborsci.com from March 2024 through July 2026 for about $9 for the timers and about $35 for the calipers. | The recalled products violate the mandatory safety standa... |
-| `27140` | `2026-12-17` | Bashert Recalls Greaton, Treaton and Nutan Mattresses Due to Risk of Seriou... | Bashert of the USA Inc., dba Bash... | Sold Online At: Amazon.com from July 2025 through May 2026 for between $94 and $192. | The mattresses violate the mandatory flammability standar... |
+| `27162` | `2026-12-31` | Amazon Recalls Amazon Essentials Unisex Kids’ Garden Clogs Due to Risk of S... | Amazon.com Services LLC, of Seatt... | Sold Online At: Amazon.com from April 2026 through October 2026 for between $12 and $25. | The clogs’ strap rivets can detach, posing a risk of seri... |
+| `27163` | `2026-12-31` | Autex Direct Recalls Panta Adult Bed Rails Due to Risk of Serious Injury or... | — | Sold Online At: Amazon.com from July 2025 through June 2026 for between $39 and $43., Nanling Jingsheng E-Commerce Co., Ltd., dba Autex Direct, of China | The recalled bed rails violate the mandatory standard for... |
+| `27165` | `2026-12-31` | Dongguan Shi Baodun Recalls CHAOZI0 Undertale Flower Plush Toys Due to Risk... | Yiwu KuRong E-Commerce Trading Co... | Amazon.com from July 2026 through September 2026 for about $17. | The suction cup in the recalled toys contains a regulated... |
 
 ## 15. SEC EDGAR Form 8-K Material Corporate Events (`sec-8k-material-events-cyber-ma-radar`)
 
 | Company Name | CIK | Form | Item Codes | Filing Date | Accession Number |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Nauticus Robotics, Inc.  (KITT, KITTW) | `0001849820` | `8-K` | `1.01` | `2026-12-31` | `0001849820-26-000191` |
-| Vivani Medical, Inc.  (VANI) | `0001266806` | `8-K` | `7.01, 9.01` | `2026-12-31` | `0001753926-26-002556` |
-| CLEARONE INC  (CLRO) | `0000840715` | `8-K` | `7.01, 8.01, 9.01` | `2026-12-31` | `0001753926-26-002554` |
+| North Haven Net REIT | `0001999784` | `8-K` | `7.01` | `2026-12-31` | `0001999784-26-000094` |
+| Invesco Commercial Real Estate Finance Trust, Inc. | `0001976927` | `8-K` | `8.01` | `2026-12-31` | `0001976927-26-000100` |
+| Circle Internet Group, Inc.  (CRCL) | `0001876042` | `8-K` | `5.02, 9.01` | `2026-12-31` | `0001876042-26-000336` |
